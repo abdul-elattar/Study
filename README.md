@@ -1,8 +1,9 @@
 # Study Sites
 
-Interactive exam-prep sites. Each topic lives in its own folder with one `index.html`.
+Interactive exam-prep sites. Each site is one `index.html` in its own folder.
 
-- Home page: `https://<username>.github.io/study/`
-- A topic: `https://<username>.github.io/study/<folder>/` (e.g. `motion/`)
+- Home page: https://abdul-elattar.github.io/Study/
+- Structure: `private_classes/<student>/<subject>/<month>/index.html`
+  - e.g. https://abdul-elattar.github.io/Study/private_classes/sara/physics/december/
 
-To add a topic: create a new folder, upload its `index.html`, and add a link to it in the root `index.html`.
+To add a site: create the folder, add its `index.html`, and link it from the root `index.html`.
