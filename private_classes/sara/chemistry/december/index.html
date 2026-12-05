@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemistry Exam Prep — Mixtures, Separation, Early Ideas About Matter</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#1b2333;--mut:#5b6478;--line:#e2e7f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--orange:#ea580c;--purple:#7c3aed;--teal:#0e9488}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.hin{max-width:880px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{font-weight:800;letter-spacing:-.01em;cursor:pointer}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.sp{flex:1}
+.hstat{font-size:13px;color:var(--mut);text-align:right}
+.bar{height:6px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .35s}
+main{max-width:880px;margin:auto;padding:18px 14px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+h1{font-size:1.7rem;margin:.2em 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.4rem;margin:.35em 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1em 0 .4em}
+h4{margin:.2em 0 .4em;font-size:.95rem}
+p{margin:.5em 0}
+ul,ol{padding-left:1.3em;margin:.4em 0}
+li{margin:.2em 0}
+.mut{color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#e6eeff;color:var(--blue);letter-spacing:.02em}
+.chip.L4{background:#fff0e5;color:var(--orange)}
+.chip.A{background:#f1ebff;color:var(--purple)}
+.chip.retry{background:#fde8e8;color:var(--red)}
+.chip.mix{background:#e3f6f3;color:var(--teal)}
+.key{background:#eef4ff;border-left:4px solid var(--blue);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap{background:#fff4e8;border-left:4px solid var(--orange);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap b:first-child{color:var(--orange)}
+.f{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.1em;white-space:nowrap}
+.bigf{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.5rem;text-align:center;margin:10px 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.btn{appearance:none;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:650;padding:11px 18px;border-radius:11px;cursor:pointer;transition:transform .05s,filter .15s}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:#eef1f6;color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:14px;border-radius:9px}
+.btn.on{background:var(--ink);color:#fff}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.nav{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:#9db7f5}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;background:#eef1f6;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.ok{border-color:var(--green);background:#ecfdf3}.opt.ok .L{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:#fef2f2}.opt.bad .L{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.numrow input{font:inherit;font-size:1.15rem;padding:10px 12px;border:2px solid var(--line);border-radius:11px;width:170px}
+.numrow input:focus{outline:none;border-color:var(--blue)}
+.unit{font-weight:650;color:var(--mut)}
+.fb{border-radius:12px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:#ecfdf3;border:1px solid #bbe7cc}
+.fb.bad{background:#fef2f2;border:1px solid #f5c2c2}
+.fb .h{font-weight:800;margin-bottom:4px}
+.plot{width:100%;max-width:540px;height:auto;display:block;margin:6px auto}
+.plot .grid{stroke:#e1e6ef;stroke-width:1}
+.plot .axis{stroke:#1b2333;stroke-width:1.7}
+.plot .tick{font-size:11px;fill:#5b6478}
+.plot .alabel{font-size:12.5px;font-weight:700;fill:#1b2333}
+.plot .ptitle{font-size:13.5px;font-weight:800;fill:#1e5aa8}
+.plot .lab{font-size:13px;font-weight:800}
+.widget{background:#f9fbff;border:1.5px dashed #c6d3ea;border-radius:14px;padding:14px;margin-top:16px}
+.widget .wt{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.03em;margin-bottom:4px}
+.sl{display:block;margin:8px 0}
+.sl span{font-size:14.5px}
+.sl input{width:100%;accent-color:var(--blue)}
+.readout{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.wgrid{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.wgrid{grid-template-columns:1fr}.card{padding:16px}h1{font-size:1.4rem}.brand small{display:none}.hstat{font-size:11.5px}.f{white-space:normal}.bigf{font-size:1.2rem}main{padding:12px 8px 80px}}
+table.dt{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+table.dt th,table.dt td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+table.dt th{background:#f1f4fa}
+table.dt tr.hl td{background:#e6eeff;font-weight:700}
+.reps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.reps{grid-template-columns:1fr}}
+.rep{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media (max-width:600px){.three{grid-template-columns:1fr}}
+.four{grid-template-columns:repeat(4,1fr)}@media (max-width:600px){.four{grid-template-columns:1fr 1fr}}
+.three>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14.5px}
+.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.cmp th{background:#f1f4fa}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:#9db7f5;box-shadow:0 4px 14px rgba(37,99,235,.08)}
+.tile b{display:block;font-size:1.05rem;margin-bottom:3px}
+.tile span{color:var(--mut);font-size:14px}
+.tile.main{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0}
+.tile.main span{color:#e3e8ff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{background:#f1f4fa;border-radius:10px;padding:8px 12px;font-size:14px}
+.stat b{font-size:1.1rem}
+.score{font-size:3rem;font-weight:900;letter-spacing:-.03em;margin:.1em 0}
+.card{animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.opt{transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
+.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.10)}
+.opt.ok{animation:pop .45s}.opt.bad{animation:shake .4s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb{animation:rise .3s both}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gopts .opt{flex-direction:column;align-items:stretch;margin:0;padding:8px}
+.gopts .opt .L{align-self:flex-start}
+.gopts .opt svg{margin:0 auto}
+.confetti{position:fixed;pointer-events:none;z-index:60;width:8px;height:12px;border-radius:2px;animation:fall .95s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
+input[type=range]{height:34px;cursor:pointer}
+.tapfig svg{cursor:crosshair;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tapfig{border:2px dashed #c6d3ea;border-radius:12px;padding:4px;background:#fff}
+.qanim{background:#f9fbff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.scenerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.scenerow>div:first-child{flex:1 1 330px}.scenerow>div:last-child{flex:0 0 180px}
+.heroBox{margin:-6px 0 6px;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;align-items:center}
+@media (max-width:600px){.heroBox{grid-template-columns:1fr}.gopts{grid-template-columns:1fr 1fr}}
+.pl{min-height:0}
+@media (prefers-reduced-motion:reduce){.card,.opt,.fb,.confetti{animation:none!important}}
+.tag{display:inline-block;background:#fff4e8;color:var(--orange);font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+.ok-t{color:var(--green);font-weight:700}.bad-t{color:var(--red);font-weight:700}
+.vocab dt{font-weight:800}.vocab dd{margin:0 0 8px 0}
+.qnum{font-size:13px;color:var(--mut);font-weight:600}
+.prompt{font-size:1.08rem;font-weight:600;margin:8px 0 4px}
+.hidden{display:none}
+.kbd{font-size:12px;color:var(--mut)}
+.toc{columns:2;font-size:14px}
+@media (max-width:600px){.toc{columns:1}}
+.chip.M2{background:#f1ebff;color:var(--purple)}.chip.M3{background:#e3f6f3;color:var(--teal)}.chip.AT{background:#fff0e5;color:var(--orange)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+.srow .st{flex:1 1 200px;font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{appearance:none;font:inherit;font-size:14px;font-weight:650;min-height:42px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:#f6f8fc;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button.right{border-color:var(--green)}
+.srow.ok{border-color:var(--green);background:#ecfdf3}.srow.bad{border-color:var(--red);background:#fef2f2;animation:shake .4s}
+.heroBox1{margin:-4px 0 8px}
+.three h4{margin-top:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="brand" id="brand">Chemistry Exam Prep<small>Mixtures · Separation · Early Ideas About Matter</small></div>
+    <div class="sp"></div>
+    <div class="hstat" id="hstat"></div>
+    <button class="btn ghost small" id="homeBtn">Home</button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+<main id="app"></main>
+<script>
+"use strict";
+const C={blue:'#2563eb',green:'#16a34a',red:'#dc2626',orange:'#ea580c',purple:'#7c3aed',teal:'#0e9488',ink:'#1b2333',gray:'#8a93a6'};
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fx=(v,d)=>{if(Math.abs(v)<1e-9)v=0;return v.toFixed(d)};
+const dec=s=>s>=1?0:(s>=0.1?1:2);
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+let _cid=0;
+function slider(label,k,min,max,step,v,unit){return `<label class="sl"><span>${label}: <b data-o="${k}">${fx(+v,dec(step))}</b> ${unit||''}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`}
+function bind(el,draw){$$('input[type=range]',el).forEach(i=>i.addEventListener('input',()=>{const o=$(`[data-o="${i.dataset.k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step));draw()}))}
+const val=(el,k)=>parseFloat($(`[data-k="${k}"]`,el).value);
+function setVal(el,k,v){const i=$(`[data-k="${k}"]`,el);i.value=v;const o=$(`[data-o="${k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step))}
+function animate(el,dur,onFrame,onDone){const t0=performance.now();function f(now){if(!document.body.contains(el))return;const p=Math.min(1,(now-t0)/dur);onFrame(p);if(p<1)requestAnimationFrame(f);else onDone&&onDone()}requestAnimationFrame(f)}
+
+function loop(el,period,frame){const t0=performance.now();function f(now){if(!document.body.contains(el))return;frame(((now-t0)%period)/period);requestAnimationFrame(f)}requestAnimationFrame(f)}
+function player(el,key,dur,draw,host){const inp=$(`[data-k="${key}"]`,el);const st=inp.step;const b=document.createElement('button');b.className='btn small';b.textContent='▶ Play';
+  let run=false,last=0;
+  function stop(lbl){run=false;inp.step=st;b.textContent=lbl}
+  function step(now){if(!run||!document.body.contains(el))return;const mn=+inp.min,mx=+inp.max;let v=+inp.value+(mx-mn)*(now-last)/dur;last=now;
+    if(v>=mx){v=mx;inp.value=v;stop('↺ Replay')}else inp.value=v;const o=$(`[data-o="${key}"]`,el);if(o)o.textContent=fx(v,dec(+st));draw();if(run)requestAnimationFrame(step)}
+  b.onclick=()=>{if(run){stop('▶ Play');return}run=true;inp.step='any';if(+inp.value>=+inp.max-1e-9)inp.value=inp.min;b.textContent='❚❚ Pause';last=performance.now();requestAnimationFrame(step)};
+  inp.addEventListener('pointerdown',()=>{if(run)stop('▶ Play')});
+  (host||inp.closest('label')).appendChild(b);return b}
+function burst(el){if(!el)return;const r=el.getBoundingClientRect();const cs=['#2563eb','#16a34a','#f59e0b','#ec4899','#7c3aed'];for(let i=0;i<18;i++){const d=document.createElement('i');d.className='confetti';d.style.left=(r.left+40+Math.random()*60)+'px';d.style.top=(r.top+16)+'px';d.style.background=cs[i%5];const a=Math.random()*Math.PI*2,R=50+Math.random()*90;d.style.setProperty('--dx',Math.cos(a)*R+'px');d.style.setProperty('--dy',(Math.sin(a)*R-50)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+/* ============ chemistry helpers ============ */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shufR(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const PC={a:'#2563eb',b:'#f59e0b',bond:'#dc2626',iron:'#4b5563',sand:'#e4c38a',iod:'#7c3aed'};
+function runAnim(el,dur,frame,done){el._tok=(el._tok||0)+1;const tok=el._tok;animate(el,dur,p=>{if(el._tok===tok)frame(p)},()=>{if(el._tok===tok&&done)done()})}
+function stopAnim(el){el._tok=(el._tok||0)+1}
+
+/* particle layouts for small diagrams */
+const LAY={};
+function layout(type,seed){const key=type+seed;if(LAY[key])return LAY[key];const r=rng(seed);const cols=8,rows=7,W=136,H=124,x0=12,y0=13;const cw=W/cols,ch=H/rows;
+  let cells=[];for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)cells.push([i,j]);
+  const P=(i,j,c)=>({x:x0+(j+.5)*cw+(r()-.5)*cw*.38,y:y0+(i+.5)*ch+(r()-.5)*ch*.38,c,ph:r()*6.28,rot:r()*6.28});
+  let ps=[];
+  if(type==='heterog'){shufR(cells.filter(c=>c[0]<3),r).slice(0,16).forEach(([i,j])=>ps.push(P(i,j,'b')));shufR(cells.filter(c=>c[0]>=3),r).slice(0,22).forEach(([i,j])=>ps.push(P(i,j,'a')))}
+  else if(type==='clumps'){shufR(cells.filter(c=>c[1]<3&&c[0]>1),r).slice(0,13).forEach(([i,j])=>ps.push(P(i,j,'b')));shufR(cells.filter(c=>c[1]>=4),r).slice(0,22).forEach(([i,j])=>ps.push(P(i,j,'a')))}
+  else if(type==='compound')shufR(cells.filter(c=>c[1]%2===0||c[0]%2===0),r).slice(0,22).forEach(([i,j])=>ps.push(P(i,j,'m')));
+  else shufR(cells,r).slice(0,type==='element'?32:38).forEach(([i,j],k)=>ps.push(P(i,j,type==='homog'?(k%2?'a':'b'):'a')));
+  return LAY[key]=ps}
+function pbox(type,o={}){const seed=o.seed||7,t=o.t||0;const ps=layout(type,seed);
+  let s=`<svg viewBox="0 0 160 150" class="plot" style="max-width:${o.mw||170}px"><rect x="5" y="6" width="150" height="138" rx="12" fill="#f8fbff" stroke="#9fb3d1" stroke-width="2"/>`;
+  ps.forEach(p=>{const dx=t?Math.sin(t*3+p.ph)*1.7:0,dy=t?Math.cos(t*2.6+p.ph*1.3)*1.7:0,x=p.x+dx,y=p.y+dy;
+    if(p.c==='m'){const ox=Math.cos(p.rot)*6.5,oy=Math.sin(p.rot)*6.5;s+=`<circle cx="${x}" cy="${y}" r="5.6" fill="${PC.a}"/><circle cx="${x+ox}" cy="${y+oy}" r="4" fill="${PC.bond}"/>`}
+    else s+=`<circle cx="${x}" cy="${y}" r="${p.c==='b'?5.2:5.6}" fill="${PC[p.c]}" stroke="#fff" stroke-width=".8"/>`});
+  if(o.label)s+=`<text x="80" y="146" text-anchor="middle" class="tick">${o.label}</text>`;
+  return s+'</svg>'}
+function tripod(cx,y,flame,t=0){const f=flame?`<path d="M${cx-9} ${y+40} Q${cx-11+Math.sin(t*20)*2} ${y+22} ${cx} ${y+12+Math.sin(t*31)*3} Q${cx+11} ${y+22} ${cx+9} ${y+40} Z" fill="#f97316" opacity=".9"/><path d="M${cx-4} ${y+40} Q${cx-5} ${y+30} ${cx} ${y+22} Q${cx+5} ${y+30} ${cx+4} ${y+40} Z" fill="#60a5fa"/>`:'';
+  return `<line x1="${cx-34}" y1="${y}" x2="${cx+34}" y2="${y}" stroke="#555" stroke-width="3"/><line x1="${cx-28}" y1="${y}" x2="${cx-36}" y2="${y+46}" stroke="#555" stroke-width="3"/><line x1="${cx+28}" y1="${y}" x2="${cx+36}" y2="${y+46}" stroke="#555" stroke-width="3"/>${f}<rect x="${cx-8}" y="${y+40}" width="16" height="7" fill="#777"/>`}
+
+/* ---------- separation animation frames (p from 0 to 1) ---------- */
+const SANDPTS=(()=>{const r=rng(11),a=[];for(let i=0;i<26;i++){const y=88+r()*18,hw=(112-y)/70*48;a.push([150+(r()*2-1)*hw*.8,y])}return a})();
+function fFilter(p,salt){const L=p<.3?p/.3:1-(p-.3)/.7,B=p<.3?0:(p-.3)/.7*.8,liq=salt?'#bfe3ff':'#c9d8c0';
+  let s=`<svg viewBox="0 0 300 230" class="plot" style="max-width:420px">`;
+  const ytop=112-L*62,hw=(112-ytop)/70*50;
+  if(L>.01)s+=`<polygon points="150,112 ${150-hw},${ytop} ${150+hw},${ytop}" fill="${liq}"/>`;
+  s+=`<polygon points="96,40 204,40 150,112" fill="none" stroke="#f1f5f9" stroke-width="5"/><polyline points="94,38 150,114 206,38" fill="none" stroke="#94a3b8" stroke-width="3"/><line x1="150" y1="112" x2="150" y2="142" stroke="#94a3b8" stroke-width="5"/>`;
+  if(!salt&&p>.04)SANDPTS.forEach(([x,y],i)=>{if(i<26*clamp(p/.3))s+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#c8a165"/>`});
+  if(salt&&L>.05)for(let i=0;i<10;i++){const y=lerp(108,ytop+4,(i*37%10)/10),w=(112-y)/70*50*.7;s+=`<rect x="${150+w*Math.sin(i*2.1+p*9)}" y="${y}" width="2.6" height="2.6" fill="#fff" stroke="#93c5fd" stroke-width=".5"/>`}
+  if(p>.3&&p<.98){const q=(p*30)%1;s+=`<ellipse cx="150" cy="${146+q*18}" rx="2.6" ry="3.6" fill="${liq}" stroke="#7aa7d6" stroke-width=".6"/>`}
+  const bh=B*52;s+=`<rect x="108" y="${218-bh}" width="84" height="${bh}" fill="${liq}"/>`;
+  if(salt&&B>.05)for(let i=0;i<Math.round(B*16);i++)s+=`<rect x="${114+(i*29)%72}" y="${216-((i*17)%Math.max(4,bh-6))}" width="2.6" height="2.6" fill="#fff" stroke="#93c5fd" stroke-width=".5"/>`;
+  s+=`<polyline points="106,156 106,220 194,220 194,156" fill="none" stroke="#64748b" stroke-width="3"/>`;
+  if(p>.9){s+=salt?`<text x="225" y="80" class="lab" fill="${C.red}">Nothing is caught!</text><text x="225" y="98" class="tick">salt is dissolved,</text><text x="225" y="112" class="tick">so it passes through</text><text x="206" y="196" class="lab" fill="${C.blue}">Filtrate =</text><text x="206" y="212" class="lab" fill="${C.blue}">still salt water</text>`
+    :`<text x="214" y="96" class="lab" fill="#a16207">Residue (sand)</text><line x1="212" y1="92" x2="168" y2="98" stroke="#a16207"/><text x="206" y="200" class="lab" fill="${C.blue}">Filtrate (water)</text>`}
+  s+=`<text x="38" y="30" class="tick">filter paper</text>`;
+  return s+'</svg>'}
+function fEvap(p,what='salt'){const t=p*6;let s=`<svg viewBox="0 0 300 200" class="plot" style="max-width:400px">`;
+  const lv=1-clamp(p/.85),rx=60,cy=96;
+  s+=`<path d="M${150-rx} ${cy-12} Q150 ${cy+30} ${150+rx} ${cy-12}" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>`;
+  if(lv>.02)s+=`<ellipse cx="150" cy="${cy-6+ (1-lv)*10}" rx="${rx*(.4+.55*lv)}" ry="${6+6*lv}" fill="#bfe3ff"/>`;
+  const nc=Math.round(clamp((p-.25)/.7)*16);for(let i=0;i<nc;i++)s+=`<rect x="${120+(i*23)%60}" y="${cy+2-(i%3)*3}" width="5" height="5" fill="#fff" stroke="#94a3b8" transform="rotate(${i*17} ${122+(i*23)%60} ${cy+4})"/>`;
+  if(p<.92)for(let k=0;k<3;k++){const y0=(t*28+k*25)%60;s+=`<path d="M${130+k*20} ${cy-20-y0} q6 -8 0 -16 q-6 -8 0 -16" fill="none" stroke="#94a3b8" stroke-width="2" opacity="${1-y0/60}"/>`}
+  s+=tripod(150,cy+16,p<.95,t);
+  s+=`<text x="12" y="22" class="tick">water evaporates (turns to vapor) ↑</text>`;
+  if(p>.9)s+=`<text x="215" y="${cy+4}" class="lab" fill="${C.ink}">${what} is left!</text>`;
+  return s+'</svg>'}
+function fDistill(p,mix){const eth=mix==='eth';let T,cA=0,cB=0;
+  if(eth){T=p<.2?20+58*p/.2:p<.55?78:p<.65?78+22*(p-.55)/.1:100;cA=clamp((p-.2)/.35);cB=clamp((p-.65)/.35)}
+  else{T=p<.3?20+80*p/.3:100;cB=clamp((p-.3)/.7)}
+  const boiling=eth?((p>.2&&p<.55)||p>.65):p>.3;const t=p*8;
+  let s=`<svg viewBox="0 0 320 242" class="plot" style="max-width:460px">`;
+  const lev=eth?1-.45*cA-.45*cB:1-.8*cB;const fy=148,R=40;
+  // flask liquid
+  const ly=fy+R-2*R*.75*lev;s+=`<clipPath id="fc${_cid}"><circle cx="70" cy="${fy}" r="${R-2}"/></clipPath><rect x="28" y="${ly}" width="84" height="${fy+R-ly}" fill="${eth&&cA<1?'#ddd6fe':'#bfe3ff'}" clip-path="url(#fc${_cid++})"/>`;
+  if(boiling)for(let i=0;i<5;i++){const by=fy+30-((t*40+i*13)%40);s+=`<circle cx="${50+i*10}" cy="${Math.max(by,ly+3)}" r="2.5" fill="none" stroke="#fff" stroke-width="1.2"/>`}
+  if(!eth&&cB>.85)for(let i=0;i<8;i++)s+=`<rect x="${52+i*5}" y="${fy+32-(i%2)*3}" width="4" height="4" fill="#fff" stroke="#94a3b8"/>`;
+  s+=`<circle cx="70" cy="${fy}" r="${R}" fill="none" stroke="#64748b" stroke-width="3"/><rect x="62" y="70" width="16" height="42" fill="#fff" stroke="#64748b" stroke-width="3"/><rect x="61" y="104" width="18" height="8" fill="#fff"/>`;
+  s+=`<line x1="70" y1="40" x2="70" y2="96" stroke="#ef4444" stroke-width="3"/><circle cx="70" cy="98" r="4" fill="#ef4444"/><text x="84" y="48" class="lab" fill="${C.red}">${Math.round(T)} °C</text>`;
+  // condenser
+  s+=`<line x1="78" y1="82" x2="240" y2="152" stroke="#cfe8ff" stroke-width="22" stroke-linecap="round"/><line x1="78" y1="82" x2="246" y2="155" stroke="#64748b" stroke-width="5"/><text x="150" y="102" class="tick" transform="rotate(23 150 102)">condenser (cold water)</text>`;
+  if(boiling)for(let i=0;i<5;i++){const q=(t*.9+i/5)%1;s+=`<circle cx="${lerp(78,240,q)}" cy="${lerp(82,152,q)}" r="3" fill="${q<.55?'#cbd5e1':(eth&&p<.6?'#a78bfa':'#60a5fa')}"/>`}
+  if(boiling){const q=(t*3)%1;s+=`<ellipse cx="248" cy="${160+q*14}" rx="2.4" ry="3.4" fill="${eth&&p<.6?'#a78bfa':'#60a5fa'}"/>`}
+  const beaker=(x,v,col,lab)=>{const h=v*44;return `<rect x="${x+2}" y="${218-h}" width="40" height="${h}" fill="${col}"/><polyline points="${x},176 ${x},220 ${x+44},220 ${x+44},176" fill="none" stroke="#64748b" stroke-width="3"/><text x="${x+22}" y="232" class="tick" text-anchor="middle">${lab}</text>`};
+  if(eth){if(p<.6)s+=beaker(226,cA*.9,'#ddd6fe','ethanol');else{s+=beaker(272,.9,'#ddd6fe','ethanol')+beaker(226,cB*.9,'#bfe3ff','water')}}
+  else s+=beaker(226,cB*.9,'#bfe3ff','pure water');
+  s+=tripod(70,fy+R+2,true,t);
+  return s+'</svg>'}
+const IRONPTS=(()=>{const r=rng(5),a=[];for(let i=0;i<44;i++)a.push({x:50+r()*200,y:170+r()*22,fe:i%3===0,ox:(r()-.5)*30,oy:r()*10});return a})();
+function fMagnet(p){const mx=40+220*p;let s=`<svg viewBox="0 0 300 220" class="plot" style="max-width:420px"><ellipse cx="150" cy="186" rx="118" ry="22" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>`;
+  let got=0;IRONPTS.forEach(q=>{if(!q.fe){s+=`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${PC.sand}" stroke="#c8a165"/>`;return}
+    const k=clamp((mx-(q.x-24))/34);if(k>=1)got++;const x=lerp(q.x,mx+q.ox,ease(k)),y=lerp(q.y,72+q.oy,ease(k));s+=`<rect x="${x-3}" y="${y-1.5}" width="7" height="3" fill="${PC.iron}" transform="rotate(${q.ox*6} ${x} ${y})"/>`});
+  s+=`<path d="M${mx-26} 10 L${mx-26} 50 Q${mx-26} 66 ${mx-10} 66 L${mx-10} 50 L${mx-10} 26 L${mx+10} 26 L${mx+10} 50 L${mx+10} 66 Q${mx+26} 66 ${mx+26} 50 L${mx+26} 10 Z" fill="${C.red}"/><rect x="${mx-26}" y="56" width="16" height="10" fill="#cbd5e1"/><rect x="${mx+10}" y="56" width="16" height="10" fill="#cbd5e1"/>`;
+  return {svg:s+'</svg>',got,total:IRONPTS.filter(q=>q.fe).length}}
+const IODPTS=(()=>{const r=rng(9),a=[];for(let i=0;i<40;i++)a.push({x:108+r()*84,y:118+r()*10,io:i%2===0});return a})();
+function fSublime(p){const t=p*8;let s=`<svg viewBox="0 0 300 220" class="plot" style="max-width:420px">`;
+  s+=`<rect x="80" y="30" width="140" height="8" rx="3" fill="#dbeafe" stroke="#64748b" stroke-width="2"/><text x="150" y="22" class="tick" text-anchor="middle">cold glass plate</text>`;
+  const nc=Math.round(clamp((p-.2)/.75)*26);for(let i=0;i<nc;i++)s+=`<polygon points="${96+(i*41)%110},39 ${100+(i*41)%110},${46+(i%3)*2} ${104+(i*41)%110},39" fill="${PC.iod}"/>`;
+  if(p>.1&&p<.95)for(let k=0;k<7;k++){const q=(t*.6+k/7)%1;s+=`<circle cx="${110+(k*29)%80+Math.sin(t*3+k)*6}" cy="${lerp(112,50,q)}" r="${7+5*q}" fill="#a78bfa" opacity="${.35*(1-q)+.1}"/>`}
+  const gone=clamp((p-.1)/.8);IODPTS.forEach((q,i)=>{if(q.io&&i/40>gone*1.05-.02&&gone<.98||!q.io)s+=q.io?`<rect x="${q.x}" y="${q.y}" width="5" height="4" fill="${PC.iod}" transform="rotate(30 ${q.x} ${q.y})"/>`:`<circle cx="${q.x}" cy="${q.y}" r="3" fill="#f5f5f4" stroke="#a8a29e"/>`});
+  s+=`<path d="M92 112 Q150 150 208 112" fill="none" stroke="#64748b" stroke-width="3"/>`+tripod(150,136,true,t);
+  s+=`<text x="12" y="90" class="lab" fill="${PC.iod}">${p>.1&&p<.95?'purple iodine vapor':''}</text>`;
+  if(p>.9)s+=`<text x="214" y="124" class="lab" fill="#78716c">sand stays</text><text x="214" y="64" class="lab" fill="${PC.iod}">solid iodine</text>`;
+  return s+'</svg>'}
+const INKS={black:{n:'Black ink',dyes:[['#2563eb',.85],['#d946ef',.55],['#eab308',.25]],c:'#111'},green:{n:'Green ink',dyes:[['#2563eb',.85],['#eab308',.25]],c:'#15803d'},orange:{n:'Orange ink',dyes:[['#ef4444',.55],['#eab308',.25]],c:'#ea580c'}};
+function fChroma(p,ink){const I=INKS[ink];const base=178,front=lerp(base,46,p);let s=`<svg viewBox="0 0 300 230" class="plot" style="max-width:360px"><defs><filter id="bl"><feGaussianBlur stdDeviation="2.4"/></filter></defs>`;
+  s+=`<rect x="98" y="196" width="104" height="22" fill="#bfe3ff"/><rect x="126" y="30" width="48" height="178" fill="#fff" stroke="#94a3b8"/><rect x="126" y="${front}" width="48" height="${200-front}" fill="#dbeafe" opacity=".85"/>`;
+  s+=`<line x1="126" y1="${base}" x2="174" y2="${base}" stroke="#94a3b8" stroke-dasharray="3 3"/><line x1="160" y1="24" x2="140" y2="24" stroke="#64748b" stroke-width="4"/>`;
+  if(p<.25)s+=`<circle cx="150" cy="${base}" r="6.5" fill="${I.c}" opacity="${1-p*4}" filter="url(#bl)"/>`;
+  I.dyes.forEach(([c,rf])=>{const y=base-rf*(base-front);s+=`<ellipse cx="150" cy="${y}" rx="9" ry="7" fill="${c}" opacity="${Math.min(.9,.35+p)}" filter="url(#bl)"/>`});
+  s+=`<polyline points="96,150 96,220 204,220 204,150" fill="none" stroke="#64748b" stroke-width="3"/>${p>.08?`<text x="210" y="${front+4}" class="tick">solvent front</text>`:''}<text x="210" y="${base+4}" class="tick">start line</text><text x="10" y="214" class="tick">solvent (water)</text>`;
+  if(p>.9)s+=`<text x="10" y="${base-I.dyes[0][1]*(base-front)+4}" class="tick">weakest attraction</text><text x="10" y="${base-I.dyes[I.dyes.length-1][1]*(base-front)+4}" class="tick">strongest attraction</text>`;
+  return s+'</svg>'}
+const CRY=(()=>{const r=rng(3),a=[];for(let i=0;i<28;i++)a.push({y:62+r()*110,dx:(r()-.5)*16,s:5+r()*7,rot:r()*90});return a})();
+function fCrystal(p){const lv=lerp(.9,.55,p);let s=`<svg viewBox="0 0 300 230" class="plot" style="max-width:340px">`;
+  const top=36,bot=214,yl=bot-(bot-top)*lv;s+=`<rect x="92" y="${yl}" width="116" height="${bot-yl}" fill="#e0f2fe"/>`;
+  for(let i=0;i<8;i++)s+=`<circle cx="${100+(i*37)%100}" cy="${yl+12+(i*23)%(bot-yl-16)}" r="1.6" fill="#94a3b8" opacity="${.4+p*.6}"/>`;
+  s+=`<line x1="150" y1="34" x2="150" y2="176" stroke="#a8a29e" stroke-width="1.5"/>`;
+  CRY.forEach((c,i)=>{const g=clamp(p*1.3-i/40);if(g<=0)return;const z=c.s*g;s+=`<rect x="${150+c.dx*g-z/2}" y="${c.y-z/2}" width="${z}" height="${z}" fill="#fff" stroke="#cbd5e1" transform="rotate(${c.rot} ${150+c.dx*g} ${c.y})" opacity=".95"/>`});
+  s+=`<rect x="70" y="28" width="160" height="8" rx="4" fill="#facc15"/><polygon points="230,28 244,32 230,36" fill="#f5d0a9"/><polyline points="90,30 90,216 210,216 210,30" fill="none" stroke="#64748b" stroke-width="3"/>`;
+  s+=`<text x="215" y="${yl+4}" class="tick">water level</text>`;
+  return s+'</svg>'}
+const MARB=(()=>{const r=rng(21),a=[];for(let i=0;i<16;i++)a.push({x:95+r()*110,y:70+r()*30,red:i%2===0,d:r()*.4});return a})();
+function fHand(p){let s=`<svg viewBox="0 0 300 200" class="plot" style="max-width:400px"><rect x="85" y="60" width="130" height="50" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>`;
+  s+=`<path d="M20 150 Q60 195 100 150" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/><path d="M200 150 Q240 195 280 150" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/><text x="60" y="194" class="tick" text-anchor="middle">red</text><text x="240" y="194" class="tick" text-anchor="middle">blue</text>`;
+  let ri=0,bi=0;MARB.forEach(m=>{const k=ease(clamp((p-m.d)/.5));const tx=m.red?40+(ri++%5)*10:220+(bi++%5)*10,ty=160-Math.floor((m.red?ri:bi)/6)*8;
+    s+=`<circle cx="${lerp(m.x,tx,k)}" cy="${lerp(m.y,ty,k)-Math.sin(k*Math.PI)*30}" r="7" fill="${m.red?'#ef4444':'#3b82f6'}" stroke="#fff"/>`});
+  return s+'<text x="150" y="40" class="tick" text-anchor="middle">pick them out by color</text></svg>'}
+
+/* ============ WIDGETS ============ */
+const W={};
+W.parts=el=>{let mode='homog';const r=rng(42),cols=10,rows=9,X0=16,Y0=14,CW=26,CH=24;const L={};
+  const cells=[];for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)cells.push([i,j]);
+  const P=(i,j,c)=>({x:X0+(j+.5)*CW+(r()-.5)*9,y:Y0+(i+.5)*CH+(r()-.5)*8,c,ph:r()*6.28,band:Math.floor(i/3)});
+  L.pure=shufR(cells,r).slice(0,54).map(([i,j])=>P(i,j,'a'));
+  L.homog=[];[0,1,2].forEach(b=>shufR(cells.filter(c=>Math.floor(c[0]/3)===b),r).slice(0,18).forEach(([i,j],k)=>L.homog.push(P(i,j,k%2?'a':'b'))));
+  L.heterog=[];[[0,'b',17],[1,'mix',18],[2,'a',19]].forEach(([b,c,n])=>shufR(cells.filter(x=>Math.floor(x[0]/3)===b),r).slice(0,n).forEach(([i,j],k)=>L.heterog.push(P(i,j,c==='mix'?(k%6===0?'b':'a'):c))));
+  const NM={pure:'Pure substance',homog:'Homogeneous mixture',heterog:'Heterogeneous mixture'};
+  el.innerHTML=`<div class="wt">TRY IT · zoom in on the particles</div><div class="ctrls">${Object.keys(NM).map(k=>`<button class="btn small ghost" data-m="${k}">${NM[k]}</button>`).join('')}</div><div class="wgrid" style="grid-template-columns:1fr minmax(170px,240px)"><div class="g"></div><div class="readout r"></div></div>`;
+  function cnt(){const c=[0,1,2].map(b=>({a:0,b:0}));L[mode].forEach(p=>c[p.band][p.c]++);return c}
+  function txt(){const c=cnt();const rowsH=['Top','Middle','Bottom'].map((n,i)=>`<tr><td>${n}</td><td style="color:${PC.a}">● ${c[i].a}</td>${mode==='pure'?'':`<td style="color:${PC.b}">● ${c[i].b}</td>`}</tr>`).join('');
+    $('.r',el).innerHTML=`<b>${NM[mode]}</b><table class="dt" style="margin:6px 0"><tr><th>Part</th><th>blue</th>${mode==='pure'?'':'<th>orange</th>'}</tr>${rowsH}</table>`+
+      (mode==='pure'?'Only <b>one type</b> of particle. Fixed composition.':mode==='homog'?'Every part has about the <b>same mix</b> → <b>uniform</b>, one phase. Also called a <b>solution</b>.':'The parts are <b>different</b> (orange on top, blue at the bottom) → <b>not uniform</b>, you can see layers.')}
+  function draw(t){let s=`<svg viewBox="0 0 292 244" class="plot" style="max-width:380px"><rect x="6" y="6" width="280" height="232" rx="14" fill="#f8fbff" stroke="#9fb3d1" stroke-width="2"/>`;
+    [1,2].forEach(b=>s+=`<line x1="10" y1="${Y0+b*3*CH}" x2="282" y2="${Y0+b*3*CH}" stroke="#c6d3ea" stroke-dasharray="5 4"/>`);
+    L[mode].forEach(p=>{s+=`<circle cx="${p.x+Math.sin(t*3+p.ph)*2.2}" cy="${p.y+Math.cos(t*2.4+p.ph*1.3)*2.2}" r="7" fill="${PC[p.c]}" stroke="#fff" stroke-width="1"/>`});
+    $('.g',el).innerHTML=s+'</svg>'}
+  function setM(m){mode=m;$$('[data-m]',el).forEach(b=>b.classList.toggle('on',b.dataset.m===m));txt()}
+  el.addEventListener('click',e=>{if(e.target.dataset.m)setM(e.target.dataset.m)});setM('homog');loop(el,100000,p=>draw(p*100))};
+
+W.salt=el=>{el.innerHTML=`<div class="wt">TRY IT · make salt water, then get the salt back</div>${slider('Salt added to 100 g of water','s',5,35,5,20,'g')}<div class="ctrls"><button class="btn small" data-a="ev">▶ Evaporate the water</button><button class="btn small ghost" data-a="rs">Reset</button></div><div class="wgrid"><div class="readout r"></div><div class="g"></div></div>`;
+  let ev=0;
+  function draw(){const s=val(el,'s'),lv=1-ev;let g=`<svg viewBox="0 0 260 200" class="plot" style="max-width:340px"><rect x="20" y="172" width="220" height="20" rx="4" fill="#334155"/><rect x="150" y="176" width="70" height="12" fill="#a7f3d0"/><text x="185" y="186" text-anchor="middle" font-size="11" font-weight="800" fill="#064e3b">${fx(100*lv+s,0)} g</text>`;
+    const top=50,bot=166,yl=bot-(bot-top-14)*(.25+.75*lv);if(lv>.01)g+=`<rect x="62" y="${yl}" width="106" height="${bot-yl}" fill="#bfe3ff"/>`;
+    const n=s;for(let i=0;i<n;i++){const x=68+(i*37)%94,y=lv>.05?yl+6+(i*53)%Math.max(6,bot-yl-10):bot-5-(i%3)*4;g+=`<rect x="${x}" y="${y}" width="${lv>.05?3:5}" height="${lv>.05?3:5}" fill="#fff" stroke="#94a3b8" stroke-width=".6"/>`}
+    g+=`<polyline points="58,40 58,168 172,168 172,40" fill="none" stroke="#64748b" stroke-width="3"/>`;
+    if(ev>0&&ev<1)for(let k=0;k<3;k++)g+=`<path d="M${90+k*22} ${yl-10-(ev*200+k*14)%30} q5 -6 0 -12 q-5 -6 0 -12" fill="none" stroke="#94a3b8" stroke-width="2"/>`;
+    $('.g',el).innerHTML=g+'</svg>';
+    $('.r',el).innerHTML=ev<1?`Salt + water → <b>salt water</b> (a mixture).<br>• No new substance forms — the salt is <b>still salt</b> (it tastes salty), the water is <b>still water</b>.<br>• Change the slider: more or less salt → <b>variable composition</b>.<br>• Mass on the scale: 100 g + ${s} g = <b>${100+s} g</b>.`
+      :`The water evaporated and <b>${s} g of salt</b> is left — the same salt we added.<br>✅ A mixture can be separated by a <b>physical process</b> (evaporation).`}
+  bind(el,()=>{ev=0;draw()});el.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==='ev')runAnim(el,3500,p=>{ev=p;draw()});if(a==='rs'){stopAnim(el);ev=0;draw()}});draw()};
+
+W.dressing=el=>{const r=rng(8);const N=46;const ps=[];for(let i=0;i<N;i++){const oil=i<20;ps.push({oil,hx:28+((i%(oil?20:26))*(oil?11.4:8.8)),hy:oil?62+Math.floor(r()*3)*9+r()*4:110+r()*66,rx:28+r()*220,ry:62+r()*114,ph:r()*6.28})}
+  el.innerHTML=`<div class="wt">TRY IT · shake the salad dressing, then wait</div><div class="ctrls"><button class="btn small" data-a="sh">🫙 Shake & wait</button></div><div class="wgrid" style="grid-template-columns:1fr minmax(160px,240px)"><div class="g"></div><div class="readout r"></div></div>`;
+  let e=1,shake=0;
+  function draw(t=0){let s=`<svg viewBox="0 0 280 200" class="plot" style="max-width:340px"><g transform="translate(${shake?Math.sin(t*90)*8:0} 0)">`;
+    s+=`<rect x="20" y="48" width="240" height="140" rx="16" fill="#fff7ed"/>`;
+    if(e>.9)s+=`<rect x="22" y="52" width="236" height="44" fill="#fde68a" opacity="${(e-.9)*10}"/><rect x="22" y="96" width="236" height="90" rx="8" fill="#fca5a5" opacity="${(e-.9)*6}"/>`;
+    ps.forEach(p=>{const k=ease(e);const x=lerp(p.rx,p.hx,k)+Math.sin(t*4+p.ph)*1.5,y=lerp(p.ry,p.hy,k);s+=`<circle cx="${x}" cy="${y}" r="${p.oil?7:5}" fill="${p.oil?'#facc15':'#b45309'}" opacity=".9"/>`});
+    s+=`<rect x="20" y="48" width="240" height="140" rx="16" fill="none" stroke="#64748b" stroke-width="3"/><rect x="100" y="30" width="80" height="18" rx="4" fill="#94a3b8"/></g>`;
+    if(e>.95)s+=`<text x="270" y="78" class="lab" text-anchor="end" fill="#a16207">oil</text><text x="270" y="150" class="lab" text-anchor="end" fill="#9a3412">vinegar</text>`;
+    $('.g',el).innerHTML=s+'</svg>';
+    $('.r',el).innerHTML=shake?'Shaking spreads tiny oil drops through the vinegar…':e<.95?'Waiting… the oil drops rise because oil is <b>less dense</b>.':'<b>Two visible layers</b> → heterogeneous mixture. Oil (less dense) floats on top; oil and vinegar do <b>not</b> mix completely.'}
+  el.addEventListener('click',ev=>{if(ev.target.dataset.a==='sh')runAnim(el,5200,p=>{shake=p<.18;e=p<.18?0:clamp((p-.22)/.7);draw(p*20)})});draw()};
+
+W.states=el=>{const EX={'gas-gas':['Air','Oxygen (and argon) mixed in nitrogen.','🌬️'],'gas-liquid':['Soda','Carbon dioxide gas dissolved in water. (Also: oxygen dissolved in seawater.)','🥤'],'liquid-liquid':['Vinegar','Acetic acid mixed in water. (Also: rainwater mixing with seawater.)','🧴'],'solid-liquid':['Salt water','Salt dissolved in water.','🧂'],'solid-solid':['Steel (an alloy)','Carbon mixed in iron.','🔩'],'liquid-solid':['Dental amalgam','Liquid mercury mixed with silver and other metals.','🦷'],'liquid-gas':['Moist air you breathe out','Water droplets in air (from your textbook table).','😮‍💨']};
+  let a='gas',b='liquid';const S=['gas','liquid','solid'];
+  el.innerHTML=`<div class="wt">TRY IT · solutions in every state</div><div class="ctrls"><span style="min-width:150px">Substance mixed in:</span>${S.map(k=>`<button class="btn small ghost" data-a="${k}">${k}</button>`).join('')}</div><div class="ctrls"><span style="min-width:150px">Main substance:</span>${S.map(k=>`<button class="btn small ghost" data-b="${k}">${k}</button>`).join('')}</div><div class="readout r" style="font-size:16px"></div>`;
+  function draw(){$$('[data-a]',el).forEach(x=>x.classList.toggle('on',x.dataset.a===a));$$('[data-b]',el).forEach(x=>x.classList.toggle('on',x.dataset.b===b));const e=EX[a+'-'+b];
+    $('.r',el).innerHTML=`<b>${a[0].toUpperCase()+a.slice(1)} in ${b}</b><br>`+(e?`<span style="font-size:2rem">${e[2]}</span> <b>${e[0]}</b> — ${e[1]}<br><span class="mut">This solution is a <b>${b}</b>: it has the state of the main substance.</span>`:'<span class="mut">Your lesson has no example of this one — try another pair.</span>')}
+  el.addEventListener('click',e=>{if(e.target.dataset.a){a=e.target.dataset.a;draw()}if(e.target.dataset.b){b=e.target.dataset.b;draw()}});draw()};
+
+W.alloy=el=>{el.innerHTML=`<div class="wt">TRY IT · why is steel harder than pure iron?</div>${slider('Carbon atoms added','c',0,6,1,0,'')}<div class="ctrls"><button class="btn small" data-a="push">👉 Push the top layers</button></div><div class="g"></div><div class="readout r"></div>`;
+  let sh=0;const CP=[[2,1.5],[5,1.5],[3.5,1.5],[1,0.5],[6,2.5],[4,3.5]];
+  function draw(){const c=val(el,'c'),R=15,D=32;let s=`<svg viewBox="0 0 320 190" class="plot" style="max-width:420px">`;
+    for(let i=0;i<5;i++)for(let j=0;j<8;j++){const x=30+j*D+(i<2?sh:0),y=30+i*D;s+=`<circle cx="${x}" cy="${y}" r="${R}" fill="${i<2?'#9ca3af':'#a1a1aa'}" stroke="#52525b" stroke-width="1.5"/>`}
+    CP.slice(0,c).forEach(([j,i])=>{const x=30+(j+.5)*D+(i<2?sh:0),y=30+i*D;s+=`<circle cx="${x}" cy="${y}" r="7" fill="#111"/>`});
+    s+=`<line x1="8" y1="${30+1.5*D}" x2="312" y2="${30+1.5*D}" stroke="${C.red}" stroke-dasharray="5 4" opacity=".5"/>`;
+    const h=15+c*13;s+=`<text x="10" y="186" class="tick">gray = iron atoms · black = carbon atoms</text></svg>`;
+    $('.g',el).innerHTML=s;$('.r',el).innerHTML=`Hardness: <span style="display:inline-block;width:150px;height:12px;background:#e2e7f0;border-radius:6px;vertical-align:middle"><span style="display:block;height:100%;width:${h}%;background:${C.green};border-radius:6px"></span></span> ${c===0?'<b>pure iron</b> — the layers slide easily, so it bends.':`<b>steel</b> — the carbon atoms <b>block</b> the layers from sliding → harder and stronger.`}`}
+  bind(el,()=>{sh=0;draw()});el.addEventListener('click',e=>{if(e.target.dataset.a==='push'){const c=val(el,'c');const max=c===0?32:Math.max(2,8-c);runAnim(el,1600,p=>{sh=max*ease(p<.6?p/.6:1);draw()})}});draw()};
+
+W.magnet=el=>{el.innerHTML=`<div class="wt">TRY IT · separate iron from sand</div>${slider('Move the magnet','m',0,1,0.01,0,'')}<div class="pl ctrls"></div><div class="g"></div><div class="readout r"></div>`;
+  function draw(){const o=fMagnet(val(el,'m'));$('.g',el).innerHTML=o.svg;$('.r',el).innerHTML=`Iron collected: <b>${o.got} / ${o.total}</b>. ${o.got===o.total?'✅ All the iron is on the magnet; the sand stays in the dish. Iron is <b>attracted</b> to a magnet, sand is <b>not</b> — a difference in a <b>physical property</b>.':'Iron is attracted to the magnet; sand is not.'}`}
+  bind(el,draw);player(el,'m',3500,draw,$('.pl',el));draw()};
+
+W.filter=el=>{let mix='sand';el.innerHTML=`<div class="wt">TRY IT · filtration (and what it can't do)</div><div class="ctrls"><button class="btn small ghost" data-x="sand">Sand + water</button><button class="btn small ghost" data-x="salt">Salt water</button><button class="btn small" data-a="go">▶ Filter it</button><button class="btn small ghost" data-a="ev" style="display:none">▶ Now evaporate the filtrate</button></div><div class="g"></div><div class="readout r"></div>`;
+  function show(p){$('.g',el).innerHTML=fFilter(p,mix==='salt');$('.r',el).innerHTML=p<1?'1 Pour the mixture into the filter paper → 2 the solid is trapped → 3 the liquid passes through into the flask.':mix==='salt'?'Filtration did <b>not</b> separate salt water: dissolved salt goes through the paper. Use <b>evaporation</b> instead ↓':'✅ The <b>residue</b> (sand) stays in the paper; the <b>filtrate</b> (water) passes through. Filtration separates an <b>undissolved solid</b> from a liquid.';$('[data-a=ev]',el).style.display=p>=1&&mix==='salt'?'':'none'}
+  function setX(x){mix=x;$$('[data-x]',el).forEach(b=>b.classList.toggle('on',b.dataset.x===x));stopAnim(el);show(0)}
+  el.addEventListener('click',e=>{if(e.target.dataset.x)setX(e.target.dataset.x);const a=e.target.dataset.a;if(a==='go')runAnim(el,4200,show);
+    if(a==='ev'){e.target.style.display='none';runAnim(el,4000,p=>{$('.g',el).innerHTML=fEvap(p);$('.r',el).innerHTML=p<1?'Heating… the water evaporates.':'✅ <b>Evaporation</b> separates a <b>dissolved solid</b> from a liquid: the water leaves as vapor, the salt stays.'})}});setX('sand')};
+
+W.distill=el=>{let mix='salt';el.innerHTML=`<div class="wt">TRY IT · distillation</div><div class="ctrls"><button class="btn small ghost" data-x="salt">Salt water</button><button class="btn small ghost" data-x="eth">Water + ethanol</button></div>${slider('Time','t',0,1,0.01,0,'')}<div class="pl ctrls"></div><div class="g"></div><div class="readout r"></div>`;
+  function draw(){const p=val(el,'t');$('.g',el).innerHTML=fDistill(p,mix);
+    $('.r',el).innerHTML=mix==='salt'?(p<.3?'Heating the salt water…':p<.9?'Water boils at <b>100 °C</b> → vapor → cooled in the condenser → liquid drips into the flask. Salt does not boil.':'✅ Pure water collected; the salt is left in the flask.')
+      :(p<.2?'Heating… Ethanol boils at <b>78 °C</b>, water at <b>100 °C</b>.':p<.55?'At 78 °C the <b>ethanol</b> (lower boiling point) boils first and is collected.':p<.65?'Ethanol is gone — the temperature rises again…':'At 100 °C the <b>water</b> boils and is collected in a second flask. ✅ Separated by <b>different boiling points</b>.')}
+  function setX(x){mix=x;$$('[data-x]',el).forEach(b=>b.classList.toggle('on',b.dataset.x===x));setVal(el,'t',0);draw()}
+  el.addEventListener('click',e=>{if(e.target.dataset.x)setX(e.target.dataset.x)});bind(el,draw);player(el,'t',8000,draw,$('.pl',el));setX('salt')};
+
+W.sublime=el=>{el.innerHTML=`<div class="wt">TRY IT · separate iodine from sand</div>${slider('Heating time','t',0,1,0.01,0,'')}<div class="pl ctrls"></div><div class="g"></div><div class="readout r"></div>`;
+  function draw(){const p=val(el,'t');$('.g',el).innerHTML=fSublime(p);$('.r',el).innerHTML=p<.1?'A mixture of iodine (purple crystals) and sand (white grains).':p<.9?'Iodine changes <b>directly from solid to gas</b> (purple vapor) — it does not melt. Sand does not change.':'✅ The vapor cools on the cold plate and forms <b>solid iodine</b> again. The sand stays in the dish.'}
+  bind(el,draw);player(el,'t',6000,draw,$('.pl',el));draw()};
+
+W.chroma=el=>{let ink='black';el.innerHTML=`<div class="wt">TRY IT · paper chromatography</div><div class="ctrls">${Object.keys(INKS).map(k=>`<button class="btn small ghost" data-x="${k}">${INKS[k].n}</button>`).join('')}</div>${slider('Time','t',0,1,0.01,0,'')}<div class="pl ctrls"></div><div class="g"></div><div class="readout r"></div>`;
+  function draw(){const p=val(el,'t');$('.g',el).innerHTML=fChroma(p,ink);const I=INKS[ink];
+    $('.r',el).innerHTML=p<.1?'A drop of ink on the start line. The bottom of the paper sits in the solvent (water).':p<.9?'The solvent moves up the paper and carries the dyes. Each dye moves at a <b>different speed</b>.':`✅ ${I.n} contains <b>${I.dyes.length} dyes</b>. The top spot has the <b>weakest attraction</b> to the paper (moves fastest); the lowest spot has the <b>strongest</b>.`}
+  function setX(x){ink=x;$$('[data-x]',el).forEach(b=>b.classList.toggle('on',b.dataset.x===x));setVal(el,'t',0);draw()}
+  el.addEventListener('click',e=>{if(e.target.dataset.x)setX(e.target.dataset.x)});bind(el,draw);player(el,'t',6000,draw,$('.pl',el));setX('black')};
+
+W.crystal=el=>{el.innerHTML=`<div class="wt">TRY IT · grow rock candy</div>${slider('Days','t',0,7,0.1,0,'')}<div class="pl ctrls"></div><div class="g"></div><div class="readout r"></div>`;
+  function draw(){const d=val(el,'t'),p=d/7;$('.g',el).innerHTML=fCrystal(p);$('.r',el).innerHTML=`Day ${fx(d,1)}: water evaporates → the sugar solution becomes <b>more concentrated</b> → sugar comes out of solution as <b>crystals</b> on the string.${p>.95?' ✅ Crystallization produces <b>highly pure</b> solids.':''}`}
+  bind(el,draw);player(el,'t',7000,draw,$('.pl',el));draw()};
+
+/* separation lab */
+const TECH={filter:['Filtration','🧻'],evap:['Evaporation','♨️'],distill:['Distillation','⚗️'],magnet:['Magnet','🧲'],sublime:['Sublimation','💨'],chroma:['Chromatography','🌈'],crystal:['Crystallization','💎'],hand:['By hand','✋']};
+const NEED={filter:'Filtration separates an <b>undissolved solid</b> from a liquid.',evap:'Evaporation removes a liquid and leaves a <b>dissolved solid</b> behind.',distill:'Distillation separates substances with <b>different boiling points</b> by boiling and condensing.',magnet:'A magnet only works if one substance is <b>attracted</b> to it (like iron).',sublime:'Sublimation works when one solid turns <b>straight into a gas</b> and the other does not.',chroma:'Chromatography separates substances by how fast they <b>move along paper</b>.',crystal:'Crystallization grows <b>pure solid crystals</b> from a solution.',hand:'Separating by hand works only for <b>big pieces</b> you can see and pick out.'};
+const MIX=[
+ {k:'sand',n:'Sand + water',goal:'get the sand out of the water',ok:{filter:''},hint:'the sand does not dissolve.',f:p=>fFilter(p,false)},
+ {k:'salt',n:'Salt water',goal:'get the salt back',ok:{evap:'',distill:'Distillation also works — and it saves the water too!',crystal:'Crystallization works too — it also relies on evaporating the water.'},hint:'the salt is dissolved.',f:p=>fEvap(p)},
+ {k:'water',n:'Salt water',goal:'get pure drinking water',ok:{distill:''},hint:'you want to keep the water, so it must be boiled and condensed.',f:p=>fDistill(p,'salt')},
+ {k:'iron',n:'Iron filings + sand',goal:'separate the iron from the sand',ok:{magnet:''},hint:'only iron is attracted to a magnet.',f:p=>fMagnet(p).svg},
+ {k:'iod',n:'Iodine + sand',goal:'separate the two solids',ok:{sublime:''},hint:'iodine changes directly from solid to gas.',f:p=>fSublime(p)},
+ {k:'ink',n:'Black ink',goal:'find which colored dyes are in it',ok:{chroma:''},hint:'the dyes move at different speeds along paper.',f:p=>fChroma(p,'black')},
+ {k:'liq',n:'Two colorless liquids (water + ethanol)',goal:'separate the two liquids',ok:{distill:''},hint:'they have different boiling points (78 °C and 100 °C).',f:p=>fDistill(p,'eth')},
+ {k:'sugar',n:'Sugar water',goal:'grow large, very pure sugar crystals',ok:{crystal:''},hint:'you want big, pure crystals to form slowly from the solution.',f:p=>fCrystal(p)},
+ {k:'marb',n:'Red + blue marbles (same size and mass)',goal:'separate them by color',ok:{hand:''},hint:'they are big, and only their color is different.',f:p=>fHand(p)}];
+W.lab=el=>{let m=0;el.innerHTML=`<div class="wt">SEPARATION LAB · pick a mixture, then a technique</div><div class="ctrls mx"></div><div class="readout goal"></div><div class="ctrls tc"></div><div class="g"></div><div class="readout r"></div>`;
+  $('.mx',el).innerHTML=MIX.map((x,i)=>`<button class="btn small ghost" data-m="${i}">${x.n}${x.k==='water'?' (water)':x.k==='salt'?' (salt)':''}</button>`).join('');
+  $('.tc',el).innerHTML=Object.entries(TECH).map(([k,v])=>`<button class="btn small" data-t="${k}">${v[1]} ${v[0]}</button>`).join('');
+  function setM(i){m=i;stopAnim(el);$$('[data-m]',el).forEach(b=>b.classList.toggle('on',+b.dataset.m===i));$('.goal',el).innerHTML=`<b>${MIX[i].n}</b> — goal: ${MIX[i].goal}. Which technique?`;$('.g',el).innerHTML='';$('.r',el).innerHTML='<span class="mut">Choose a technique above.</span>'}
+  el.addEventListener('click',e=>{const d=e.target.dataset;if(d.m!=null)setM(+d.m);if(d.t){const M=MIX[m],ok=d.t in M.ok;
+    if(!ok){stopAnim(el);$('.g',el).innerHTML='';$('.r',el).innerHTML=`<span class="bad-t">❌ ${TECH[d.t][0]} won't work here.</span> ${NEED[d.t]} Think: ${M.hint}`;return}
+    $('.r',el).innerHTML=`<span class="ok-t">✅ ${TECH[d.t][0]}!</span> ${M.ok[d.t]||NEED[d.t]}`;
+    const f=d.t==='distill'&&M.k==='salt'?(p=>fDistill(p,'salt')):d.t==='crystal'&&M.k==='salt'?(p=>fEvap(p)):M.f;runAnim(el,5000,p=>{$('.g',el).innerHTML=f(p)})}});setM(0)};
+
+/* ---------- early ideas widgets ---------- */
+W.cut=el=>{let n=0;el.innerHTML=`<div class="wt">TRY IT · can you cut forever?</div><div class="ctrls"><button class="btn small" data-a="1">✂ Cut in half</button><button class="btn small" data-a="10">✂ Cut 10 times</button><button class="btn small ghost" data-a="0">Reset</button></div><div class="g"></div><div class="readout r"></div>`;
+  const CUTS=71;
+  function draw(){const shown=Math.min(n,6);let s=`<svg viewBox="0 0 340 120" class="plot" style="max-width:460px">`;let x=10;
+    for(let k=0;k<=shown;k++){const z=70/Math.pow(Math.SQRT2,k);s+=`<rect x="${x}" y="${80-z}" width="${z}" height="${z}" rx="3" fill="#f5b301" stroke="#b7791f" opacity="${k===shown?1:.35}"/><text x="${x+z/2}" y="100" class="tick" text-anchor="middle">${k===0?'whole':'1/'+Math.pow(2,k)}</text>`;x+=z+12}
+    if(n>6)s+=`<text x="${x+4}" y="60" class="lab" fill="${C.ink}">… ${n} cuts</text>`;
+    if(n>=CUTS)s+=`<circle cx="315" cy="50" r="10" fill="#f5b301" stroke="#b7791f"/><text x="315" y="80" class="tick" text-anchor="middle">1 atom</text>`;
+    $('.g',el).innerHTML=s+'</svg>';
+    $('.r',el).innerHTML=`Cuts: <b>${n}</b>. `+(n===0?'Start with 1 g of gold. Predict: can you keep cutting forever?':n<CUTS?`Each piece is 1/2<sup>${n}</sup> of the start. ${n>12?'Far too small to see — but is there a smallest piece?':''}`:'<b>You have reached a single gold atom</b> (1 g of gold has about 3 × 10²¹ atoms, so it takes about 71 halvings).<br>Democritus said cutting must stop at a tiny piece he called <b>atomos</b>. Many other Greeks thought matter could be divided <b>endlessly</b>.')}
+  el.addEventListener('click',e=>{const a=e.target.dataset.a;if(a==null)return;n=a==='0'?0:Math.min(CUTS,n+(+a));draw()});draw()};
+
+W.diamond=el=>{const E={fire:{c:'#ef4444',x:150,y:90,p:['hot','dry'],eg:'a campfire feels hot and dry'},earth:{c:'#16a34a',x:210,y:150,p:['dry','cold'],eg:'soil and rock feel cold and dry'},water:{c:'#2563eb',x:150,y:210,p:['cold','wet'],eg:'water feels cold and wet'},air:{c:'#38bdf8',x:90,y:150,p:['hot','wet'],eg:'warm, humid air feels hot and wet'}};
+  const PR={hot:[86,84],dry:[214,84],cold:[214,224],wet:[86,224]};const OPP={hot:'cold',cold:'hot',wet:'dry',dry:'wet'};let sel='fire';
+  el.innerHTML=`<div class="wt">TRY IT · tap an element or a property</div><div class="wgrid" style="grid-template-columns:minmax(200px,300px) 1fr"><div class="g"></div><div class="readout r"></div></div>`;
+  function draw(){const isP=sel in PR;let s=`<svg viewBox="0 0 300 300" class="plot" style="max-width:300px">`;
+    Object.entries(E).forEach(([k,e])=>{const on=isP?e.p.includes(sel):k===sel;s+=`<g data-s="${k}" style="cursor:pointer"><polygon points="${e.x},${e.y-58} ${e.x+58},${e.y} ${e.x},${e.y+58} ${e.x-58},${e.y}" fill="${e.c}" opacity="${on?1:.32}" stroke="#fff" stroke-width="3" data-s="${k}"/><text x="${e.x}" y="${e.y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" data-s="${k}">${k.toUpperCase()}</text></g>`});
+    Object.entries(PR).forEach(([k,[x,y]])=>{const on=isP?k===sel:E[sel].p.includes(k);s+=`<g data-s="${k}" style="cursor:pointer"><rect x="${x-26}" y="${y-14}" width="52" height="24" rx="12" fill="${on?C.ink:'#eef1f6'}" data-s="${k}"/><text x="${x}" y="${y+3}" text-anchor="middle" font-size="13" font-weight="800" fill="${on?'#fff':C.ink}" data-s="${k}">${k[0].toUpperCase()+k.slice(1)}</text></g>`});
+    $('.g',el).innerHTML=s+'</svg>';
+    $('.r',el).innerHTML=isP?`<b>${sel[0].toUpperCase()+sel.slice(1)}</b> is shared by <b>${Object.keys(E).filter(k=>E[k].p.includes(sel)).join(' and ')}</b>. Its opposite is <b>${OPP[sel]}</b> — opposite properties sit on opposite sides, mirroring the <b>symmetry</b> the Greeks saw in nature.`
+      :`<b>${sel[0].toUpperCase()+sel.slice(1)} = ${E[sel].p.join(' + ')}</b><br>Why? ${E[sel].eg[0].toUpperCase()+E[sel].eg.slice(1)} — ideas from <b>life experience</b>, not experiments. They could not be tested, so they were <b>non-scientific</b>.`}
+  el.addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(t){sel=t.dataset.s;draw()}});draw()};
+
+W.mass=el=>{let mode='atoms';el.innerHTML=`<div class="wt">TRY IT · is mass conserved?</div><div class="ctrls"><button class="btn small ghost" data-x="atoms">Atoms combine</button><button class="btn small ghost" data-x="fizz">Baking soda + vinegar</button></div><div class="sl1"></div><div class="ctrls"><button class="btn small" data-a="go">▶ React!</button></div><div class="g"></div><div class="readout r"></div>`;
+  let p=0;
+  function drawAtoms(){const n=+$('[data-k=n]',el).value,k=ease(p);let s=`<svg viewBox="0 0 340 170" class="plot" style="max-width:460px">`;
+    for(let i=0;i<n;i++){const ax=lerp(30+(i%3)*26,40+i*48,k),ay=lerp(40+Math.floor(i/3)*28,90,k);s+=`<circle cx="${ax}" cy="${ay}" r="11" fill="#f97316"/>`;
+      for(let j=0;j<2;j++){const m=2*i+j;const bx=lerp(160+(m%4)*22,ax+(j?10:-10),k),by=lerp(30+Math.floor(m/4)*22,ay+13,k);s+=`<circle cx="${bx}" cy="${by}" r="7" fill="#6d28d9"/>`}}
+    if(k<.05)s+=`<text x="120" y="60" font-size="22" font-weight="800" fill="${C.ink}">+</text>`;
+    s+=`<text x="10" y="160" class="tick">Before: ${n} A + ${2*n} B = ${3*n} atoms · After: ${p>=1?n+' AB₂ = '+3*n+' atoms':'…'}</text></svg>`;
+    $('.g',el).innerHTML=s;$('.r',el).innerHTML=p<1?`A atoms (orange) and B atoms (purple) combine in a <b>1 : 2</b> ratio.`:`✅ Same atoms before and after — just <b>rearranged</b>. Total mass = ${n}(mass A) + ${2*n}(mass B), before <b>and</b> after. Mass is conserved.`}
+  function drawFizz(){const t=p*10;let s=`<svg viewBox="0 0 340 190" class="plot" style="max-width:460px">`;const lost=Math.round(2*clamp(p/.8));
+    [[20,'Open cup',120-lost],[190,'Sealed bottle + balloon',120]].forEach(([x,lab,m],i)=>{s+=`<rect x="${x}" y="160" width="130" height="16" rx="3" fill="#334155"/><text x="${x+65}" y="172" text-anchor="middle" font-size="11" font-weight="800" fill="#a7f3d0">${m} g</text><text x="${x+65}" y="188" class="tick" text-anchor="middle">${lab}</text>`;
+      if(i===0){s+=`<rect x="${x+35}" y="120" width="60" height="38" fill="#fef3c7"/><polyline points="${x+33},90 ${x+33},158 ${x+97},158 ${x+97},90" fill="none" stroke="#64748b" stroke-width="3"/>`;
+        if(p>0&&p<1)for(let b=0;b<6;b++){const q=(t*.5+b/6)%1;s+=`<circle cx="${x+45+b*8+Math.sin(t*4+b)*4}" cy="${150-q*120}" r="3" fill="none" stroke="#94a3b8" stroke-width="1.5"/>`}}
+      else{const bal=8+20*clamp(p/.8);s+=`<rect x="${x+45}" y="110" width="40" height="48" rx="6" fill="#fef3c7" stroke="#64748b" stroke-width="3"/><rect x="${x+55}" y="96" width="20" height="16" fill="#fff" stroke="#64748b" stroke-width="3"/><ellipse cx="${x+65}" cy="${92-bal}" rx="${bal*.8}" ry="${bal}" fill="#f472b6" opacity=".85"/>`;
+        if(p>0&&p<1)for(let b=0;b<4;b++){const q=(t*.6+b/4)%1;s+=`<circle cx="${x+55+b*7}" cy="${150-q*36}" r="2.5" fill="none" stroke="#94a3b8"/>`}}});
+    $('.g',el).innerHTML=s+'</svg>';$('.r',el).innerHTML=p<1?'It fizzes! A gas (carbon dioxide) is produced…':'Open cup: <b>120 g → 118 g</b>, because gas atoms <b>escaped into the air</b> (they were not weighed). Sealed bottle: <b>120 g → 120 g</b>, the balloon traps the gas. Atoms are never destroyed — mass is conserved.'}
+  function draw(){mode==='atoms'?drawAtoms():drawFizz()}
+  function setX(x){mode=x;p=0;stopAnim(el);$$('[data-x]',el).forEach(b=>b.classList.toggle('on',b.dataset.x===x));$('.sl1',el).innerHTML=x==='atoms'?slider('Number of A atoms','n',1,6,1,4,''):'';bind(el,()=>{p=0;draw()});draw()}
+  el.addEventListener('click',e=>{if(e.target.dataset.x)setX(e.target.dataset.x);if(e.target.dataset.a==='go')runAnim(el,mode==='atoms'?2400:4500,q=>{p=q;draw()})});setX('atoms')};
+
+function hero(el){loop(el,100000,q=>{const t=q*100;el.innerHTML=`<div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap">${pbox('element',{t,seed:4,mw:105,label:'pure substance'})}${pbox('homog',{t,seed:5,mw:105,label:'homogeneous'})}${pbox('heterog',{t,seed:6,mw:105,label:'heterogeneous'})}</div>`})}
+
+/* ============ STEPS (learn cards + questions) ============ */
+const STEPS={};const ORDER={M1:[],M2:[],M3:[],AT:[]};
+const LNAME={M1:'Mixtures',M2:'Solutions & Alloys',M3:'Separating Mixtures',AT:'Early Ideas About Matter'};
+function learn(id,lesson,title,html,widget){STEPS[id]={id,type:'learn',lesson,title,html,widget};ORDER[lesson].push(id)}
+function Q(id,lesson,topic,gen){STEPS[id]={id,type:'q',lesson,topic,gen};ORDER[lesson].push(id)}
+const mc=(prompt,options,o={})=>Object.assign({kind:'mc',prompt,options,ans:o.ans??0},o);
+const num=(prompt,answer,unit,o={})=>Object.assign({kind:'num',prompt,answer,unit,tol:o.tol??0.05},o);
+const so=(prompt,items,cats,o={})=>Object.assign({kind:'sort',prompt,items,cats},o);
+const mini=(t,lab)=>pbox(t,{seed:pick([3,7,12,19]),mw:150,label:lab||''});
+
+/* item banks */
+const HOMO=[['air','Different gases (nitrogen, oxygen…) are evenly mixed.'],['sugar water','The sugar is dissolved evenly; it looks the same everywhere.'],['salt water','The salt is dissolved evenly — one phase.'],['tap water','Dissolved minerals are evenly spread through the water.'],['lemonade','Evenly mixed; every sip is the same.'],['steel','An alloy: carbon is evenly mixed in iron.'],['brass','An alloy (solid solution) — uniform throughout.'],['tea','Evenly mixed; you cannot see separate parts.'],['silver–mercury amalgam','It looks uniform; you cannot see the separate metals.'],['vinegar','Acetic acid evenly mixed in water.'],['gasoline','A uniform liquid mixture.']];
+const HETE=[['salad','You can see the different vegetables.'],['sand and water','The sand settles; you can see two parts.'],['oil and vinegar','Two visible layers.'],['raisin muffin','Raisins and muffin can be told apart.'],['cereal in milk','You can see the cereal pieces in the milk.'],['granite','You can see different colored grains.'],['orange juice with pulp','You can see the bits of pulp.'],['dirt','Different particles can be seen.']];
+const PURE=[['pure water (H₂O)','Only one type of substance with a fixed composition.'],['oxygen','An element — one type of substance.'],['gold','An element — one type of substance.'],['table salt (sodium chloride)','A compound — fixed composition.'],['sugar','A compound — fixed composition.'],['iron','An element — one type of substance.'],['baking soda','A compound — fixed composition.']];
+
+/* ---------- MIXTURES ---------- */
+learn('M1intro','M1','Mixtures',`
+<p class="mut">Focus question</p><h3 style="margin-top:0">What happens when we combine two or more substances?</h3>
+<p>Think: salt + water · oil + vinegar.</p>
+<dl class="vocab"><dt>pure substance</dt><dd>Only <b>one type</b> of substance, with a <b>fixed composition</b>. Example: pure water (H₂O) — all particles are the same.</dd>
+<dt>mixture</dt><dd>Two or more substances combined <b>WITHOUT chemically reacting</b>. Variable composition. Example: salt water.</dd>
+<dt>homogeneous mixture</dt><dd>Same composition throughout; looks like <b>one phase</b>. Also called a <b>solution</b>.</dd>
+<dt>heterogeneous mixture</dt><dd>Not evenly mixed; <b>different parts</b> can be seen.</dd></dl>`);
+learn('M1pure','M1','Pure substance vs. mixture',`
+<table class="cmp"><tr><th>Pure substance</th><th>Mixture</th></tr><tr><td>One type of substance</td><td>Two or more substances</td></tr><tr><td><b>Fixed</b> composition</td><td><b>Variable</b> composition</td></tr><tr><td>Cannot be separated by physical methods</td><td><b>Can</b> be separated by physical methods</td></tr><tr><td>Pure water, oxygen, gold</td><td>Salt water, air</td></tr></table>
+<div class="three"><div>${pbox('element',{seed:2,label:'element (e.g. gold)'})}</div><div>${pbox('compound',{seed:2,label:'compound (e.g. water)'})}</div><div>${pbox('homog',{seed:2,label:'mixture'})}</div></div>
+<div class="key">A <b>mixture</b> forms when substances are combined <b>WITHOUT</b> chemically reacting — no new substance is made.</div>
+<div class="trap"><b>Exam trap:</b> Pure water is a pure substance (a compound). <b>Tap water</b> and <b>salt water</b> are mixtures.</div>`);
+Q('m_def','M1','What is a mixture?',()=>mc('A mixture is formed when two or more substances are combined…',['without chemically reacting','by a chemical reaction that makes a new substance','only when they are both liquids','so that the composition is always fixed'],{explain:'In a mixture each substance keeps its identity — nothing reacts and no new substance forms.'}));
+Q('m_pureVs','M1','Pure substance or mixture?',()=>{const isP=Math.random()<.45,it=pick(isP?PURE:HOMO.concat(HETE));
+  return mc(`Is <b>${it[0]}</b> a pure substance or a mixture?`,['Pure substance','Mixture'],{ans:isP?0:1,fixed:true,explain:`<b>${it[0]}</b> is a ${isP?'pure substance':'mixture'}: ${isP?it[1]:'it contains two or more substances physically combined. '+it[1]}`})});
+Q('m_diagram','M1','Particle diagrams',()=>{const T=pick([['homog','a homogeneous mixture','Two kinds of particles, spread evenly everywhere.'],['heterog','a heterogeneous mixture','Two kinds of particles in different regions (layers).'],['compound','a pure substance (a compound)','Every particle is the same (each made of 2 atoms bonded together).']]);
+  const opts=['element','compound','homog','heterog'];const sd=pick([1,8,14]);
+  return mc(`Which particle diagram shows <b>${T[1]}</b>?`,opts.map(o=>pbox(o,{seed:sd,mw:150})),{ans:opts.indexOf(T[0]),grid:true,explain:T[2]})});
+learn('M1props','M1','Four important properties of mixtures',`
+<ol><li><b>Two or more</b> substances — salad (vegetables + dressing), orange juice (water + sugar + flavor).</li><li><b>Properties remain</b> — each substance keeps its chemical identity: salt is still salt, water is still water.</li><li><b>Variable amounts</b> — the proportion can change (tea with more or less milk).</li><li><b>Physical separation</b> — filtration, evaporation, distillation…</li></ol>
+<div class="key">Salt + water → salt water: the salt dissolves, <b>no new substance forms</b>, and the salt can be recovered by <b>evaporation</b>.</div>`,W.salt);
+Q('m_props','M1','Properties of mixtures',()=>mc('Salt water tastes salty, and when the water evaporates, salt is left behind. This shows that in a mixture…',['each substance keeps its own properties','a new substance is formed','the composition is always fixed','the substances are chemically bonded'],{explain:'The salt is still salt — each component keeps its chemical identity and properties.'}));
+Q('m_variable','M1','Properties of mixtures',()=>mc('One cup of tea has a little milk, another has a lot of milk. Both are still "tea with milk". Which property of mixtures does this show?',['Variable amounts (variable composition)','Fixed composition','A chemical reaction','Only one type of substance'],{explain:'The proportions in a mixture can change — mixtures have <b>variable composition</b>.'}));
+Q('m_saltmass','M1','Salt water & mass',()=>{const s=pick([10,15,20,25,30,35]),w=pick([100,150,200,250]);const rec=Math.random()<.5;
+  return rec?num(`${s} g of salt is dissolved in ${w} g of water. All the water is then evaporated. What mass of salt is left?`,s,'g',{tol:.01,explain:`Evaporation removes only the water. The salt is unchanged, so <b>${s} g</b> of salt is recovered.`})
+    :num(`${s} g of salt is dissolved in ${w} g of water. What is the mass of the salt water?`,s+w,'g',{tol:.01,explain:`Nothing is created or lost: ${w} g + ${s} g = <b>${s+w} g</b>.`})});
+Q('m_whySalt','M1','What is a mixture?',()=>mc('Why is salt water a mixture?',['Salt and water keep their properties and can be separated physically','Salt and water react to form a new compound','It has a fixed composition','It contains only one type of particle'],{explain:'Salt and water can be physically separated (e.g. by evaporation) — the sign of a mixture.'}));
+learn('M1types','M1','Homogeneous vs. heterogeneous',`
+<div class="three" style="grid-template-columns:1fr 1fr"><div><h4 style="color:${C.blue}">Homogeneous</h4>• <b>Uniform</b> composition throughout<br>• <b>One phase</b>; parts cannot be easily distinguished<br>• Also called <b>solutions</b><br>• Can be solid, liquid or gas<br><span class="mut">Air · sugar water · salt water · amalgam · tea · lemonade</span></div>
+<div><h4 style="color:${C.orange}">Heterogeneous</h4>• <b>Not</b> uniform<br>• <b>Different parts</b> or phases may be visible<br>• Components can be easily distinguished<br>• Can be solid, liquid or gas<br><span class="mut">Salad · sand and water · oil and vinegar · granite · cereal in milk</span></div></div>
+<div class="key"><b>Uniform</b> = the same everywhere. Take a sample from the top, middle or bottom — a homogeneous mixture gives the <b>same</b> mix every time.</div>
+<div class="trap"><b>Exam trap:</b> A homogeneous mixture still has <b>two or more</b> substances. Salt water has two substances but is uniform → homogeneous.</div>`,W.parts);
+Q('m_classify','M1','Homogeneous or heterogeneous?',()=>{const ho=Math.random()<.5,it=pick(ho?HOMO:HETE);
+  return mc(`Classify <b>${it[0]}</b>.`,['Homogeneous mixture','Heterogeneous mixture'],{ans:ho?0:1,fixed:true,explain:it[1]})});
+Q('m_classify2','M1','Homogeneous or heterogeneous?',()=>{const it=shuffle([...shuffle(HOMO).slice(0,3).map(x=>[x[0],0]),...shuffle(HETE).slice(0,3).map(x=>[x[0],1])]);
+  return so('Sort each mixture.',it,['Homogeneous','Heterogeneous'],{explain:'Homogeneous = uniform, one phase (you cannot see the parts). Heterogeneous = different parts can be seen.'})});
+Q('m_uniform','M1','Homogeneous or heterogeneous?',()=>mc('A mixture has a "uniform composition". What does that mean?',['It is the same throughout — every part has the same mix','It contains only one substance','It has visible layers','It can never be separated'],{explain:'Uniform = evenly mixed, the same everywhere. That is a homogeneous mixture (it still contains two or more substances).'}));
+Q('m_twoHomo','M1','Homogeneous or heterogeneous?',()=>mc('Can a mixture contain two substances and still be homogeneous?',['Yes — salt water has two substances but is uniform','No — two substances always form layers','No — then it would be a pure substance','Only if both substances are solids'],{explain:'Homogeneous is about being <b>evenly mixed</b>, not about the number of substances. Salt water = 2 substances, uniform.'}));
+Q('m_solution','M1','Homogeneous or heterogeneous?',()=>mc('Homogeneous mixtures are also called…',['solutions','compounds','elements','suspensions'],{explain:'A <b>solution</b> = a homogeneous mixture.'}));
+Q('m_watch','M1','Particle diagrams',()=>{const k=pick(['homog','heterog','element']);const N={homog:'Homogeneous mixture',heterog:'Heterogeneous mixture',element:'Pure substance'};
+  return mc('Watch the particles. What does this box contain?',['Pure substance','Homogeneous mixture','Heterogeneous mixture'],{fixed:true,ans:['element','homog','heterog'].indexOf(k),anim:el=>loop(el,100000,q=>{el.innerHTML=pbox(k,{t:q*100,seed:pick([9]),mw:220})}),
+   explain:k==='element'?'Only one type of particle → pure substance.':k==='homog'?'Two kinds of particles, evenly spread everywhere → homogeneous.':'Two kinds of particles in separate regions → heterogeneous.'})});
+learn('M1dressing','M1','Why does salad dressing separate?',`
+<p><b>Cause → Effect</b></p><ul><li>Oil and vinegar do <b>not mix completely</b>.</li><li>Oil is <b>less dense</b>, so it forms the <b>top layer</b>.</li><li>Two visible layers = <b>heterogeneous</b> mixture.</li></ul>
+<p class="mut">Think: what happens after shaking the bottle and waiting? Try it ↓</p>`,W.dressing);
+Q('m_oilTop','M1','Oil and vinegar',()=>mc('Why does oil form a layer above vinegar?',['Oil is less dense and does not mix with vinegar','Oil is more dense than vinegar','Oil reacts with vinegar','Oil dissolves completely in vinegar'],{explain:'Less dense substances float on top. Oil and vinegar do not mix, so the oil forms the top layer.'}));
+Q('m_shake','M1','Oil and vinegar',()=>mc('You shake a bottle of oil-and-vinegar dressing and then wait a few minutes. What happens?',['It separates into layers again, with oil on top','It stays evenly mixed forever','A new substance forms','The vinegar rises to the top'],{explain:'Shaking only spreads the oil drops for a while. Oil and vinegar do not mix, so the oil rises again.'}));
+Q('m_oilType','M1','Oil and vinegar',()=>mc('Why is oil and vinegar a <b>heterogeneous</b> mixture?',['It forms distinct (visible) layers','It has a uniform composition','It is one phase','It is a pure substance'],{explain:'Visible layers = different parts = heterogeneous. Explain WHY, not just the name!'}));
+learn('M1amalgam','M1','Example 2: mercury + silver (dental amalgam)',`
+<ul><li>Mercury and silver can form an <b>amalgam</b> (used in old dental fillings).</li><li>You <b>cannot easily see</b> the individual components → it looks uniform → <b>homogeneous</b>.</li></ul>
+<p><b>How can they separate?</b> They have <b>different boiling points</b>. When heated, <b>mercury vaporizes before silver</b>.</p>
+<div class="trap"><b>Safety:</b> Mercury vapor is toxic. This is NOT a classroom experiment.</div>`);
+Q('m_amalgam','M1','Dental amalgam',()=>mc('How could mercury be separated from silver in an amalgam?',['Heat it — mercury has a lower boiling point and vaporizes first','Use a magnet','Filter it through paper','Shake it and wait for layers'],{explain:'The two metals have different boiling points; mercury vaporizes before silver. (Mercury vapor is toxic!)'}));
+Q('m_amalgamT','M1','Dental amalgam',()=>mc('A silver–mercury dental amalgam looks the same throughout. It is a…',['homogeneous mixture','heterogeneous mixture','pure substance','compound'],{explain:'You cannot see the separate components → uniform → homogeneous mixture.'}));
+learn('M1sum','M1','Mixtures — key points',`<ul><li>Mixture = 2+ substances combined <b>without reacting</b>; variable composition; can be separated physically.</li><li>Each substance keeps its <b>own properties</b>.</li><li><b>Homogeneous</b> = uniform, one phase (= solution). <b>Heterogeneous</b> = different parts visible.</li><li>Oil + vinegar: oil less dense → top layer → heterogeneous.</li><li>Amalgam: separate by boiling points (mercury first).</li></ul>`);
+
+/* ---------- SOLUTIONS & ALLOYS ---------- */
+learn('M2intro','M2','Solutions',`
+<div class="key"><b>SOLUTION = HOMOGENEOUS MIXTURE.</b> Its substances are evenly mixed throughout.</div>
+<div class="three"><div><h4>Liquid</h4>Lemonade<br>Salt water</div><div><h4>Solid</h4>Steel<br>Sterling silver</div><div><h4>Gas</h4>Air (oxygen + nitrogen)</div></div>
+<div class="trap"><b>Important:</b> NOT all solutions are liquids! Steel is a solid solution, air is a gas solution.</div>`,W.states);
+Q('s_state','M2','Solutions in all states',()=>{const T=pick([['gas','air',['salt water','steel','lemonade']],['solid','steel',['lemonade','air','salt water']],['solid','sterling silver',['air','salt water','lemonade']],['liquid','salt water',['air','steel','sterling silver']],['liquid','lemonade',['steel','air','sterling silver']]]);
+  return mc(`Which of these is a <b>${T[0]}</b> solution?`,[T[1],...T[2]],{explain:`${T[1][0].toUpperCase()+T[1].slice(1)} is a ${T[0]} solution. Solutions exist as solids (steel, sterling silver), liquids (salt water, lemonade) and gases (air).`})});
+Q('s_allLiquid','M2','Solutions in all states',()=>mc('True or false: all solutions are liquids.',['True','False'],{fixed:true,ans:1,explain:'False — steel and sterling silver are solid solutions; air is a gas solution.'}));
+Q('s_system','M2','Types of solution systems',()=>{const T=pick([['Air — oxygen mixed in nitrogen','Gas in gas'],['Soda — carbon dioxide dissolved in water','Gas in liquid'],['Oxygen dissolved in seawater','Gas in liquid'],['Vinegar — acetic acid in water','Liquid in liquid'],['Salt water','Solid in liquid'],['Steel — carbon in iron','Solid in solid'],['Dental amalgam — mercury with other metals','Liquid in solid'],['Rainwater mixing with seawater','Liquid in liquid']]);
+  const all=['Gas in gas','Gas in liquid','Liquid in liquid','Solid in liquid','Solid in solid','Liquid in solid'];const opts=[T[1],...shuffle(all.filter(x=>x!==T[1])).slice(0,3)];
+  return mc(`What type of solution system is this?<br><b>${T[0]}</b>`,opts,{explain:`${T[0]} → <b>${T[1]}</b>.`})});
+learn('M2alloy','M2','Alloys',`
+<p>The solid–solid solution known as <b>steel</b> is called an <b>alloy</b>.</p>
+<div class="key"><b>Alloy</b> = a homogeneous mixture of metals, or of a metal and a nonmetal, in which the <b>metal is the major component</b>.</div>
+<ul><li><b>Steel</b> = iron + carbon. Adding carbon atoms <b>increases the hardness</b> of the metal.</li><li>Manufacturers combine metals in alloys to get <b>greater strength and durability</b>.</li></ul>`,W.alloy);
+Q('s_alloyDef','M2','Alloys',()=>mc('What is an alloy?',['A homogeneous mixture of metals, or a metal and a nonmetal, where the metal is the major part','A pure metal element','A heterogeneous mixture of metal pieces','A compound made by a chemical reaction'],{explain:'An alloy is a solid solution (homogeneous) with a metal as the major component — e.g. steel (iron + carbon).'}));
+Q('s_steel','M2','Alloys',()=>mc('Steel is a mixture of…',['iron and carbon','copper and tin','silver and mercury','gold and silver'],{explain:'Steel = iron + carbon. (Copper + tin = bronze.)'}));
+Q('s_steelWhy','M2','Alloys',()=>mc('Why is steel considered a <b>mixture</b> instead of a pure substance?',['It contains iron and carbon in variable proportions','It is made of only iron atoms','Iron and carbon react to form a new compound with a fixed formula','It has visible layers'],{explain:'Steel contains iron and carbon in <b>variable proportions</b>. It is an alloy, not a pure substance.'}));
+Q('s_carbon','M2','Alloys',()=>mc('What does adding carbon atoms to iron do?',['Makes it harder','Makes it softer','Turns it into a liquid','Makes it a pure substance'],{explain:'Carbon atoms block the layers of iron atoms from sliding, so steel is harder than pure iron.'}));
+learn('M2jewel','M2','Why do we use alloys?',`
+<p>Alloys make products <b>stronger, harder, or more durable</b>. Everyday examples: steel tools, bronze objects, jewelry.</p>
+<table class="cmp"><tr><th>Alloy</th><th>Made of</th></tr><tr><td>Bronze</td><td>Copper + tin</td></tr><tr><td>Sterling silver</td><td>92.5% silver + 7.5% other metals</td></tr><tr><td>Pewter</td><td>Tin + other metals</td></tr><tr><td>14-karat gold</td><td>58.3% gold + other metals (14 out of 24 parts gold)</td></tr></table>
+<div class="key"><b>Think:</b> Why might pure gold be less suitable for everyday jewelry? Pure gold is <b>too soft</b> — it can bend, scratch or lose its shape. Mixing it with other metals forms an alloy that is <b>harder, stronger and more durable</b>.</div>`);
+Q('s_gold','M2','Alloys in jewelry',()=>mc('Why is pure gold less suitable for everyday jewelry?',['It is too soft — it bends and scratches easily','It is too hard to shape','It is a mixture','It reacts with air'],{explain:'Pure gold is soft. An alloy (like 14-karat gold) is harder and more durable.'}));
+Q('s_bronze','M2','Alloys in jewelry',()=>{const T=pick([['Bronze','copper and tin'],['Sterling silver','silver with a small amount of other metals'],['Steel','iron and carbon'],['Pewter','tin and other metals']]);const all=['copper and tin','silver with a small amount of other metals','iron and carbon','tin and other metals'];
+  return mc(`${T[0]} is an alloy made mainly of…`,[T[1],...all.filter(x=>x!==T[1])],{explain:`${T[0]} = ${T[1]}.`})});
+Q('s_sterling','M2','Alloys in jewelry',()=>{const m=pick([20,40,60,80,120]),ag=Math.round(m*.925*10)/10;
+  return num(`Sterling silver is 92.5% silver. How many grams of silver are in a ${m} g sterling silver bracelet?`,ag,'g',{tol:.1,explain:`${m} g × 0.925 = <b>${ag} g</b> of silver (the other ${fx(m-ag,1)} g is other metals).`})});
+Q('s_karat','M2','Alloys in jewelry',()=>{const m=pick([12,24,36,48]),g=m*14/24;
+  return num(`14-karat gold is 14 parts gold out of 24 parts (58.3%). How many grams of gold are in a ${m} g ring made of 14-karat gold?`,g,'g',{tol:.15,explain:`${m} g × 14/24 = <b>${fx(g,1)} g</b> of gold.`})});
+Q('s_why','M2','Alloys',()=>mc('Why do manufacturers combine metals into alloys?',['To get greater strength and durability','To make the metal a pure substance','To make the metal softer and weaker','To create a heterogeneous mixture'],{explain:'Alloys combine the properties of metals to make products stronger, harder and more durable.'}));
+learn('M2sum','M2','Solutions & alloys — key points',`<ul><li>Solution = homogeneous mixture; can be <b>solid, liquid or gas</b>.</li><li>Systems: gas in gas (air), gas in liquid (soda), liquid in liquid (vinegar), solid in liquid (salt water), solid in solid (steel), liquid in solid (amalgam).</li><li>Alloy = homogeneous mixture of metals (or metal + nonmetal), metal is the major part.</li><li>Steel = iron + carbon (harder). Bronze = copper + tin. Sterling silver 92.5% Ag. 14K gold = 58.3% gold.</li></ul>`);
+
+/* ---------- SEPARATING MIXTURES ---------- */
+learn('M3intro','M3','Separation of mixtures',`
+<ul><li>Most matter exists naturally as mixtures. To understand matter, we separate mixtures into their components.</li><li>Substances in a mixture are <b>physically combined, not chemically bonded</b> → they can be separated by <b>physical processes</b>.</li><li>Separation methods depend on <b>differences in the physical properties</b> of the substances.</li></ul>
+<div class="key"><b>Key idea:</b> Mixtures can be separated by physical methods <b>without changing the chemical identity</b> of their components.</div>
+<p><b>Example — iron and sand:</b> a magnet attracts iron, but not sand. So a magnet can separate iron from sand.</p>`,W.magnet);
+Q('p_magnet','M3','Separation basics',()=>mc('Why can a magnet separate iron filings from sand?',['Iron is attracted to a magnet and sand is not','Sand is attracted to a magnet and iron is not','The magnet makes the iron react','The magnet dissolves the sand'],{explain:'A difference in a physical property (magnetism) lets us separate them.'}));
+Q('p_basis','M3','Separation basics',()=>mc('Separation techniques depend on differences in the…',['physical properties of the substances','chemical bonds between the substances','colors only','mass of the container'],{explain:'Different techniques use different physical properties: magnetism, boiling point, solubility, particle size…'}));
+Q('p_identity','M3','Separation basics',()=>mc('After a mixture is separated by a physical method, the components…',['keep their chemical identity','become new substances','are destroyed','turn into compounds'],{explain:'Physical separation does not change what the substances are.'}));
+learn('M3map','M3','Classifying matter',`
+<div style="overflow-x:auto"><svg viewBox="0 0 560 230" class="plot" style="max-width:600px">
+<rect x="230" y="6" width="100" height="30" rx="8" fill="${C.blue}"/><text x="280" y="26" text-anchor="middle" fill="#fff" font-weight="800">Matter</text>
+<line x1="280" y1="36" x2="280" y2="50" stroke="#64748b" stroke-width="2"/><line x1="140" y1="50" x2="420" y2="50" stroke="#64748b" stroke-width="2"/><line x1="140" y1="50" x2="140" y2="64" stroke="#64748b" stroke-width="2"/><line x1="420" y1="50" x2="420" y2="64" stroke="#64748b" stroke-width="2"/>
+<rect x="80" y="64" width="120" height="30" rx="8" fill="${C.orange}"/><text x="140" y="84" text-anchor="middle" fill="#fff" font-weight="800">Mixtures</text>
+<rect x="355" y="64" width="130" height="30" rx="8" fill="${C.purple}"/><text x="420" y="84" text-anchor="middle" fill="#fff" font-weight="800">Pure substances</text>
+<text x="280" y="76" text-anchor="middle" class="tick">physical changes</text><line x1="205" y1="82" x2="350" y2="82" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="140" y1="94" x2="140" y2="110" stroke="#64748b" stroke-width="2"/><line x1="75" y1="110" x2="205" y2="110" stroke="#64748b" stroke-width="2"/><line x1="420" y1="94" x2="420" y2="110" stroke="#64748b" stroke-width="2"/><line x1="355" y1="110" x2="485" y2="110" stroke="#64748b" stroke-width="2"/>
+${[[75,'Heterogeneous','dirt, salad, sand + water',C.orange],[205,'Homogeneous','lemonade, gasoline, steel',C.orange],[355,'Elements','oxygen, gold, iron',C.purple],[485,'Compounds','salt, baking soda, sugar',C.purple]].map(([x,t,e,c])=>`<line x1="${x}" y1="110" x2="${x}" y2="122" stroke="#64748b" stroke-width="2"/><rect x="${x-62}" y="122" width="124" height="28" rx="7" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${x}" y="141" text-anchor="middle" font-size="13" font-weight="800" fill="${c}">${t}</text><text x="${x}" y="168" text-anchor="middle" class="tick">${e}</text>`).join('')}
+<text x="420" y="198" text-anchor="middle" class="tick">elements ↔ compounds: chemical changes</text>
+</svg></div>
+<div class="trap"><b>Exam trap:</b> Mixtures are separated by <b>physical</b> changes. Compounds can only be broken into elements by <b>chemical</b> changes.</div>`);
+Q('p_concept','M3','Classifying matter',()=>{const B=[['oxygen',0],['gold',0],['iron',0],['table salt',1],['baking soda',1],['sugar',1],['pure water',1],['lemonade',2],['gasoline',2],['steel',2],['air',2],['salt water',2],['dirt',3],['salad',3],['sand and water',3],['granite',3]];
+  const it=[0,1,2,3].flatMap(c=>shuffle(B.filter(b=>b[1]===c)).slice(0,c===1||c===2?2:1)).concat();return so('Classify each sample.',shuffle(it.slice(0,6)),['Element','Compound','Homogeneous mixture','Heterogeneous mixture'],{explain:'Elements and compounds are pure substances. Mixtures are homogeneous (uniform) or heterogeneous (visible parts).'})});
+Q('p_compare','M3','Mixtures vs. pure substances',()=>{const it=shuffle([['Two or more substances physically combined',0],['Variable composition',0],['Can be separated by physical methods',0],['Only one type of substance',1],['Fixed composition',1],['Cannot be separated into different substances by physical methods',1]]).slice(0,5);
+  return so('Is each statement true for <b>mixtures</b> or for <b>pure substances</b>?',it,['Mixtures','Pure substances'],{explain:'Mixtures: 2+ substances, variable composition, physically separable. Pure substances: one substance, fixed composition.'})});
+learn('M3filter','M3','Filtration & evaporation',`
+<div class="three" style="grid-template-columns:1fr 1fr"><div><h4>🧻 Filtration</h4>Separates an <b>insoluble (undissolved) solid</b> from a liquid using a porous barrier (filter paper).<br>• <b>Residue</b> = solid trapped in the paper (sand)<br>• <b>Filtrate</b> = liquid that passes through (water)</div>
+<div><h4>♨️ Evaporation</h4>Separates a <b>dissolved solid</b> from a liquid. The liquid is heated and evaporates, leaving the solid behind (salt from salt water).</div></div>
+<div class="trap"><b>Exam trap:</b> Filtration <b>cannot</b> separate salt water — dissolved salt passes through the filter paper. Try it ↓</div>`,W.filter);
+Q('p_filtrate','M3','Filtration & evaporation',()=>{const r=Math.random()<.5;return mc(`In filtration, what is the <b>${r?'residue':'filtrate'}</b>?`,r?['The solid trapped in the filter paper','The liquid that passes through','The filter paper itself','The vapor that escapes']:['The liquid that passes through the filter paper','The solid trapped in the filter paper','The filter paper itself','The vapor that escapes'],{explain:'Residue = solid left in the paper. Filtrate = liquid collected in the flask.'})});
+Q('p_filterUse','M3','Filtration & evaporation',()=>mc('Filtration is used to separate…',['an undissolved solid from a liquid','a dissolved solid from a liquid','two liquids with different boiling points','the dyes in ink'],{explain:'The paper traps solid pieces; dissolved substances pass through.'}));
+Q('p_evap','M3','Filtration & evaporation',()=>mc('Which technique gets the <b>salt</b> back from salt water?',['Evaporation','Filtration','A magnet','Chromatography'],{explain:'Heating evaporates the water and leaves the dissolved salt behind.'}));
+Q('p_dressing','M3','Filtration & evaporation',()=>mc('Predict: you pour salad dressing (oil, vinegar, and pieces of spices) through filter paper. What happens?',['The spice pieces stay in the paper; the oil and vinegar pass through','Everything stays in the paper','The oil stays and the vinegar passes through','The vinegar evaporates'],{explain:'Only undissolved solid pieces are caught. Both liquids pass through the filter.'}));
+learn('M3distill','M3','Distillation',`
+<p><b>Distillation</b> is a physical separation technique based on <b>differences in boiling points</b>.</p>
+<ol><li>The mixture is heated until the substance with the <b>lowest boiling point</b> boils to a vapor.</li><li>The vapor is cooled in a <b>condenser</b> and turns back into a liquid.</li><li>The liquid is collected in a flask.</li></ol>
+<div class="key">Distillation can separate substances whose boiling points differ by only a few degrees. Most homogeneous mixtures can be separated this way.</div>`,W.distill);
+Q('p_distillBasis','M3','Distillation',()=>mc('Distillation separates substances based on differences in their…',['boiling points','colors','magnetism','particle sizes'],{explain:'The substance with the lowest boiling point boils first, then is condensed and collected.'}));
+Q('p_twoLiquids','M3','Distillation',()=>mc('Which technique would you use to separate <b>two colorless liquids</b>?',['Distillation','Filtration','A magnet','Sorting by hand'],{explain:'Liquids pass through filters together, but they have different boiling points → distillation.'}));
+Q('p_first','M3','Distillation',()=>{const T=pick([['ethanol',78],['acetone',56]]);return mc(`A mixture of water (boils at 100 °C) and ${T[0]} (boils at ${T[1]} °C) is distilled. Which liquid is collected <b>first</b>?`,[T[0],'water','both at the same time','neither — they cannot be separated'],{explain:`${T[0][0].toUpperCase()+T[0].slice(1)} has the lower boiling point (${T[1]} °C), so it boils and is collected first.`})});
+Q('p_condenser','M3','Distillation',()=>mc('What does the condenser do in distillation?',['Cools the vapor so it turns back into a liquid','Heats the mixture','Traps the solid pieces','Attracts iron'],{explain:'Vapor → (cooled in the condenser) → liquid that drips into the collecting flask.'}));
+learn('M3sublime','M3','Sublimation',`
+<div class="key"><b>Sublimation</b> = a solid changes <b>directly to a gas</b> (vapor) <b>without melting</b> — it skips the liquid phase.</div>
+<ul><li>Used to separate <b>two solids</b> when one sublimes and the other does not.</li><li>Substances that sublime: <b>iodine, ammonium chloride, dry ice</b> (solid carbon dioxide).</li><li>Iodine + sand: heat → iodine becomes purple vapor → cools back to solid iodine; the sand stays in the dish.</li></ul>`,W.sublime);
+Q('p_subDef','M3','Sublimation',()=>mc('Sublimation is when…',['a solid changes directly into a gas without melting','a liquid changes into a solid','a gas changes into a liquid','a solid dissolves in water'],{explain:'Solid → gas, skipping the liquid phase.'}));
+Q('p_subEx','M3','Sublimation',()=>{const y=pick(['iodine','ammonium chloride','dry ice (solid CO₂)']);return mc('Which of these substances <b>sublimes</b> when heated?',[y,'sand','table salt','iron'],{explain:'Iodine, ammonium chloride and dry ice sublime. Sand, salt and iron do not.'})});
+Q('p_iodSand','M3','Sublimation',()=>mc('Which technique separates a mixture of <b>iodine and sand</b>?',['Sublimation','Filtration','Distillation','Chromatography'],{explain:'Iodine sublimes (solid → gas) when heated; sand does not. The iodine vapor is cooled back to a solid.'}));
+learn('M3chroma','M3','Chromatography',`
+<p><b>Chromatography</b> separates the different components of a mixture based on <b>how fast they move</b>.</p>
+<ul><li><b>Mobile phase</b> = the liquid or gas that moves and carries the substances (e.g. water as solvent).</li><li><b>Stationary phase</b> = the material that stays in place (e.g. chromatography paper).</li></ul>
+<div class="key"><b>Weak attraction</b> to the paper → moves faster, travels farther. <b>Strong attraction</b> to the paper → moves slower, travels a shorter distance.</div>`,W.chroma);
+Q('p_phase','M3','Chromatography',()=>{const m=Math.random()<.5;return mc(`In paper chromatography, what is the <b>${m?'mobile':'stationary'} phase</b>?`,m?['The solvent (water) that moves up the paper','The paper','The ink spot','The beaker']:['The paper','The solvent (water) that moves up the paper','The ink spot','The pencil line'],{explain:'Mobile phase = solvent that moves. Stationary phase = paper that stays in place.'})});
+Q('p_far','M3','Chromatography',()=>{const ask=pick(['weakest','strongest']);return mc(`Black ink separates into blue (top), magenta (middle) and yellow (bottom). Which dye has the <b>${ask}</b> attraction to the paper?`,['Blue','Magenta','Yellow'],{fixed:true,ans:ask==='weakest'?0:2,fig:fChroma(1,'black'),explain:'Weakest attraction → moves fastest → farthest (blue). Strongest attraction → shortest distance (yellow).'})});
+Q('p_ink','M3','Chromatography',()=>mc('Which technique shows which colored dyes are in black ink?',['Chromatography','Filtration','Sublimation','A magnet'],{explain:'Each dye travels a different distance on the paper → separate spots.'}));
+learn('M3crystal','M3','Crystallization',`
+<p><b>Crystallization</b> forms <b>pure solid particles</b> of a substance from a solution containing the dissolved substance.</p>
+<ul><li>When a solution holds as much dissolved substance as it possibly can, even a tiny bit more makes crystals come out of solution.</li><li><b>Rock candy:</b> water evaporates from sugar water → the solution becomes <b>more concentrated</b> → sugar forms crystals on the string.</li><li>Crystallization produces <b>highly pure</b> solids.</li></ul>`,W.crystal);
+Q('p_crys','M3','Crystallization',()=>mc('Crystallization is a technique that…',['forms pure solid crystals from a solution','separates liquids by boiling point','uses paper and a solvent','uses a magnet'],{explain:'Dissolved substance → comes out of solution as highly pure crystals.'}));
+Q('p_rock','M3','Crystallization',()=>mc('In the rock candy experiment, as water evaporates from the sugar solution, the solution becomes…',['more concentrated','less concentrated','a pure substance','a gas'],{explain:'Less water, same sugar → more concentrated → sugar crystallizes on the string.'}));
+learn('M3phase','M3','Which techniques use phase changes?',`
+<table class="cmp"><tr><th>Technique</th><th>Phase change?</th><th>Uses…</th></tr>
+<tr><td>Distillation</td><td>✅ boiling + condensing</td><td>different boiling points</td></tr><tr><td>Sublimation</td><td>✅ solid → gas</td><td>one solid sublimes</td></tr><tr><td>Crystallization</td><td>✅ evaporation (liquid → gas)</td><td>dissolved solid forms crystals</td></tr><tr><td>Evaporation</td><td>✅ liquid → gas</td><td>dissolved solid stays</td></tr>
+<tr><td>Filtration</td><td>❌</td><td>particle size (undissolved solid)</td></tr><tr><td>Chromatography</td><td>❌</td><td>attraction to the paper</td></tr><tr><td>Magnet</td><td>❌</td><td>magnetism</td></tr></table>
+<p>Now try the <b>Separation Lab</b>: pick the right technique for each mixture.</p>`,W.lab);
+Q('p_phaseSort','M3','Choosing a technique',()=>so('Does the technique depend on a <b>phase change</b>?',shuffle([['Distillation',0],['Sublimation',0],['Crystallization',0],['Filtration',1],['Chromatography',1],['Using a magnet',1]]),['Phase change','No phase change'],{explain:'Distillation (boiling & condensing), sublimation (solid → gas) and crystallization (evaporation) use phase changes.'}));
+Q('p_tech','M3','Choosing a technique',()=>{const M=pick(MIX.filter(m=>m.k!=='salt'));const right=Object.keys(M.ok)[0];const opts=[right,...shuffle(Object.keys(TECH).filter(k=>!(k in M.ok))).slice(0,3)];
+  return mc(`Mixture: <b>${M.n}</b>. Goal: ${M.goal}. Which technique?`,opts.map(k=>TECH[k][1]+' '+TECH[k][0]),{explain:`${TECH[right][0]} — ${M.hint[0].toUpperCase()+M.hint.slice(1)}`})});
+Q('p_29','M3','Choosing a technique',()=>so('Choose a separation technique for each mixture.',shuffle([['Two colorless liquids',0],['A nondissolving solid mixed with a liquid',1],['Red and blue marbles of the same size and mass',2]]),['Distillation','Filtration','By hand (by color)'],{explain:'a. distillation · b. filtration · c. separate the marbles by hand by color.'}));
+learn('M3sum','M3','Separating mixtures — key points',`<ul><li>Mixtures are physically combined → separated by <b>physical</b> methods using differences in physical properties.</li><li>Magnet: magnetism · Filtration: undissolved solid (residue/filtrate) · Evaporation: dissolved solid stays.</li><li>Distillation: boiling points (lowest boils first, condenser cools vapor).</li><li>Sublimation: solid → gas (iodine, ammonium chloride, dry ice).</li><li>Chromatography: mobile vs stationary phase; weak attraction travels farthest.</li><li>Crystallization: highly pure crystals from a concentrated solution.</li></ul>`);
+
+/* ---------- EARLY IDEAS ABOUT MATTER ---------- */
+learn('ATintro','AT','Early Ideas About Matter',`
+<p class="mut">Module 3 · The Structure of the Atom · Lesson 1</p><p class="mut">Focus question</p><h3 style="margin-top:0">How has our understanding of matter changed over time?</h3>
+<p>By the end you can: ① describe how early Greek philosophers explained matter, ② compare the ideas of Democritus, Aristotle and Dalton, ③ explain how Dalton's theory accounts for conservation of mass.</p>
+<p><b>Predict:</b> If you cut a piece of gold in half, again and again… can you cut forever?</p>`,W.cut);
+learn('ATgreek','AT','Early Greek ideas: four elements',`
+<ul><li>Several thousand years ago there was <b>no science as we know it</b>: no controlled experiments, few tools. Thinkers called <b>philosophers</b> used the power of the mind and their <b>life experiences</b>.</li><li>Many concluded that matter was made of <b>earth, air, water and fire</b>, each with a pair of properties (hot/cold, wet/dry).</li><li>Most believed matter could be divided into smaller and smaller pieces <b>endlessly</b>.</li><li>There was <b>no way to test</b> these ideas → they were <b>non-scientific</b>.</li></ul>`,W.diamond);
+Q('a_source','AT','Early Greek ideas',()=>mc('Early Greek ideas about matter came mostly from…',['thinking and life experience','controlled experiments','lab measurements','microscopes'],{explain:'They had no controlled experiments — they reasoned from life experience.'}));
+Q('a_elem','AT','Early Greek ideas',()=>{const T=pick([['fire','hot and dry'],['air','hot and wet'],['water','cold and wet'],['earth','cold and dry']]);const all=['hot and dry','hot and wet','cold and wet','cold and dry'];
+  return mc(`In the Greek diagram of the four elements, <b>${T[0]}</b> is linked with which two properties?`,all,{fixed:true,ans:all.indexOf(T[1]),explain:`${T[0][0].toUpperCase()+T[0].slice(1)} = ${T[1]}. (Fire hot+dry, air hot+wet, water cold+wet, earth cold+dry.)`})});
+Q('a_nonsci','AT','Early Greek ideas',()=>mc('Why were the early Greek ideas about matter <b>non-scientific</b>?',['There was no method available to test them','They were all completely wrong','They were based on experiments','Nobody believed them'],{explain:'Science needs testing and evidence. They could not test their ideas.'}));
+learn('ATdem','AT','Democritus: the first atoms',`
+<p><b>Democritus</b> (460–370 B.C.), a Greek philosopher, was the <b>first</b> to propose that matter is <b>not infinitely divisible</b>. Cutting stops at a tiny particle he called <b>atomos</b> — the source of our word <b>"atom"</b>.</p>
+<ol><li>Matter is made of atoms that move through <b>empty space</b>.</li><li>Atoms are <b>solid, homogeneous</b> (the same all the way through), <b>indestructible</b> and <b>indivisible</b>.</li><li>Different kinds of atoms have different <b>sizes and shapes</b>.</li><li>The size, shape and movement of atoms determine the <b>properties</b> of matter.</li></ol>
+<div class="trap"><b>The big criticism:</b> "What holds the atoms together?" Democritus could <b>not</b> answer — and no one could for more than 2,000 years.</div>`);
+Q('a_atomos','AT','Democritus',()=>mc('The English word "atom" comes from the Greek word…',['atomos','atomicus','elementa','matter'],{explain:'Democritus called the tiny particles <b>atomos</b> (meaning "uncuttable").'}));
+Q('a_demTF','AT','Democritus',()=>mc('True or false: Democritus believed atoms could be split into smaller pieces.',['True','False'],{fixed:true,ans:1,explain:'False — he believed atoms were indivisible and indestructible.'}));
+Q('a_demNot','AT','Democritus',()=>mc('Which idea was <b>NOT</b> one of Democritus\'s ideas?',['Empty space cannot exist','Atoms move through empty space','Atoms are solid and indivisible','Different atoms have different sizes and shapes'],{explain:'"Empty space cannot exist" was Aristotle\'s idea — he used it to reject atoms.'}));
+Q('a_crit','AT','Democritus',()=>mc('Which question could Democritus <b>not</b> answer?',['What holds the atoms together?','What are atoms made of?','How many elements are there?','How fast do atoms move?'],{explain:'Other philosophers asked "What holds the atoms together?" Nobody could answer for over 2,000 years.'}));
+learn('ATari','AT','Aristotle says no to atoms',`
+<p><b>Aristotle</b> (384–322 B.C.), one of the most influential Greek philosophers, <b>rejected atoms</b> because they did not agree with his own ideas about nature.</p>
+<ul><li>His major criticism: he did <b>not believe empty space could exist</b> — so atoms could not move through it.</li><li>He believed matter was made of earth, air, fire and water.</li><li>Because he was so influential, Democritus's atomic theory was <b>rejected</b>, and Aristotle's denial of atoms went largely unchallenged for about <b>2,000 years</b>.</li></ul>
+<svg viewBox="0 0 520 80" class="plot" style="max-width:560px"><line x1="30" y1="40" x2="490" y2="40" stroke="#94a3b8" stroke-width="3"/>${[[40,'Democritus','460–370 B.C.',C.teal],[110,'Aristotle','384–322 B.C.',C.red],[470,'Dalton','1803',C.purple]].map(([x,n,d,c])=>`<circle cx="${x}" cy="40" r="8" fill="${c}"/><text x="${x}" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="${c}">${n}</text><text x="${x}" y="64" text-anchor="middle" class="tick">${d}</text>`).join('')}<text x="290" y="32" text-anchor="middle" class="tick">about 2,000 years: atoms largely ignored</text></svg>
+<div class="trap"><b>In fairness to Democritus:</b> no one at that time could find out what held atoms together. And his ideas were just <b>ideas, not science</b> — without controlled experiments he could not test them or collect evidence.</div>`);
+Q('a_ari','AT','Aristotle',()=>mc('Aristotle rejected the idea of atoms mainly because…',['he did not believe empty space could exist','experiments proved atoms were wrong','he discovered electrons','Democritus could not measure atoms'],{explain:'Atoms needed empty space to move through — Aristotle said empty space cannot exist.'}));
+Q('a_lasted','AT','Aristotle',()=>mc('Why did Aristotle\'s denial of atoms go largely unchallenged for about 2,000 years?',['He was very influential, and science was still very primitive','He had experimental evidence','Democritus agreed with him','Dalton supported him'],{explain:'Aristotle\'s influence was huge, and there were no experiments to test the ideas.'}));
+learn('ATdal','AT','John Dalton: evidence arrives',`
+<p><b>John Dalton</b> (1766–1844), a schoolteacher in England, <b>revived and revised</b> Democritus's ideas based on the <b>results of scientific research</b>. His work marks the <b>beginning of modern atomic theory</b>.</p>
+<p><b>How Dalton worked — like a detective:</b> ran experiments on many chemical reactions → made careful observations and measurements → found the <b>mass ratios</b> of the elements → explained the patterns: <b>Dalton's atomic theory (1803)</b>.</p>
+<ol><li>Matter is composed of extremely small particles called <b>atoms</b>.</li><li>Atoms are <b>indivisible and indestructible</b>.</li><li>Atoms of a given element are <b>identical</b> in size, mass and chemical properties.</li><li>Atoms of one element are <b>different</b> from those of another element.</li><li>Different atoms combine in <b>simple whole-number ratios</b> to form compounds.</li><li>In a chemical reaction, atoms are <b>separated, combined or rearranged</b>.</li></ol>
+<div class="key">Not every part of Dalton's theory was accurate — as new information was learned, later scientists <b>revised and improved</b> it.</div>`);
+Q('a_built','AT','Dalton',()=>mc('How did Dalton build upon the ideas Democritus had about matter?',['He revised them using results of experiments and measurements','He copied them exactly','He proved empty space cannot exist','He rejected atoms completely'],{explain:'Dalton revived Democritus\'s atom idea but supported and refined it with evidence from his research.'}));
+Q('a_year','AT','Dalton',()=>mc('Dalton proposed his atomic theory in…',['1803','460 B.C.','384 B.C.','1944'],{explain:'Dalton\'s atomic theory: 1803.'}));
+Q('a_points','AT','Dalton',()=>so('Is each statement part of <b>Dalton\'s atomic theory</b>?',shuffle([['Atoms of the same element are identical in size, mass and chemical properties',0],['Atoms combine in simple whole-number ratios to form compounds',0],['In a chemical reaction, atoms are separated, combined or rearranged',0],['Empty space cannot exist',1],['Matter is made of earth, air, fire and water',1],['Atoms are created during chemical reactions',1]]).slice(0,5),['Dalton','Not Dalton'],{explain:'Dalton: atoms identical per element, whole-number ratios, rearranged in reactions (never created or destroyed).'}));
+Q('a_begin','AT','Dalton',()=>mc('Democritus proposed atoms 2,000+ years before Dalton. Why do we say Dalton\'s work marks the <b>beginning</b> of modern atomic theory?',['Dalton\'s theory was based on experiments and evidence','Dalton was the first to think of atoms','Dalton was more famous than Democritus','Dalton\'s theory was 100% correct'],{explain:'Claim: Dalton started modern atomic theory. Evidence: he did experiments and measured mass ratios. Reasoning: science needs testable evidence — Democritus had only ideas.'}));
+Q('a_who','AT','Democritus, Aristotle, Dalton',()=>so('Who held each idea?',shuffle([['Atoms move through empty space; based on thinking',0],['Empty space cannot exist; no atoms',1],['Atomic theory based on experiments and measurements',2],['Matter is made of earth, air, fire and water',1],['Atomos: solid and indivisible — but couldn\'t say what holds them together',0],['Atoms combine in whole-number ratios',2]]),['Democritus','Aristotle','Dalton'],{explain:'Democritus: atoms (ideas, ahead of his time but rejected). Aristotle: no atoms, no empty space (accepted ~2,000 years). Dalton: experiments → modern atomic theory.'}));
+Q('a_define','AT','Dalton',()=>mc('Which is the best definition of an <b>atom</b> (from this lesson)?',['An extremely small particle that matter is made of','A mixture of elements','Any substance that can be cut','A drop of liquid'],{explain:'Matter is composed of extremely small particles called atoms.'}));
+learn('ATmass','AT','Conservation of mass',`
+<div class="key"><b>Law of conservation of mass:</b> mass is conserved in any process. Dalton's theory explains why: in a reaction, atoms are only <b>rearranged</b> — never created or destroyed.</div>
+<p>Example: 4 atoms of A + 8 atoms of B → 4 molecules of compound AB₂ (a <b>1 : 2</b> ratio). Total mass before = 4(mass A) + 8(mass B) = total mass after.</p>
+<p class="mut">Real-life link: build a car from 20 LEGO bricks, then rebuild it into a robot. Same 20 bricks, same total mass!</p>
+<div class="trap"><b>Case study — the "missing" mass:</b> baking soda + vinegar in an open cup goes from 120 g to 118 g. The mass did not disappear: the gas <b>escaped into the air</b>. In a sealed bottle with a balloon it stays 120 g.</div>`,W.mass);
+Q('a_ratio','AT','Conservation of mass',()=>{const a=pick([3,4,5,6,7,8]);return num(`In a compound, 1 atom of A joins 2 atoms of B. How many B atoms are needed for ${a} atoms of A?`,2*a,'atoms',{tol:.01,explain:`Ratio 1 : 2 → ${a} × 2 = <b>${2*a}</b> B atoms.`})});
+Q('a_count','AT','Conservation of mass',()=>{const a=pick([2,3,4,5]);return num(`${a} atoms of A and ${2*a} atoms of B react to form AB₂. How many atoms are there in total <b>after</b> the reaction?`,3*a,'atoms',{tol:.01,explain:`Atoms are not created or destroyed: ${a} + ${2*a} = <b>${3*a}</b> atoms before and after.`})});
+Q('a_masses','AT','Conservation of mass',()=>{const x=pick([12,18,23,32,40]),y=pick([16,24,35,48]);return num(`${x} g of element A reacts completely with ${y} g of element B. What is the mass of the compound formed?`,x+y,'g',{tol:.01,explain:`Mass is conserved: ${x} g + ${y} g = <b>${x+y} g</b>.`})});
+Q('a_why','AT','Conservation of mass',()=>mc('Why does the total mass stay the same when atoms of A and B form a compound?',['Atoms are rearranged — not created or destroyed','The atoms become lighter','New atoms are made','Mass is turned into energy'],{explain:'Dalton: in a chemical reaction atoms are separated, combined or rearranged. Same atoms → same mass.'}));
+Q('a_cup','AT','Conservation of mass',()=>{const b=pick([120,150,200]),l=pick([2,3,4]);return num(`Baking soda and vinegar react in an <b>open cup</b>. The mass is ${b} g before and ${b-l} g after. What mass of gas escaped into the air?`,l,'g',{tol:.01,explain:`${b} − ${b-l} = <b>${l} g</b> of gas escaped. The atoms were not destroyed — they left the cup.`})});
+Q('a_sealed','AT','Conservation of mass',()=>mc('The same reaction is done in a <b>sealed bottle with a balloon</b>, starting at 120 g. What is the mass after?',['120 g','118 g','122 g','0 g'],{explain:'The balloon traps the gas, so all atoms are still weighed: 120 g.'}));
+learn('ATsum','AT','Early ideas — key points',`
+<table class="cmp"><tr><th></th><th>Democritus</th><th>Aristotle</th><th>Dalton</th></tr><tr><td>Atoms exist?</td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td>Based on</td><td>Thinking & life experience</td><td>His own ideas about nature</td><td>Experiments & measurements</td></tr><tr><td>Outcome</td><td>Ahead of its time, but rejected</td><td>Accepted ~2,000 years</td><td>Accepted: start of modern atomic theory</td></tr></table>
+<p><b>Exit ticket:</b> the biggest difference between Democritus's idea of atoms and Dalton's theory is that Dalton's was based on <b>experimental evidence</b>.</p>`);
+
+/* ============ CHEAT SHEET ============ */
+const CHEAT=`<div class="card"><span class="chip mix">Cheat sheet</span><h2>Everything for the exam on one page</h2>
+<h3>Mixtures</h3><ul><li><b>Mixture</b> = 2+ substances combined <b>without</b> chemically reacting. Variable composition. Each keeps its properties. Separated <b>physically</b>.</li><li><b>Pure substance</b> = one type of substance, fixed composition (elements: oxygen, gold · compounds: water, salt, sugar).</li><li><b>Homogeneous</b> = uniform, one phase = <b>solution</b> (air, salt water, steel). <b>Heterogeneous</b> = different parts visible (salad, sand + water, oil + vinegar).</li><li>Oil + vinegar: oil is <b>less dense</b> → top layer. Amalgam: mercury vaporizes first (lower boiling point).</li></ul>
+<h3>Solutions & alloys</h3><ul><li>Solutions can be <b>solid, liquid or gas</b>. Gas–gas: air · gas–liquid: soda · liquid–liquid: vinegar · solid–liquid: salt water · solid–solid: steel · liquid–solid: dental amalgam.</li><li><b>Alloy</b> = homogeneous mixture of metals (or metal + nonmetal), metal is the major part. Steel = iron + carbon (harder) · bronze = copper + tin · sterling silver = 92.5% silver · 14K gold = 58.3% gold. Pure gold is too soft.</li></ul>
+<h3>Separation techniques</h3><table class="cmp"><tr><th>Technique</th><th>Separates…</th><th>Based on</th></tr><tr><td>Magnet</td><td>iron + sand</td><td>magnetism</td></tr><tr><td>Filtration</td><td>undissolved solid + liquid (residue / filtrate)</td><td>particle size</td></tr><tr><td>Evaporation</td><td>dissolved solid + liquid (salt water → salt)</td><td>liquid evaporates</td></tr><tr><td>Distillation</td><td>liquids, or getting pure water</td><td>boiling points</td></tr><tr><td>Sublimation</td><td>two solids (iodine + sand)</td><td>solid → gas</td></tr><tr><td>Chromatography</td><td>dyes in ink</td><td>attraction to paper (mobile vs stationary phase)</td></tr><tr><td>Crystallization</td><td>pure crystals from a solution</td><td>concentration / evaporation</td></tr></table>
+<h3>Early ideas about matter</h3><ul><li>Greeks: earth, air, water, fire; fire hot+dry, air hot+wet, water cold+wet, earth cold+dry. Ideas, not tests → non-scientific.</li><li><b>Democritus</b> (460–370 B.C.): atomos — solid, homogeneous, indestructible, indivisible; move through empty space. Couldn't answer "What holds atoms together?"</li><li><b>Aristotle</b> (384–322 B.C.): no empty space → no atoms. Influential → atoms ignored ~2,000 years.</li><li><b>Dalton</b> (1766–1844, theory 1803): experiments + mass ratios. Atoms identical per element, whole-number ratios, rearranged in reactions. Later revised.</li><li><b>Conservation of mass:</b> atoms rearranged, never created or destroyed → mass before = mass after (open cup "loses" mass only because gas escapes).</li></ul>
+<table class="cmp"><tr><th>Don't mix up</th><th></th></tr><tr><td>Residue vs filtrate</td><td>solid left in paper vs liquid that passes through</td></tr><tr><td>Evaporation vs distillation</td><td>evaporation keeps the solid; distillation also collects the liquid</td></tr><tr><td>Mobile vs stationary phase</td><td>solvent that moves vs paper that stays</td></tr><tr><td>Mixture vs compound</td><td>physically combined vs chemically bonded</td></tr></table>
+<div class="nav"><button class="btn" onclick="home()">Back home</button></div></div>`;
+
+/* ============ STORAGE ============ */
+const KEY='chemPrep.v1';let MEM={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return MEM}}
+function save(d){MEM=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+let G=load();G.runs=G.runs||0;G.missed=G.missed||{};G.best=G.best??null;
+let S=G.cur||null;
+function persist(){G.cur=S;save(G)}
+
+/* ============ RUN ENGINE ============ */
+const app=$('#app');
+const LESSONS=['M1','M2','M3','AT'];
+const QIDS=l=>ORDER[l].filter(id=>STEPS[id].type==='q');
+function startRun(mode,lesson){let ids;
+  if(mode==='full')ids=LESSONS.flatMap(l=>ORDER[l]);
+  else if(mode==='lesson')ids=ORDER[lesson].slice();
+  else if(mode==='exam'){ids=shuffle([...shuffle(QIDS('M1')).slice(0,7),...shuffle(QIDS('M2')).slice(0,6),...shuffle(QIDS('M3')).slice(0,9),...shuffle(QIDS('AT')).slice(0,8)])}
+  else if(mode==='mistakes'){ids=shuffle(Object.keys(G.missed).filter(id=>STEPS[id]));if(!ids.length){home();return}}
+  S={mode,lesson,queue:ids.map(id=>({id})),pos:0,first:{},fixed:{},start:Date.now()};persist();renderStep()}
+let curQ=null,answered=false;
+function header(){const h=$('#hstat'),b=$('#barFill');if(!S){h.textContent=G.runs?`Runs completed: ${G.runs}`:'';b.style.width='0';return}
+  const done=S.pos,tot=S.queue.length;b.style.width=(100*done/tot)+'%';const m=Math.floor((Date.now()-S.start)/60000);
+  const qs=Object.keys(S.first).length,ok=Object.values(S.first).filter(Boolean).length;h.innerHTML=`${S.streak>=3?`<b style="color:#ea580c">🔥 ${S.streak} in a row</b> · `:''}Step ${Math.min(done+1,tot)} / ${tot} · ${qs?`${ok}/${qs} first try · `:''}${m} min`}
+function renderStep(){if(!S){home();return}if(S.pos>=S.queue.length){finish();return}
+  const it=S.queue[S.pos],st=STEPS[it.id];if(!st){S.pos++;renderStep();return}header();window.scrollTo(0,0);
+  const chip=`<span class="chip ${st.lesson}">${LNAME[st.lesson]}</span>`;
+  if(st.type==='learn'){app.innerHTML=`<div class="card">${chip}<h2>${st.title}</h2>${st.html}<div class="wbox"></div><div class="nav"><button class="btn" id="nextBtn">Continue →</button></div></div>`;
+    if(st.widget){const w=document.createElement('div');w.className='widget';$('.wbox',app).appendChild(w);st.widget(w)}
+    $('#nextBtn').onclick=next;return}
+  curQ=st.gen();answered=false;
+  let h=`<div class="card">${chip} ${it.retry?'<span class="chip retry">🔁 Second chance — you missed this earlier</span>':''}<div class="qnum" style="margin-top:8px">Question · ${st.topic}</div><div class="prompt">${curQ.prompt}</div>${curQ.fig?`<div>${curQ.fig}</div>`:''}${curQ.anim?'<div class="qanim"></div>':''}`;
+  if(curQ.kind==='mc'){const n=curQ.options.length;let order=[...Array(n).keys()];if(!curQ.fixed)order=shuffle(order);
+    const oh=order.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="L">${'ABCD'[k]}</span><span>${curQ.options[oi]}</span></button>`).join('');h+=curQ.grid?`<div class="gopts">${oh}</div>`:oh}
+  else if(curQ.kind==='sort'){h+=`<div class="mut" style="font-size:14px">Tap a category for every item, then press Check.</div>`+curQ.items.map((x,i)=>`<div class="srow" data-i="${i}"><span class="st">${x[0]}</span><div class="seg">${curQ.cats.map((c,ci)=>`<button data-c="${ci}">${c}</button>`).join('')}</div></div>`).join('')+`<div class="nav" style="justify-content:flex-start"><button class="btn" id="chk" disabled>Check</button></div>`}
+  else h+=`<div class="numrow"><input id="numIn" inputmode="decimal" autocomplete="off" placeholder="your answer"><span class="unit">${curQ.unit}</span><button class="btn" id="chk">Check</button></div><div class="kbd">Type a number, then press Enter.</div>`;
+  h+=`<div class="fbx"></div></div>`;app.innerHTML=h;
+  if(curQ.anim)curQ.anim($('.qanim',app));
+  if(curQ.kind==='mc')$$('.opt',app).forEach(b=>b.onclick=()=>answerMC(b));
+  else if(curQ.kind==='sort')wireSort();
+  else{const inp=$('#numIn');inp.focus({preventScroll:true});$('#chk').onclick=answerNum;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!answered)answerNum();else next()}})}}
+function wireSort(){const pickd={};$$('.srow',app).forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||answered)return;pickd[r.dataset.i]=+b.dataset.c;$$('[data-c]',r).forEach(x=>x.classList.toggle('on',x===b));$('#chk').disabled=Object.keys(pickd).length<curQ.items.length}));
+  $('#chk').onclick=()=>{if(answered)return;answered=true;let all=true;curQ.items.forEach((x,i)=>{const r=$(`.srow[data-i="${i}"]`,app),ok=pickd[i]===x[1];if(!ok)all=false;r.classList.add(ok?'ok':'bad');$$('[data-c]',r).forEach(b=>{b.disabled=true;if(+b.dataset.c===x[1])b.classList.add('right')});if(!ok)$('.st',r).insertAdjacentHTML('beforeend',` <span class="bad-t">→ ${curQ.cats[x[1]]}</span>`)});
+    $('#chk').disabled=true;grade(all,'',all?null:'see the corrected rows above')}}
+function answerMC(b){if(answered)return;answered=true;const oi=+b.dataset.oi,ok=oi===curQ.ans;
+  $$('.opt',app).forEach(x=>{x.disabled=true;if(+x.dataset.oi===curQ.ans)x.classList.add('ok')});if(!ok)b.classList.add('bad');grade(ok)}
+function parseNum(s){s=String(s).trim().replace(/[−–—]/g,'-').replace(',','.').replace(/\s+/g,'');if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function answerNum(){if(answered)return;const v=parseNum($('#numIn').value);if(isNaN(v)){$('.fbx',app).innerHTML='<div class="fb bad">Please type a number (for example 12 or 37.5).</div>';return}
+  answered=true;const ok=Math.abs(v-curQ.answer)<=curQ.tol+1e-9;
+  $('#numIn').disabled=true;$('#chk').disabled=true;grade(ok,'',`${+curQ.answer.toFixed(2)} ${curQ.unit}`)}
+function grade(ok,hint='',ansTxt){const it=S.queue[S.pos],id=it.id;
+  if(S.first[id]===undefined)S.first[id]=ok;
+  S.streak=ok?(S.streak||0)+1:0;
+  if(!ok){G.missed[id]=(G.missed[id]||0)+1;const at=Math.min(S.queue.length,S.pos+4);S.queue.splice(at,0,{id,retry:true})}
+  else if(it.retry)S.fixed[id]=true;
+  if(ok&&(S.first[id]===true||S.mode==='mistakes'))delete G.missed[id];
+  persist();header();
+  const fb=ok?`<div class="fb ok"><div class="h">✅ Correct!</div>${curQ.explain||''}</div>`
+    :`<div class="fb bad"><div class="h">❌ Not quite.</div>${hint}${ansTxt?`Correct answer: <b>${ansTxt}</b><br>`:''}${curQ.explain||''}<div class="mut" style="margin-top:6px">🔁 This question will come back in a few steps.</div></div>`;
+  $('.fbx',app).innerHTML=fb+`<div class="nav"><button class="btn" id="nextBtn">Next →</button></div>`;$('#nextBtn').onclick=next;$('#nextBtn').focus({preventScroll:true});if(ok)burst($('.fb.ok',app))}
+function next(){S.pos++;persist();renderStep()}
+function finish(){const ids=Object.keys(S.first),ok=ids.filter(i=>S.first[i]).length,pct=ids.length?Math.round(100*ok/ids.length):100;const mins=Math.round((Date.now()-S.start)/60000);
+  const missed=ids.filter(i=>!S.first[i]);
+  if(S.mode==='full'||S.mode==='exam'){G.runs++;if(G.best==null||pct>G.best)G.best=pct}
+  S=null;persist();header();$('#barFill').style.width='100%';
+  const byTopic={};missed.forEach(i=>{const t=STEPS[i].topic;byTopic[t]=(byTopic[t]||0)+1});
+  const msg=pct>=90?'Excellent — exam ready! 🎉':pct>=75?'Good work! Do one more round to lock it in.':pct>=50?'Getting there. Run it again — the missed ones will feel easier.':'Keep going — go through the lessons again, then retry.';
+  app.innerHTML=`<div class="card"><span class="chip mix">Finished</span><h2>${msg}</h2><div class="score">${pct}%</div><p class="mut">${ok} of ${ids.length} questions correct on the first try · ${mins} min</p>
+   ${missed.length?`<h3>Topics to review</h3><ul>${Object.entries(byTopic).map(([t,n])=>`<li>${t} <span class="mut">(${n} missed)</span></li>`).join('')}</ul><p class="mut">You already answered each of these again during the run. They are saved — use <b>Practice my mistakes</b> to drill them.</p>`:'<p class="ok-t">No mistakes on the first try!</p>'}
+   <div class="tiles"><button class="tile main" data-go="full"><b>↻ Run the whole thing again</b><span>All lessons + questions, new numbers</span></button><button class="tile" data-go="exam"><b>📝 Exam mode</b><span>30 mixed questions, no lessons (~15 min)</span></button>${Object.keys(G.missed).length?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${Object.keys(G.missed).length} saved questions</span></button>`:''}<button class="tile" data-go="cheat"><b>📄 Cheat sheet</b><span>All rules on one page</span></button></div></div>`;
+  wireTiles()}
+function openLab(){app.innerHTML=`<div class="card"><span class="chip M3">Separation Lab</span><h2>Free play: separate the mixtures</h2><p>Choose a mixture, then try a technique. Wrong choices explain why they don't work; right choices play the animation.</p><div class="w"></div><div class="nav"><button class="btn" id="bk">Back home</button></div></div>`;const w=$('.w',app);w.className='widget';W.lab(w);$('#bk').onclick=home;window.scrollTo(0,0)}
+function wireTiles(){$$('[data-go]',app).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='cheat'){S&&persist();app.innerHTML=CHEAT;window.scrollTo(0,0);return}if(g==='resume'){renderStep();return}if(g==='lab'){openLab();return}if(g.startsWith('L:'))startRun('lesson',g.slice(2));else startRun(g)})}
+function home(){header();window.scrollTo(0,0);const nm=Object.keys(G.missed).filter(i=>STEPS[i]).length;
+  const nq=Object.values(STEPS).filter(s=>s.type==='q').length;
+  app.innerHTML=`<div class="card"><div class="heroBox1"></div><span class="chip">Grade 9 Chemistry</span><h1>Get exam-ready: mixtures, separation &amp; early ideas about matter</h1>
+  <p>Learn each idea with an interactive animation, then answer questions right away. <b>Any question you miss comes back a few steps later</b> until you get it right. Questions and numbers change every time, so you can repeat as often as you like.</p>
+  <div class="stats"><div class="stat">Questions in the bank: <b>${nq}</b></div><div class="stat">Runs completed: <b>${G.runs}</b></div>${G.best!=null?`<div class="stat">Best score: <b>${G.best}%</b></div>`:''}</div>
+  <div class="tiles">${S?`<button class="tile main" data-go="resume"><b>▶ Continue where you left off</b><span>Step ${S.pos+1} of ${S.queue.length}</span></button>`:''}
+  <button class="tile ${S?'':'main'}" data-go="full"><b>${S?'↻ Start a new full run':'▶ Start the full run'}</b><span>All 4 parts + questions · about 45–50 min</span></button>
+  <button class="tile" data-go="L:M1"><b>1 · Mixtures</b><span>Pure substance vs mixture, homogeneous vs heterogeneous</span></button>
+  <button class="tile" data-go="L:M2"><b>2 · Solutions &amp; Alloys</b><span>Solutions in every state, steel, jewelry alloys</span></button>
+  <button class="tile" data-go="L:M3"><b>3 · Separating Mixtures</b><span>Filtration, distillation, sublimation, chromatography…</span></button>
+  <button class="tile" data-go="L:AT"><b>4 · Early Ideas About Matter</b><span>Greeks, Democritus, Aristotle, Dalton, conservation of mass</span></button>
+  <button class="tile" data-go="exam"><b>📝 Exam mode</b><span>30 mixed questions only · ~15 min</span></button>
+  <button class="tile" data-go="lab"><b>🧪 Separation Lab</b><span>Pick the right technique for each mixture</span></button>
+  ${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved questions</span></button>`:''}
+  <button class="tile" data-go="cheat"><b>📄 Cheat sheet</b><span>All rules on one page</span></button></div>
+  <p class="mut" style="margin-top:14px;font-size:14px">Your progress is saved in this browser. Tip: go through it once fully, then do Exam mode until you score 90%+.</p></div>`;
+  wireTiles();hero($('.heroBox1',app))}
+$('#homeBtn').onclick=home;$('#brand').onclick=home;
+setInterval(()=>{if(S)header()},30000);
+home();
+</script>
+</body>
+</html>
