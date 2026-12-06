@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respiration Technologies — Interactive Exam Prep</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#1b2333;--mut:#5b6478;--line:#e2e7f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--orange:#ea580c;--purple:#7c3aed;--teal:#0e9488;--indigo:#4f46e5;--sky:#0284c7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.hin{max-width:920px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{font-weight:800;letter-spacing:-.01em;cursor:pointer}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.sp{flex:1}
+.hstat{font-size:13px;color:var(--mut);text-align:right}
+.bar{height:6px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal),var(--purple));transition:width .35s}
+main{max-width:920px;margin:auto;padding:18px 14px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,60,.04);animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:1.7rem;margin:.2em 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.4rem;margin:.35em 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1em 0 .4em}
+h4{margin:.2em 0 .4em;font-size:.95rem}
+p{margin:.5em 0}
+ul,ol{padding-left:1.3em;margin:.4em 0}
+li{margin:.22em 0}
+.mut{color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#e6eeff;color:var(--blue);letter-spacing:.02em}
+.chip.M1{background:#e6eeff;color:var(--blue)}
+.chip.M2{background:#f1ebff;color:var(--purple)}
+.chip.M3{background:#e3f6f3;color:var(--teal)}
+.chip.M4{background:#fff0e5;color:var(--orange)}
+.chip.M5{background:#eef2ff;color:var(--indigo)}
+.chip.M6{background:#dcfce7;color:var(--green)}
+.chip.M7{background:#e0f2fe;color:var(--sky)}
+.chip.retry{background:#fde8e8;color:var(--red)}
+.chip.mix{background:#e3f6f3;color:var(--teal)}
+.key{background:#eef4ff;border-left:4px solid var(--blue);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap{background:#fff4e8;border-left:4px solid var(--orange);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap b:first-child{color:var(--orange)}
+.f{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.08em;white-space:nowrap}
+.bigf{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.3rem;text-align:center;margin:10px 0;padding:10px;background:#f8fbff;border:1px solid var(--line);border-radius:12px}
+.btn{appearance:none;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:650;padding:11px 18px;border-radius:11px;cursor:pointer;transition:transform .05s,filter .15s}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:#eef1f6;color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:14px;border-radius:9px}
+.btn.on{background:var(--ink);color:#fff}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.nav{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
+.opt:hover:not(:disabled){border-color:#9db7f5;transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.10)}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;background:#eef1f6;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.ok{border-color:var(--green);background:#ecfdf3;animation:pop .45s}.opt.ok .L{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:#fef2f2;animation:shake .4s}.opt.bad .L{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.numrow input{font:inherit;font-size:1.15rem;padding:10px 12px;border:2px solid var(--line);border-radius:11px;width:180px}
+.numrow input:focus{outline:none;border-color:var(--blue)}
+.unit{font-weight:650;color:var(--mut)}
+.fb{border-radius:12px;padding:14px 16px;margin-top:14px;animation:rise .3s both}
+.fb.ok{background:#ecfdf3;border:1px solid #bbe7cc}
+.fb.bad{background:#fef2f2;border:1px solid #f5c2c2}
+.fb .h{font-weight:800;margin-bottom:4px}
+.plot{width:100%;max-width:580px;height:auto;display:block;margin:6px auto}
+.plot .grid{stroke:#e1e6ef;stroke-width:1}
+.plot .axis{stroke:#1b2333;stroke-width:1.7}
+.plot .tick{font-size:11px;fill:#5b6478}
+.plot .alabel{font-size:12.5px;font-weight:700;fill:#1b2333}
+.plot .ptitle{font-size:13.5px;font-weight:800;fill:#1e5aa8}
+.plot .lab{font-size:13px;font-weight:800}
+.figwrap{margin:12px 0;text-align:center}
+.figimg{max-width:100%;max-height:380px;width:auto;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:4px;display:block;margin:0 auto}
+.figcap{font-size:12.5px;color:var(--mut);margin-top:4px}
+.widget{background:#f9fbff;border:1.5px dashed #c6d3ea;border-radius:14px;padding:14px;margin-top:16px}
+.widget .wt{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.03em;margin-bottom:6px;text-transform:uppercase}
+.sl{display:block;margin:8px 0}
+.sl span{font-size:14.5px}
+.sl input{width:100%;accent-color:var(--blue)}
+input[type=range]{height:30px;cursor:pointer}
+.readout{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14.8px}
+.wgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.two>div,.three>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14.5px}
+.two h4,.three h4{margin-top:0}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.2px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.cmp th{background:#f1f4fa}
+table.dt{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+table.dt th,table.dt td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+table.dt th{background:#f1f4fa}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:#9db7f5;box-shadow:0 4px 14px rgba(37,99,235,.08)}
+.tile b{display:block;font-size:1.03rem;margin-bottom:3px}
+.tile span{color:var(--mut);font-size:13.8px}
+.tile.main{background:linear-gradient(135deg,#2563eb,#0e9488);color:#fff;border:0}
+.tile.main span{color:#e6f7f5}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{background:#f1f4fa;border-radius:10px;padding:8px 12px;font-size:14px}
+.stat b{font-size:1.1rem}
+.score{font-size:3rem;font-weight:900;letter-spacing:-.03em;margin:.1em 0}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gopts .opt{flex-direction:column;align-items:stretch;margin:0;padding:8px}
+.gopts .opt .L{align-self:flex-start}
+.gopts .opt svg{margin:0 auto}
+.confetti{position:fixed;pointer-events:none;z-index:60;width:8px;height:12px;border-radius:2px;animation:fall .95s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
+.qanim{background:#f9fbff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.heroBox1{margin:-4px 0 8px}
+.ok-t{color:var(--green);font-weight:700}.bad-t{color:var(--red);font-weight:700}
+.vocab dt{font-weight:800}.vocab dd{margin:0 0 8px 0}
+.qnum{font-size:13px;color:var(--mut);font-weight:600}
+.prompt{font-size:1.06rem;font-weight:600;margin:8px 0 4px}
+.kbd{font-size:12px;color:var(--mut)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+.srow .st{flex:1 1 210px;font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{appearance:none;font:inherit;font-size:13.5px;font-weight:650;min-height:40px;padding:6px 11px;border-radius:10px;border:2px solid var(--line);background:#f6f8fc;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button.right{border-color:var(--green)}
+.srow.ok{border-color:var(--green);background:#ecfdf3}.srow.bad{border-color:var(--red);background:#fef2f2;animation:shake .4s}
+@media (max-width:650px){.wgrid,.two,.three{grid-template-columns:1fr}.card{padding:16px}h1{font-size:1.4rem}.brand small{display:none}.hstat{font-size:11.5px}.f{white-space:normal}.bigf{font-size:1.1rem}main{padding:12px 8px 80px}.gopts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card,.opt,.fb,.confetti{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="brand" id="brand">Respiration Technologies<small>PFT · Ventilation · Modes · Aerosols · Lung Sim · EIT</small></div>
+    <div class="sp"></div>
+    <div class="hstat" id="hstat"></div>
+    <button class="btn ghost small" id="homeBtn">Home</button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+<main id="app"></main>
+<script>
+"use strict";
+const C={blue:'#2563eb',green:'#16a34a',red:'#dc2626',orange:'#ea580c',purple:'#7c3aed',teal:'#0e9488',indigo:'#4f46e5',sky:'#0284c7',ink:'#1b2333',gray:'#8a93a6'};
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fx=(v,d)=>{if(Math.abs(v)<1e-9)v=0;return v.toFixed(d)};
+const dec=s=>s>=1?0:(s>=0.1?1:2);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+function slider(label,k,min,max,step,v,unit){return `<label class="sl"><span>${label}: <b data-o="${k}">${fx(+v,dec(step))}</b> ${unit||''}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`}
+function bind(el,draw){$$('input[type=range]',el).forEach(i=>i.addEventListener('input',()=>{const o=$(`[data-o="${i.dataset.k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step));draw()}))}
+const val=(el,k)=>parseFloat($(`[data-k="${k}"]`,el).value);
+function setVal(el,k,v){const i=$(`[data-k="${k}"]`,el);if(!i)return;i.value=v;const o=$(`[data-o="${k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step))}
+function loop(el,period,frame){const t0=performance.now();function f(now){if(!document.body.contains(el))return;frame(((now-t0)%period)/period);requestAnimationFrame(f)}requestAnimationFrame(f)}
+function animate(el,dur,onFrame,onDone){const t0=performance.now();function f(now){if(!document.body.contains(el))return;const p=Math.min(1,(now-t0)/dur);onFrame(p);if(p<1)requestAnimationFrame(f);else onDone&&onDone()}requestAnimationFrame(f)}
+function runAnim(el,dur,frame,done){el._tok=(el._tok||0)+1;const tok=el._tok;animate(el,dur,p=>{if(el._tok===tok)frame(p)},()=>{if(el._tok===tok&&done)done()})}
+function stopAnim(el){el._tok=(el._tok||0)+1}
+function player(el,key,dur,draw,host){const inp=$(`[data-k="${key}"]`,el);const st=inp.step;const b=document.createElement('button');b.className='btn small';b.textContent='▶ Play';
+  let run=false,last=0;
+  function stop(lbl){run=false;inp.step=st;b.textContent=lbl}
+  function step(now){if(!run||!document.body.contains(el))return;const mn=+inp.min,mx=+inp.max;let v=+inp.value+(mx-mn)*(now-last)/dur;last=now;
+    if(v>=mx){v=mx;inp.value=v;stop('↺ Replay')}else inp.value=v;const o=$(`[data-o="${key}"]`,el);if(o)o.textContent=fx(v,dec(+st));draw();if(run)requestAnimationFrame(step)}
+  b.onclick=()=>{if(run){stop('▶ Play');return}run=true;inp.step='any';if(+inp.value>=+inp.max-1e-9)inp.value=inp.min;b.textContent='❚❚ Pause';last=performance.now();requestAnimationFrame(step)};
+  inp.addEventListener('pointerdown',()=>{if(run)stop('▶ Play')});
+  (host||inp.closest('label')).appendChild(b);return b}
+function burst(el){if(!el)return;const r=el.getBoundingClientRect();const cs=['#2563eb','#16a34a','#f59e0b','#0e9488','#7c3aed'];for(let i=0;i<18;i++){const d=document.createElement('i');d.className='confetti';d.style.left=(r.left+40+Math.random()*60)+'px';d.style.top=(r.top+16)+'px';d.style.background=cs[i%5];const a=Math.random()*Math.PI*2,R=50+Math.random()*90;d.style.setProperty('--dx',Math.cos(a)*R+'px');d.style.setProperty('--dy',(Math.sin(a)*R-50)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+const fig=(src,cap='')=>`<div class="figwrap"><img class="figimg" src="img/${src}" alt="${cap||'Lecture diagram'}" loading="lazy">${cap?`<div class="figcap">${cap}</div>`:''}</div>`;
+
+/* ============ SVG MINI FIGURES FOR QUESTIONS & ANIMATIONS ============ */
+function svgFVLoop(type,p=1){
+  // Draw reference normal loop in gray and target loop in red/blue
+  const W=240,H=190,ox=36,oy=108,sx=38,sy=9.5;
+  const pt=(v,fl)=>`${(ox+v*sx).toFixed(1)},${(oy-fl*sy).toFixed(1)}`;
+  const normExp=[[0,0],[.15,4.5],[.4,8.6],[.8,8.8],[1.5,7],[2.5,4.2],[3.5,1.5],[4.2,0]];
+  const normIns=[[4.2,0],[3.4,-3.8],[2.2,-6.0],[1.0,-5.2],[.25,-2.5],[0,0]];
+  const loops={
+    normal:{exp:normExp,ins:normIns,col:C.blue,lab:'Normal'},
+    obstructive:{exp:[[0,0],[.12,2.8],[.3,4.4],[.6,2.2],[1.2,1.1],[2.4,.6],[3.5,.2],[3.8,0]],ins:[[3.8,0],[3.0,-3.6],[2.0,-5.7],[.9,-4.9],[.2,-2.2],[0,0]],col:C.red,lab:'Obstructive (scooped)'},
+    restrictive:{exp:[[0,0],[.15,4.0],[.35,6.1],[.9,4.5],[1.7,2.2],[2.5,.2],[2.6,0]],ins:[[2.6,0],[2.1,-2.9],[1.4,-4.4],[.6,-3.7],[.15,-1.8],[0,0]],col:C.orange,lab:'Restrictive (narrow)'},
+    fixed:{exp:[[0,0],[.3,1.8],[.9,2.6],[2.0,2.5],[3.2,1.8],[3.9,0]],ins:[[3.9,0],[3.1,-2.2],[2.0,-2.9],[.9,-2.5],[.25,-1.5],[0,0]],col:C.purple,lab:'Fixed upper airway'}
+  };
+  const L=loops[type];
+  const poly=(arr,k)=>{const n=Math.max(2,Math.ceil(arr.length*k));return arr.slice(0,n).map(([v,f])=>pt(v,f)).join(' ')};
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="plot" style="max-width:260px">`;
+  s+=`<line x1="${ox}" y1="12" x2="${ox}" y2="178" class="axis"/><line x1="${ox}" y1="${oy}" x2="225" y2="${oy}" class="axis"/>`;
+  s+=`<text x="6" y="20" class="tick">Flow</text><text x="180" y="${oy+14}" class="tick">Vol (L)</text>`;
+  s+=`<polyline points="${normExp.concat(normIns).map(([v,f])=>pt(v,f)).join(' ')}" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>`;
+  const kExp=clamp(p*1.6),kIns=clamp((p-.55)/.45);
+  s+=`<polyline points="${poly(L.exp,kExp)}" fill="none" stroke="${L.col}" stroke-width="3" stroke-linecap="round"/>`;
+  if(p>.55)s+=`<polyline points="${poly(L.ins,kIns)}" fill="none" stroke="${L.col}" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`</svg>`;
+  return s;
+}
+
+function svgVTPoor(kind,p=1){
+  const W=220,H=150,ox=32,oy=122;
+  const norm='M32,122 Q45,42 105,34 L195,34';
+  const curves={
+    hesitant:'M32,122 C52,115 78,96 92,68 C105,40 120,34 195,34',
+    cough:'M32,122 C40,74 52,68 72,69 C88,70 96,38 118,34 L195,34',
+    early:'M32,122 C38,84 48,74 62,74 L195,74'
+  };
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="plot" style="max-width:230px">`;
+  s+=`<line x1="${ox}" y1="16" x2="${ox}" y2="${oy}" class="axis"/><line x1="${ox}" y1="${oy}" x2="205" y2="${oy}" class="axis"/>`;
+  s+=`<line x1="62" y1="16" x2="62" y2="${oy}" stroke="#cbd5e1" stroke-dasharray="3 3"/><text x="54" y="136" class="tick">1 s</text>`;
+  s+=`<text x="6" y="26" class="tick">Vol</text><text x="165" y="136" class="tick">Time</text>`;
+  s+=`<path d="${norm}" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>`;
+  s+=`<path d="${curves[kind]}" fill="none" stroke="${C.red}" stroke-width="3.2" pathLength="100" stroke-dasharray="${Math.round(p*100)} 100"/>`;
+  return s+'</svg>';
+}
+
+/* ============ INTERACTIVE WIDGETS ============ */
+const W={};
+
+W.spiro=el=>{
+  let cap='VC';
+  const CAPS={IC:['IRV + VT','Yes (spirometry)'],FRC:['ERV + RV','No — contains RV (needs plethysmography)'],VC:['IRV + VT + ERV','Yes (spirometry)'],TLC:['IRV + VT + ERV + RV','No — contains RV (needs plethysmography)']};
+  el.innerHTML=`<div class="wt">Interactive Spirogram · adjust volumes &amp; inspect capacities</div>
+  <div class="ctrls">${Object.keys(CAPS).map(k=>`<button class="btn small ghost" data-c="${k}">${k}</button>`).join('')}</div>
+  <div class="wgrid"><div class="g"></div><div>${slider('IRV','irv',2.0,3.5,0.1,2.8,'L')}${slider('VT (Tidal)','vt',0.3,0.8,0.05,0.5,'L')}${slider('ERV','erv',0.8,2.0,0.1,1.5,'L')}${slider('RV (Residual)','rv',1.0,2.0,0.1,1.5,'L')}<div class="readout r"></div></div></div>`;
+  function draw(t=0){
+    const irv=val(el,'irv'),vt=val(el,'vt'),erv=val(el,'erv'),rv=val(el,'rv');
+    const frc=erv+rv,ic=vt+irv,vc=irv+vt+erv,tlc=vc+rv;
+    const vals={IC:ic,FRC:frc,VC:vc,TLC:tlc};
+    const Wv=380,Hv=240,y0=220,yTop=20,sc=(y0-yTop)/Math.max(7.0,tlc+0.5);
+    const yOf=v=>y0-v*sc;
+    const pts=[];
+    for(let x=0;x<=220;x+=2){
+      const p=(x/220+t)%1;
+      let vol;
+      if(p<.35){vol=frc+vt*(.5-.5*Math.cos(p/.35*Math.PI*6))}
+      else if(p<.55){const q=(p-.35)/.2;vol=frc+vt/2+(tlc-(frc+vt/2))*Math.sin(q*Math.PI/2)}
+      else if(p<.75){const q=(p-.55)/.2;vol=tlc-(tlc-rv)*Math.sin(q*Math.PI/2)}
+      else{const q=(p-.75)/.25;vol=rv+(frc-rv)*clamp(q*1.6)+vt*(.5-.5*Math.cos(q*Math.PI*4))}
+      pts.push(`${34+x},${yOf(vol).toFixed(1)}`);
+    }
+    const hl={IC:[frc,tlc],FRC:[0,frc],VC:[rv,tlc],TLC:[0,tlc]}[cap];
+    let s=`<svg viewBox="0 0 ${Wv} ${Hv}" class="plot">`;
+    s+=`<rect x="34" y="${yOf(tlc)}" width="222" height="${(tlc-rv)*sc}" fill="#eef4ff" opacity=".45"/>`;
+    s+=`<rect x="34" y="${yOf(rv)}" width="222" height="${rv*sc}" fill="#fee2e2" opacity=".45"/>`;
+    s+=`<text x="145" y="${yOf(rv/2)+4}" text-anchor="middle" class="tick" fill="${C.red}">RV zone (unmeasurable by spirometry)</text>`;
+    [[rv,'RV'],[frc,'FRC'],[frc+vt,'FRC+VT'],[tlc,'TLC']].forEach(([v,lbl])=>{
+      s+=`<line x1="34" y1="${yOf(v)}" x2="262" y2="${yOf(v)}" stroke="#cbd5e1" stroke-dasharray="3 3"/><text x="30" y="${yOf(v)+4}" text-anchor="end" class="tick">${lbl}</text>`;
+    });
+    s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${C.purple}" stroke-width="2.6"/>`;
+    // Capacity bar on right
+    const bx=280;
+    s+=`<rect x="${bx}" y="${yOf(hl[1])}" width="22" height="${(hl[1]-hl[0])*sc}" rx="4" fill="${C.blue}" opacity=".85"/>`;
+    s+=`<text x="${bx+28}" y="${(yOf(hl[1])+yOf(hl[0]))/2+4}" class="lab" fill="${C.blue}">${cap} = ${fx(vals[cap],2)} L</text>`;
+    s+=`<line x1="34" y1="14" x2="34" y2="${y0}" class="axis"/><line x1="34" y1="${y0}" x2="262" y2="${y0}" class="axis"/>`;
+    $('.g',el).innerHTML=s+'</svg>';
+    $('.r',el).innerHTML=`<b>${cap}</b> = ${CAPS[cap][0]} = <b>${fx(vals[cap],2)} L</b><br>Measurable by simple spirometry? <b>${CAPS[cap][1]}</b><br><span class="mut">IC ${fx(ic,2)} L · FRC ${fx(frc,2)} L · VC ${fx(vc,2)} L · TLC ${fx(tlc,2)} L</span>`;
+  }
+  $$('[data-c]',el).forEach(b=>b.onclick=()=>{cap=b.dataset.c;$$('[data-c]',el).forEach(x=>x.classList.toggle('on',x===b));draw()});
+  $('[data-c="VC"]',el).classList.add('on');bind(el,()=>draw());loop(el,9000,p=>draw(p));
+};
+
+W.fvloop=el=>{
+  let mode='normal';
+  const INFO={
+    normal:['Normal Flow-Volume Loop','Smooth peak expiratory flow (PEF ~9 L/s), linear descent to FVC (~4.2 L). FEV₁/FVC ≥ 0.75.'],
+    obstructive:['Obstructive (COPD / Asthma)','Reduced PEF, classic <b>concave "scooped"</b> expiratory curve due to airway narrowing. <b>FEV₁/FVC &lt; 0.70</b>.'],
+    restrictive:['Restrictive (Fibrosis / Sarcoidosis)','<b>Narrow, tall ("witch\'s hat")</b> loop: FVC and TLC are reduced, while FEV₁/FVC is normal or even elevated.'],
+    fixed:['Fixed Upper Airway Obstruction','<b>Flattened</b> inspiratory AND expiratory plateaus (e.g., tracheal stenosis).']
+  };
+  el.innerHTML=`<div class="wt">Interactive Flow-Volume Loops · compare pathologies vs normal</div><div class="ctrls">${Object.keys(INFO).map(k=>`<button class="btn small ghost" data-m="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')} <button class="btn small" data-a="replay">▶ Trace loop</button></div><div class="wgrid"><div class="g"></div><div class="readout r"></div></div>`;
+  function show(p=1){$('.g',el).innerHTML=svgFVLoop(mode,p);$('.r',el).innerHTML=`<b>${INFO[mode][0]}</b><br>${INFO[mode][1]}`}
+  function setM(m){mode=m;$$('[data-m]',el).forEach(b=>b.classList.toggle('on',b.dataset.m===m));runAnim(el,1500,p=>show(p))}
+  el.addEventListener('click',e=>{if(e.target.dataset.m)setM(e.target.dataset.m);if(e.target.dataset.a==='replay')runAnim(el,1500,p=>show(p))});
+  setM('obstructive');
+};
+
+W.pneumo=el=>{
+  let mode='linear';
+  el.innerHTML=`<div class="wt">Pneumotachometer Principles · interactive physics</div>
+  <div class="ctrls"><button class="btn small ghost" data-m="linear">Linear (Fleisch/Lilly)</button><button class="btn small ghost" data-m="ultra">Ultrasonic ToF</button><button class="btn small ghost" data-m="turb">Turbine</button><button class="btn small ghost" data-m="hot">Hot Wire</button></div>
+  <div class="slbox"></div><div class="wgrid"><div class="g"></div><div class="readout r"></div></div>`;
+  function setM(m){
+    mode=m;$$('[data-m]',el).forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+    if(m==='linear')$('.slbox',el).innerHTML=slider('Capillary radius r','r',0.5,2.0,0.1,1.0,'mm')+slider('Airflow V̇','q',1,12,0.5,4,'L/s');
+    else if(m==='ultra')$('.slbox',el).innerHTML=slider('Gas velocity V','v',0,20,1,8,'m/s');
+    else if(m==='turb')$('.slbox',el).innerHTML=slider('Airflow V̇','q',0.5,10,0.5,4,'L/s');
+    else $('.slbox',el).innerHTML=slider('Airflow V̇','q',0.5,10,0.5,3,'L/s');
+    bind(el,()=>{});
+  }
+  loop(el,4000,p=>{
+    const Wv=340,Hv=170;
+    if(mode==='linear'){
+      const r=val(el,'r')||1,q=val(el,'q')||4;
+      const relR=Math.pow(1/r,4),dp=relR*q*0.18,re=Math.round(q*240/r);
+      const turb=re>=2000;
+      let s=`<svg viewBox="0 0 ${Wv} ${Hv}" class="plot"><rect x="30" y="45" width="280" height="80" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`;
+      for(let k=0;k<6;k++){const y=56+k*11.5;s+=`<line x1="125" y1="${y}" x2="215" y2="${y}" stroke="#94a3b8" stroke-width="${Math.max(1.5,5-r*1.5)}"/>`}
+      for(let i=0;i<8;i++){const x=40+((p*260+i*35)%260),y=60+(i*19)%50+(turb?Math.sin(p*40+i)*8:0);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="${turb?C.red:C.blue}"/>`}
+      s+=`<line x1="100" y1="45" x2="100" y2="25" stroke="${C.ink}" stroke-width="2"/><text x="100" y="20" text-anchor="middle" class="tick">P₁</text>`;
+      s+=`<line x1="240" y1="45" x2="240" y2="25" stroke="${C.ink}" stroke-width="2"/><text x="240" y="20" text-anchor="middle" class="tick">P₂</text>`;
+      s+=`<text x="170" y="152" text-anchor="middle" class="lab" fill="${turb?C.red:C.blue}">ΔP = P₁ − P₂ = R·V̇ ${turb?'(NONLINEAR! Re ≥ 2000)':'(Laminar)'}</text></svg>`;
+      $('.g',el).innerHTML=s;
+      $('.r',el).innerHTML=`<b>Hagen–Poiseuille:</b> R = 8μL / (nπr⁴).<br>Notice <b>r⁴ sensitivity</b>: halving r increases R by <b>16×</b>!<br>Relative R: <b>${fx(relR,2)}×</b> · Relative ΔP: <b>${fx(dp,2)} kPa</b> · Est. Re ≈ <b>${re}</b> ${turb?'<span class="bad-t">(Turbulent! Must keep Re &lt; 2000)</span>':'<span class="ok-t">(Laminar OK)</span>'}`;
+    }else if(mode==='ultra'){
+      const v=val(el,'v')||8,S=343,D=0.1,cosC=0.707;
+      const tAB=D/(S+v*cosC)*1e6,tBA=D/(S-v*cosC)*1e6,dt=tBA-tAB;
+      let s=`<svg viewBox="0 0 ${Wv} ${Hv}" class="plot"><line x1="30" y1="45" x2="310" y2="45" stroke="#64748b" stroke-width="3"/><line x1="30" y1="125" x2="310" y2="125" stroke="#64748b" stroke-width="3"/>`;
+      for(let i=0;i<5;i++){const x=40+((p*(v*18+40)+i*55)%250);s+=`<line x1="${x}" y1="85" x2="${x+18}" y2="85" stroke="${C.red}" stroke-width="2" stroke-dasharray="3 2"/>`}
+      s+=`<rect x="92" y="122" width="24" height="12" fill="${C.ink}" transform="rotate(-45 104 128)"/><text x="80" y="148" class="lab">A</text>`;
+      s+=`<rect x="222" y="36" width="24" height="12" fill="${C.ink}" transform="rotate(-45 234 42)"/><text x="250" y="34" class="lab">B</text>`;
+      const q1=(p*3)%1,q2=(p*2.6)%1;
+      s+=`<circle cx="${lerp(108,228,q1)}" cy="${lerp(120,48,q1)}" r="5" fill="${C.green}"/><text x="135" y="66" class="tick" fill="${C.green}">A→B (with flow)</text>`;
+      s+=`<circle cx="${lerp(228,108,q2)}" cy="${lerp(56,126,q2)}" r="5" fill="${C.purple}"/><text x="180" y="114" class="tick" fill="${C.purple}">B→A (against)</text>`;
+      $('.g',el).innerHTML=s+'</svg>';
+      $('.r',el).innerHTML=`<b>Time-of-Flight (40–200 kHz):</b><br>t<sub>AB</sub> = D/(S + V·cos C) = <b>${fx(tAB,2)} µs</b> (faster)<br>t<sub>BA</sub> = D/(S − V·cos C) = <b>${fx(tBA,2)} µs</b> (slower)<br>Δt = <b>${fx(dt,2)} µs</b> → V̇ ∝ Δt / t<sub>avg</sub>². No moving parts!`;
+    }else if(mode==='turb'){
+      const q=val(el,'q')||4,ang=(p*360*q)%360;
+      let s=`<svg viewBox="0 0 ${Wv} ${Hv}" class="plot"><rect x="40" y="45" width="260" height="80" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`;
+      s+=`<g transform="translate(170,85) rotate(${ang})"><circle r="24" fill="#e2e8f0" stroke="${C.teal}" stroke-width="2"/>${[0,60,120].map(a=>`<line x1="-22" y1="0" x2="22" y2="0" stroke="${C.teal}" stroke-width="4" transform="rotate(${a})"/>`).join('')}</g>`;
+      s+=`<rect x="163" y="25" width="14" height="16" fill="${C.red}"/><text x="184" y="37" class="tick" fill="${C.red}">IR sensor</text>`;
+      for(let i=0;i<5;i++){const x=50+((p*180*q/4+i*50)%240);s+=`<circle cx="${x}" cy="${70+(i%3)*14}" r="3" fill="${C.blue}"/>`}
+      $('.g',el).innerHTML=s+'</svg>';
+      $('.r',el).innerHTML=`<b>Turbine Pneumotachometer:</b><br>Flow spins angled blades; IR beam counts rotations (V̇ = ω·r·A / tan β).<br>✅ Not affected by water condensation. ❌ Inertia causes start threshold &amp; spin-down overshoot.`;
+    }else{
+      const q=val(el,'q')||3,heat=clamp(1-q/15,.25,1);
+      let s=`<svg viewBox="0 0 ${Wv} ${Hv}" class="plot"><rect x="40" y="45" width="260" height="80" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>`;
+      s+=`<line x1="170" y1="50" x2="170" y2="120" stroke="${C.orange}" stroke-width="4" opacity="${heat}"/><text x="182" y="88" class="tick" fill="${C.orange}">Heated wire</text>`;
+      for(let i=0;i<6;i++){const x=50+((p*160*q/3+i*42)%240);s+=`<circle cx="${x}" cy="${62+(i%4)*15}" r="3" fill="${C.blue}"/>`}
+      $('.g',el).innerHTML=s+'</svg>';
+      $('.r',el).innerHTML=`<b>Hot-Wire Anemometer (Constant Temp Mode):</b><br>Faster airflow cools the wire more → controller supplies higher current <b>I</b> to hold T<sub>w</sub> constant (a + b·v<sub>f</sub><sup>c</sup> = I²R<sub>w</sub> / (A<sub>w</sub>(T<sub>w</sub>−T<sub>f</sub>))).<br>✅ Fast response, tiny dead volume, sensitive at low flow. ❌ Fragile; needs extra wires/screen for direction.`;
+    }
+  });
+  el.addEventListener('click',e=>{if(e.target.dataset.m)setM(e.target.dataset.m)});
+  setM('linear');
+};
+
+W.vent=el=>{
+  let mode='spont';
+  const MODES={
+    spont:['Spontaneous Breathing','Atmospheric = 0 cmH₂O. Inspiratory muscles expand chest → alveolar P drops to <b>−1 cmH₂O</b> → air flows in. Exhalation: elastic recoil raises P to <b>+1 cmH₂O</b> → air flows out.'],
+    ippv:['IPPV (Intermittent Positive Pressure)','Ventilator pushes positive pressure into airway → alveolar P rises to <b>+13 cmH₂O</b> (unphysiological) → air enters. Exhalation valve opens → equalizes back to <b>0 cmH₂O</b>.'],
+    inpv:['INPV (Iron Lung / Cuirass)','Mouth &amp; nose remain open to atmosphere (0 cmH₂O). Negative pressure around the chest wall pulls thorax outward → alveoli drop below 0 → air flows in.']
+  };
+  el.innerHTML=`<div class="wt">Ventilation Physics · Spontaneous vs IPPV vs INPV</div><div class="ctrls">${Object.keys(MODES).map(k=>`<button class="btn small ghost" data-m="${k}">${k.toUpperCase()}</button>`).join('')}</div><div class="wgrid"><div class="g"></div><div class="readout r"></div></div>`;
+  function setM(m){mode=m;$$('[data-m]',el).forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('.r',el).innerHTML=`<b>${MODES[m][0]}</b><br>${MODES[m][1]}`}
+  loop(el,3600,p=>{
+    const insp=p<.5,k=insp?Math.sin(p/.5*Math.PI):0;
+    const expand=1+0.22*(insp?ease(p*2):1-ease((p-.5)*2));
+    const pAlv=mode==='spont'?(insp?-1*Math.sin(p*2*Math.PI):+1*Math.sin((p-.5)*2*Math.PI))
+      :mode==='ippv'?(insp?13*ease(p*2):13*(1-ease((p-.5)*2)))
+      :(insp?-6*Math.sin(p*2*Math.PI):0);
+    let s=`<svg viewBox="0 0 300 185" class="plot">`;
+    if(mode==='inpv')s+=`<rect x="65" y="45" width="170" height="120" rx="18" fill="#e0f2fe" stroke="${C.sky}" stroke-width="2.5" stroke-dasharray="5 3"/><text x="150" y="38" text-anchor="middle" class="tick" fill="${C.sky}">Negative-pressure chamber</text>`;
+    s+=`<line x1="150" y1="22" x2="150" y2="75" stroke="#64748b" stroke-width="10"/>`;
+    s+=`<ellipse cx="${150-32*expand}" cy="108" rx="${26*expand}" ry="${40*expand}" fill="#dbeafe" stroke="${C.blue}" stroke-width="2.5"/>`;
+    s+=`<ellipse cx="${150+32*expand}" cy="108" rx="${26*expand}" ry="${40*expand}" fill="#dbeafe" stroke="${C.blue}" stroke-width="2.5"/>`;
+    const ay=insp?lerp(18,62,(p*4)%1):lerp(62,18,((p-.5)*4)%1);
+    s+=`<circle cx="150" cy="${ay}" r="4.5" fill="${insp?C.green:C.orange}"/>`;
+    s+=`<text x="150" y="176" text-anchor="middle" class="lab" fill="${C.ink}">${insp?'INHALATION':'EXHALATION'} · P_alv ≈ ${fx(pAlv,1)} cmH₂O</text></svg>`;
+    $('.g',el).innerHTML=s;
+  });
+  el.addEventListener('click',e=>{if(e.target.dataset.m)setM(e.target.dataset.m)});
+  setM('spont');
+};
+
+W.modes=el=>{
+  let mode='VC';
+  el.innerHTML=`<div class="wt">Ventilator Waveforms &amp; Compliance Lab · VC-CMV vs PC-CMV</div>
+  <div class="ctrls"><button class="btn small ghost" data-m="VC">VC-CMV (Volume Control)</button><button class="btn small ghost" data-m="PC">PC-CMV (Pressure Control)</button></div>
+  <div class="wgrid"><div class="g"></div><div>${slider('Lung Compliance C','c',15,60,5,50,'mL/hPa')}${slider('Set Pinsp (PC) / VT (VC)','set',10,30,5,10,'')}
+  <div class="readout r"></div></div></div>`;
+  function setM(m){mode=m;$$('[data-m]',el).forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+  loop(el,3400,ph=>{
+    const Cval=val(el,'c')||50,setv=val(el,'set')||10;
+    const vt=mode==='VC'?500:clamp(Cval*setv,100,1100);
+    const pinsp=mode==='VC'?clamp(500/Cval,5,45):setv;
+    const Wv=330,Hv=225;
+    const drawWave=(y0,h,fn,col,lbl)=>{
+      let d='';for(let x=0;x<=260;x+=4){const u=(x/260+ph)%1;d+=(x===0?'M':'L')+(44+x)+','+(y0+h-fn(u)*h).toFixed(1)}
+      return `<line x1="44" y1="${y0}" x2="44" y2="${y0+h}" class="axis"/><line x1="44" y1="${y0+h}" x2="310" y2="${y0+h}" class="axis"/><text x="6" y="${y0+16}" class="tick">${lbl}</text><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    };
+    const pFn=u=>mode==='VC'?(u<.35?(u/.35)*(pinsp/40):u<.48?pinsp/40*.82:0.1):((u<.48)?(pinsp/40):0.1);
+    const fFn=u=>mode==='VC'?(u<.35?.85:u<.48?.5:u<.82?(.5-.6*(1-(u-.48)/.34)):.5):(u<.48?.5+.45*Math.exp(-u*10):u<.82?.5-.45*Math.exp(-(u-.48)*10):.5);
+    const vFn=u=>(u<.35?(u/.35)*(vt/1000):u<.48?(mode==='VC'?vt/1000:vt/1000*(1-.05*Math.exp(-(u-.35)*15))):u<.82?(vt/1000)*Math.exp(-(u-.48)*9):0);
+    let s=`<svg viewBox="0 0 ${Wv} ${Hv}" class="plot">`;
+    s+=drawWave(10,56,pFn,C.red,'P (hPa)');
+    s+=drawWave(82,56,fFn,C.blue,'Flow');
+    s+=drawWave(154,56,vFn,C.teal,'Vol (mL)');
+    $('.g',el).innerHTML=s+'</svg>';
+    const warn=mode==='VC'&&pinsp>30?'<span class="bad-t">⚠ High Pinsp — barotrauma risk! Set P_high alarm.</span>':mode==='PC'&&vt>700?'<span class="bad-t">⚠ High VT — volutrauma risk!</span>':mode==='PC'&&vt<300?'<span class="bad-t">⚠ Low VT — hypoventilation!</span>':'<span class="ok-t">✅ Safe range</span>';
+    $('.r',el).innerHTML=`<b>${mode}-CMV</b> (C = ΔV/ΔP = ${Cval} mL/hPa)<br>${mode==='VC'?'Constant square flow · <b>VT fixed at 500 mL</b> · Resulting P<sub>insp</sub> = <b>'+fx(pinsp,1)+' hPa</b>':'Decelerating flow · <b>P<sub>insp</sub> fixed at '+setv+' hPa</b> · Resulting V<sub>T</sub> = <b>'+Math.round(vt)+' mL</b>'}<br>${warn}`;
+  });
+  el.addEventListener('click',e=>{if(e.target.dataset.m)setM(e.target.dataset.m)});
+  setM('VC');
+};
+
+W.deposition=el=>{
+  el.innerHTML=`<div class="wt">Aerosol Deposition Simulator · particle size &amp; respiratory tract</div>
+  <div class="wgrid"><div class="g"></div><div>${slider('Particle diameter d_p','dp',0.02,12,0.02,2.0,'µm')}${slider('Airflow velocity u','u',1,10,0.5,4,'m/s')}<div class="readout r"></div></div></div>`;
+  loop(el,4000,p=>{
+    const dp=val(el,'dp')||2.0,u=val(el,'u')||4;
+    let mech,zone,col,targetX;
+    if(dp>5){mech='Inertial Impaction';zone='Oropharynx / Upper Tract';col=C.red;targetX=95}
+    else if(dp>=1.0){mech=dp>=2&&u>5?'Inertial Impaction + Sedimentation':'Gravitational Sedimentation';zone=dp<=2?'Optimal Alveolar & Conducting Airways':'Large & Conducting Airways (1–5 µm therapeutic)';col=C.green;targetX=dp<=2?260:185}
+    else if(dp>=0.4){mech='Minimum Deposition Zone (0.4–0.7 µm)';zone='Low intrinsic mobility — mostly exhaled!';col=C.orange;targetX=240}
+    else{mech='Brownian Diffusion';zone=dp<0.01?'Nose / Pharynx + Acinar':'Acinar Region (Alveoli)';col=C.purple;targetX=270}
+    let s=`<svg viewBox="0 0 330 170" class="plot">`;
+    s+=`<rect x="18" y="34" width="90" height="82" rx="14" fill="#fee2e2" opacity=".45"/><text x="63" y="26" text-anchor="middle" class="tick">Upper (&gt;5 µm)</text>`;
+    s+=`<rect x="114" y="34" width="95" height="82" rx="14" fill="#dcfce7" opacity=".55"/><text x="161" y="26" text-anchor="middle" class="tick">Conducting (1–5 µm)</text>`;
+    s+=`<rect x="215" y="34" width="95" height="82" rx="14" fill="#f3e8ff" opacity=".55"/><text x="262" y="26" text-anchor="middle" class="tick">Alveoli (&lt;2 µm)</text>`;
+    s+=`<path d="M25,75 L205,75 M155,75 L235,54 M155,75 L235,96" stroke="#64748b" stroke-width="10" stroke-linecap="round" fill="none" opacity=".35"/>`;
+    for(let i=0;i<6;i++){
+      const q=(p+i/6)%1,x=lerp(24,targetX,q),jy=dp<0.4?Math.sin(q*35+i)*9:dp>5?(q>.7?(i%2?18:-18):0):Math.sin(i*2)*5;
+      s+=`<circle cx="${x}" cy="${75+jy}" r="${clamp(2.5+dp*.6,2.5,9)}" fill="${col}" opacity="${1-0.25*q}"/>`;
+    }
+    s+=`<text x="165" y="148" text-anchor="middle" class="lab" fill="${col}">${mech}</text></svg>`;
+    $('.g',el).innerHTML=s;
+    $('.r',el).innerHTML=`<b>d<sub>p</sub> = ${fx(dp,2)} µm</b> · <b>${mech}</b><br>Target region: <b>${zone}</b><br><span class="mut">Remember: Stk ∝ ρ<sub>p</sub>·d<sub>p</sub>²·u / (18μd) · Settling v<sub>s</sub> ∝ d<sub>p</sub>² · Diffusion D<sub>B</sub> ∝ T / d<sub>p</sub></span>`;
+  });
+};
+
+W.optics=el=>{
+  let mode='t';
+  el.innerHTML=`<div class="wt">Optical Aerosol Spectrometer (T-Aperture) &amp; CPC</div>
+  <div class="ctrls"><button class="btn small ghost" data-m="t">Single vs Coincidence (T-Aperture)</button><button class="btn small ghost" data-m="cpc">CPC Nanoparticle Condensation</button></div>
+  <div class="wgrid"><div class="g"></div><div class="readout r"></div></div>`;
+  function setM(m){mode=m;$$('[data-m]',el).forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+  loop(el,3800,p=>{
+    if(mode==='t'){
+      const coin=p>.5,q=(p*2)%1;
+      let s=`<svg viewBox="0 0 320 170" class="plot"><rect x="30" y="30" width="140" height="80" rx="8" fill="#0f172a"/><rect x="30" y="64" width="140" height="12" fill="#fde047" opacity=".3"/>`;
+      s+=`<text x="100" y="22" text-anchor="middle" class="tick">Laser beam (measuring volume)</text>`;
+      if(!coin){s+=`<circle cx="${lerp(40,160,q)}" cy="70" r="6" fill="#38bdf8"/>`}
+      else{s+=`<circle cx="${lerp(40,150,q)}" cy="67" r="5.5" fill="#f97316"/><circle cx="${lerp(56,166,q)}" cy="73" r="5.5" fill="#f97316"/>`}
+      // Signal trace on right
+      s+=`<line x1="190" y1="100" x2="305" y2="100" class="axis"/><text x="247" y="22" text-anchor="middle" class="tick">Detector Pulse</text>`;
+      s+=coin?`<polyline points="190,100 212,100 220,42 276,42 284,100 305,100" fill="none" stroke="${C.red}" stroke-width="3"/><text x="248" y="122" text-anchor="middle" class="lab" fill="${C.red}">Wide pulse = COINCIDENCE!</text>`
+        :`<polyline points="190,100 232,100 238,54 256,54 262,100 305,100" fill="none" stroke="${C.green}" stroke-width="3"/><text x="248" y="122" text-anchor="middle" class="lab" fill="${C.green}">Narrow pulse = 1 particle</text>`;
+      $('.g',el).innerHTML=s+'</svg>';
+      $('.r',el).innerHTML=`<b>Palas T-Aperture Solution:</b><br>Optical spectrometers require <b>1 particle at a time</b> in the measuring volume. With constant flow, <b>pulse amplitude</b> gives size and <b>pulse duration</b> detects overlapping particles (coincidence).`;
+    }else{
+      let s=`<svg viewBox="0 0 320 170" class="plot"><rect x="20" y="55" width="90" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="65" y="47" text-anchor="middle" class="tick">1. Saturator (butanol)</text>`;
+      s+=`<rect x="120" y="55" width="90" height="50" rx="8" fill="#dbeafe" stroke="${C.blue}"/><text x="165" y="47" text-anchor="middle" class="tick">2. Condenser (cooled)</text>`;
+      s+=`<rect x="220" y="55" width="80" height="50" rx="8" fill="#0f172a"/><line x1="260" y1="55" x2="260" y2="105" stroke="#ef4444" stroke-width="2"/><text x="260" y="47" text-anchor="middle" class="tick">3. Laser counter</text>`;
+      for(let i=0;i<4;i++){const q=(p+i/4)%1,x=lerp(28,292,q),r=x<120?2:x<220?lerp(2,7,(x-120)/100):7;s+=`<circle cx="${x}" cy="${72+(i%2)*14}" r="${r}" fill="#38bdf8"/>`}
+      $('.g',el).innerHTML=s+'</svg>';
+      $('.r',el).innerHTML=`<b>Condensation Particle Counter (CPC):</b><br>Detects ultra-fine nanoparticles (<b>0.005–1 µm</b>) too small to scatter light directly! Vapor (butanol/IPA) condenses onto particles below dew point, growing them large enough for optical counting.`;
+    }
+  });
+  el.addEventListener('click',e=>{if(e.target.dataset.m)setM(e.target.dataset.m)});
+  setM('t');
+};
+
+W.eit=el=>{
+  el.innerHTML=`<div class="wt">EIT PEEP Titration Simulator · Costa Crossing-Point Method</div>
+  <div class="wgrid"><div class="g"></div><div>${slider('Decremental PEEP step','peep',6,24,3,15,'cmH₂O')}<div class="readout r"></div></div></div>`;
+  function draw(){
+    const peep=val(el,'peep');
+    // OD high at high PEEP, CL high at low PEEP; crossing point around 15-16 cmH2O
+    const od=clamp(Math.round((peep-9)*1.6),0,28),cl=clamp(Math.round((21-peep)*1.6),0,28);
+    const ventVentral=clamp(.4+peep/45,.3,1),ventDorsal=clamp(1-(24-peep)/25,.15,1);
+    let s=`<svg viewBox="0 0 340 185" class="plot">`;
+    // Thorax cross-section
+    s+=`<ellipse cx="92" cy="90" rx="76" ry="62" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>`;
+    s+=`<text x="92" y="20" text-anchor="middle" class="tick">Ventral (non-dependent)</text><text x="92" y="168" text-anchor="middle" class="tick">Dorsal (dependent)</text>`;
+    s+=`<ellipse cx="64" cy="76" rx="22" ry="30" fill="#38bdf8" opacity="${ventVentral}"/><ellipse cx="120" cy="76" rx="22" ry="30" fill="#38bdf8" opacity="${ventVentral}"/>`;
+    s+=`<ellipse cx="64" cy="108" rx="20" ry="20" fill="#38bdf8" opacity="${ventDorsal}"/><ellipse cx="120" cy="108" rx="20" ry="20" fill="#38bdf8" opacity="${ventDorsal}"/>`;
+    if(peep>=21)s+=`<text x="92" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">OVERDISTENSION</text>`;
+    if(peep<=9)s+=`<text x="92" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#fca5a5">DORSAL COLLAPSE</text>`;
+    // Costa curve on right
+    const gx=196,gy=148,gw=130,gh=110;
+    s+=`<line x1="${gx}" y1="30" x2="${gx}" y2="${gy}" class="axis"/><line x1="${gx}" y1="${gy}" x2="${gx+gw}" y2="${gy}" class="axis"/>`;
+    s+=`<text x="${gx+gw/2}" y="166" text-anchor="middle" class="tick">PEEP 24 → 6 cmH₂O</text>`;
+    const px=x=>gx+(24-x)/18*gw,py=y=>gy-y/28*gh;
+    s+=`<polyline points="${[24,21,18,15,12,9,6].map(x=>`${px(x)},${py(clamp((x-9)*1.6,0,28))}`).join(' ')}" fill="none" stroke="${C.red}" stroke-width="2.5"/>`;
+    s+=`<polyline points="${[24,21,18,15,12,9,6].map(x=>`${px(x)},${py(clamp((21-x)*1.6,0,28))}`).join(' ')}" fill="none" stroke="${C.blue}" stroke-width="2.5"/>`;
+    s+=`<line x1="${px(peep)}" y1="30" x2="${px(peep)}" y2="${gy}" stroke="${C.ink}" stroke-dasharray="4 3"/>`;
+    s+=`<circle cx="${px(peep)}" cy="${py(od)}" r="4.5" fill="${C.red}"/><circle cx="${px(peep)}" cy="${py(cl)}" r="4.5" fill="${C.blue}"/>`;
+    s+=`<text x="${gx+6}" y="42" class="tick" fill="${C.red}">OD % (overdistension)</text><text x="${gx+6}" y="55" class="tick" fill="${C.blue}">CL % (collapse)</text>`;
+    $('.g',el).innerHTML=s+'</svg>';
+    const best=peep===15;
+    $('.r',el).innerHTML=`PEEP = <b>${peep} cmH₂O</b> · Overdistension (OD): <b>${od}%</b> · Collapse (CL): <b>${cl}%</b><br>${best?'<span class="ok-t">✅ Crossing point! Best balance minimizing both overdistension and collapse.</span>':peep>15?'High PEEP opens dorsal alveoli but increases <b>ventral overdistension</b>.':'Low PEEP relieves overdistension but causes <b>dorsal alveolar collapse</b>.'}`;
+  }
+  bind(el,draw);draw();
+};
+
+function hero(el){
+  loop(el,4500,p=>{
+    const sc=1+0.09*Math.sin(p*Math.PI*2);
+    el.innerHTML=`<svg viewBox="0 0 420 110" class="plot" style="max-width:440px">
+      <rect x="6" y="6" width="408" height="98" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>
+      <g transform="translate(72,56) scale(${sc})"><ellipse cx="-18" cy="0" rx="14" ry="26" fill="#dbeafe" stroke="${C.blue}" stroke-width="2"/><ellipse cx="18" cy="0" rx="14" ry="26" fill="#dbeafe" stroke="${C.blue}" stroke-width="2"/><line x1="0" y1="-34" x2="0" y2="-10" stroke="#64748b" stroke-width="5"/></g>
+      <path d="M140,70 Q165,20 185,70 T230,70 T275,70" fill="none" stroke="${C.teal}" stroke-width="3"/>
+      <circle cx="${140+((p*140)%140)}" cy="${52+Math.sin(p*12)*14}" r="4.5" fill="${C.orange}"/>
+      <rect x="304" y="22" width="90" height="66" rx="10" fill="#0f172a"/><ellipse cx="334" cy="55" rx="14" ry="22" fill="#38bdf8" opacity="${.5+.4*Math.sin(p*6.28)}"/><ellipse cx="364" cy="55" rx="14" ry="22" fill="#38bdf8" opacity="${.5+.4*Math.sin(p*6.28)}"/>
+      <text x="349" y="98" text-anchor="middle" class="tick">EIT · Ventilation · Aerosols</text>
+    </svg>`;
+  });
+}
+
+/* ============ STEPS: LESSONS & QUESTION BANK ============ */
+const STEPS={};
+const LESSONS=['M1','M2','M3','M4','M5','M6','M7'];
+const ORDER={M1:[],M2:[],M3:[],M4:[],M5:[],M6:[],M7:[]};
+const LNAME={
+  M1:'1 · Pulmonary Function Testing',
+  M2:'2 · Mechanical Ventilation',
+  M3:'3 · Ventilation Modes & P-V Loops',
+  M4:'4 · Aerosol Production & Drug Delivery',
+  M5:'5 · Aerosol Measurements',
+  M6:'6 · Lung Simulation & xPULM',
+  M7:'7 · Electrical Impedance Tomography (EIT)'
+};
+function learn(id,lesson,title,html,widget){STEPS[id]={id,type:'learn',lesson,title,html,widget};ORDER[lesson].push(id)}
+function Q(id,lesson,topic,gen){STEPS[id]={id,type:'q',lesson,topic,gen};ORDER[lesson].push(id)}
+const mc=(prompt,options,o={})=>Object.assign({kind:'mc',prompt,options,ans:o.ans??0},o);
+const num=(prompt,answer,unit,o={})=>Object.assign({kind:'num',prompt,answer,unit,tol:o.tol??0.05},o);
+const so=(prompt,items,cats,o={})=>Object.assign({kind:'sort',prompt,items,cats},o);
+
+/* ---------- MODULE 1: PULMONARY FUNCTION TESTING ---------- */
+learn('L_m1_1','M1','Breathing Air, PFTs & Disease Categories',`
+<div class="two">
+  <div><h4>Inhaled Ambient Air</h4>• O₂: <b>20.9%</b> (consumption ~300 mL/min)<br>• CO₂: <b>0.04%</b> · H₂O: <b>0.06%</b> · N₂: <b>79%</b></div>
+  <div><h4>Exhaled Air</h4>• O₂: <b>16%</b> (makes CPR rescue breathing possible!)<br>• CO₂: <b>4.5%</b> (production ~250 mL/min) · H₂O: <b>0.5%</b> · N₂: <b>79%</b></div>
+</div>
+<p><b>PFT Procedures:</b> Spirometry (gold standard screening), Full-body plethysmography, Bronchodilator testing, Diffusion capacity, Respiratory muscle function, Arterial blood gases (ABG), Oximetry.</p>
+<div class="key"><b>4 Respiratory Disease Categories:</b> ① <b>Obstructive</b> (COPD, emphysema, asthma), ② <b>Restrictive</b> (fibrosis, sarcoidosis, alveolar damage), ③ <b>Vascular</b> (pulmonary edema, embolism, hypertension), ④ <b>Infectious / Environmental</b> (pneumonia, TB, particulate pollutants).</div>`);
+
+Q('q_m1_air','M1','Inhaled vs exhaled air',()=>mc('Why is mouth-to-mouth cardiopulmonary resuscitation (CPR) physiologically effective?',['Exhaled air still contains ~16% O₂ (down from 20.9% inhaled)','Exhaled air contains 0% CO₂','Exhaled air has 25% O₂','Nitrogen increases to 95% during exhalation'],{explain:'Human lungs only extract part of inhaled O₂ (20.9% → 16%), leaving enough oxygen in exhaled air for rescue breathing.'}));
+Q('q_m1_dis','M1','Respiratory diseases',()=>so('Classify each condition into its respiratory disease category.',shuffle([['Emphysema / Asthma (COPD)',0],['Pulmonary fibrosis / Sarcoidosis',1],['Pulmonary embolism / Edema',2],['Pneumonia / Tuberculosis',3]]),['Obstructive','Restrictive','Vascular','Infectious/Env.'],{explain:'Obstructive limits airflow (COPD/asthma); Restrictive limits expansion (fibrosis); Vascular affects blood vessels/fluid; Infectious/Environmental includes pneumonia & pollutants.'}));
+
+learn('L_m1_2','M1','Static Lung Volumes & Capacities',`
+<p><b>Static spirometry</b> tracks volume changes over time. Capacities are sums of static volumes.</p>
+${fig('pft_volumes.webp','Static lung volumes and capacities (IRV 2.5–3.0 L, VT 0.5 L, ERV 1.5 L, RV 1.5 L, TLC 6.0–6.5 L)')}
+<div class="trap"><b>Exam trap:</b> Simple <b>spirometry CANNOT measure RV</b> (Residual Volume), and therefore cannot measure <b>FRC</b> (ERV + RV) or <b>TLC</b> (VC + RV)! You need full-body plethysmography or gas dilution for those.</div>`,W.spiro);
+
+Q('q_m1_rv','M1','Static spirometry limits',()=>mc('Which lung volume or capacity <b>cannot</b> be measured directly by simple spirometry?',['Residual Volume (RV), FRC, and TLC','Tidal Volume (VT)','Vital Capacity (VC)','Inspiratory Capacity (IC)'],{explain:'You can never exhale your Residual Volume (RV), so spirometry cannot measure RV, FRC (ERV+RV), or TLC (VC+RV).'}));
+Q('q_m1_calc_vc','M1','Lung capacities math',()=>{const irv=pick([2.5,2.7,3.0]),vt=0.5,erv=pick([1.2,1.5,1.6]);const vc=irv+vt+erv;
+  return num(`A patient has IRV = ${irv} L, VT = ${vt} L, and ERV = ${erv} L. Calculate their <b>Vital Capacity (VC)</b>.`,vc,'L',{tol:.02,explain:`VC = IRV + VT + ERV = ${irv} + ${vt} + ${erv} = <b>${fx(vc,2)} L</b>.`})});
+Q('q_m1_calc_rv','M1','Lung capacities math',()=>{const tlc=pick([5.8,6.0,6.4]),vc=pick([4.3,4.5,4.8]);const rv=tlc-vc;
+  return num(`If Total Lung Capacity (TLC) is ${tlc} L (measured by plethysmography) and Vital Capacity (VC) is ${vc} L, what is the <b>Residual Volume (RV)</b>?`,rv,'L',{tol:.02,explain:`TLC = VC + RV → RV = ${tlc} − ${vc} = <b>${fx(rv,2)} L</b>.`})});
+Q('q_m1_calc_frc','M1','Lung capacities math',()=>{const erv=pick([1.2,1.4,1.5]),rv=pick([1.3,1.5,1.7]);const frc=erv+rv;
+  return num(`Given ERV = ${erv} L and RV = ${rv} L, what is the <b>Functional Residual Capacity (FRC)</b>?`,frc,'L',{tol:.02,explain:`FRC = ERV + RV = ${erv} + ${rv} = <b>${fx(frc,2)} L</b>.`})});
+
+learn('L_m1_3','M1','Dynamic Spirometry, Flow-Volume Loops & Interpretation',`
+<p><b>Dynamic spirometry</b> focuses on how fast air is exhaled: <b>FVC</b>, <b>FEV₁</b>, <b>FEV₁/FVC</b>, and <b>PEF</b>.</p>
+${fig('pft_fv_loops.webp','Typical abnormal Flow-Volume loops (red) vs normal (gray): Obstructive (left), Restrictive (middle), Fixed upper airway obstruction (right)')}
+${fig('pft_vt_poor.webp','Poor Volume-Time measurements: hesitant start (left), cough in 1st second (middle), early termination (right)')}
+<div class="two">
+  <div><h4>ATS Severity Grades (FEV₁ % pred)</h4>• Mild: <b>&gt; 70%</b><br>• Moderate: <b>60–69%</b><br>• Moderately severe: <b>50–59%</b><br>• Severe: <b>35–49%</b> · Very severe: <b>&lt; 35%</b></div>
+  <div><h4>GLI Z-Scores &amp; LLN</h4>• <b>LLN</b> = lower 5th percentile of healthy reference.<br>• <b>±1.64 Z-scores</b> covers 90%; <b>±2 Z-scores</b> covers 95%.<br>• Removes age-related bias vs raw % predicted!</div>
+</div>`,W.fvloop);
+
+Q('q_m1_loop','M1','Flow-volume loops',()=>{const T=pick([['obstructive','Obstructive disease (COPD / asthma)'],['restrictive','Restrictive disease (fibrosis)'],['fixed','Fixed upper airway obstruction']]);
+  return mc('Inspect this red Flow-Volume loop compared to the gray normal reference. Which pattern does it show?',['Obstructive disease (COPD / asthma)','Restrictive disease (fibrosis)','Fixed upper airway obstruction','Normal healthy loop'],{ans:['obstructive','restrictive','fixed'].indexOf(T[0]),fig:svgFVLoop(T[0],1),explain:'Obstructive = scooped concave curve + low PEF; Restrictive = narrow tall loop with low FVC; Fixed upper airway = flattened inspiratory & expiratory plateaus.'})});
+Q('q_m1_poor','M1','Poor spirometry curves',()=>{const T=pick([['hesitant','Hesitant / slow initial effort'],['cough','Coughing during the first second'],['early','Early termination / incomplete exhalation']]);
+  return mc('This Volume-Time graph shows a faulty spirometry test. What caused the error?',['Hesitant / slow initial effort','Coughing during the first second','Early termination / incomplete exhalation','Normal valid maneuver'],{ans:['hesitant','cough','early'].indexOf(T[0]),fig:svgVTPoor(T[0],1),explain:'Left-shifted slow S-rise = hesitant start; flat dip/step near 1s = cough; sudden early plateau well below FVC = early termination.'})});
+Q('q_m1_ats','M1','ATS Severity & GLI',()=>{const fev=pick([76,64,54,42,28]);const ans=fev>70?'Mild':fev>=60?'Moderate':fev>=50?'Moderately severe':fev>=35?'Severe':'Very severe';
+  return mc(`A patient has an FEV₁ of <b>${fev}% predicted</b>. According to ATS grades, how severe is the abnormality?`,['Mild (>70%)','Moderate (60–69%)','Moderately severe (50–59%)','Severe (35–49%)','Very severe (<35%)'],{fixed:true,ans:['Mild','Moderate','Moderately severe','Severe','Very severe'].indexOf(ans),explain:`${fev}% predicted falls in the <b>${ans}</b> ATS category.`})});
+Q('q_m1_fevratio','M1','Dynamic spirometry math',()=>{const fvc=pick([4.0,4.5,5.0]),fev1=pick([2.2,2.4,3.6]);const pct=Math.round(fev1/fvc*100);
+  return num(`During forced spirometry, a patient achieves FEV₁ = ${fev1} L and FVC = ${fvc} L. Calculate the <b>FEV₁/FVC ratio in percent (%)</b>.`,pct,'%',{tol:.6,explain:`FEV₁/FVC = (${fev1} / ${fvc}) × 100 = <b>${pct}%</b>. (${pct<70?'Below 70% → suggests obstruction!':'≥ 70% → normal ratio.'})`})});
+
+learn('L_m1_4','M1','Flow Measurement: Spirometers & Pneumotachometers',`
+<p><b>Terminology:</b> <b>Pneumotachometer</b> measures instantaneous flow (<span class="f">V̇ = dV/dt</span>); <b>Pneumotachograph</b> adds recording/display. <b>Open systems</b> (no rebreathing, standard spirometry) vs <b>Closed systems</b> (rebreathing reservoir, e.g., water-sealed bell spirometer: expiration moves bell ↑, inspiration moves bell ↓).</p>
+${fig('pft_fleisch_lilly.webp','Linear resistance pneumotachographs: Fleisch (capillaries, left) and Lilly (wire screen, right)')}
+<div class="bigf">R = 8·μ·L / (n·π·r⁴) &nbsp;&nbsp;|&nbsp;&nbsp; ΔP = P₁ − P₂ = R·V̇ &nbsp;&nbsp;|&nbsp;&nbsp; t<sub>AB</sub> = D / (S + V·cos C)</div>
+<ul>
+  <li><b>Linear resistance (Fleisch/Lilly):</b> Requires <b>laminar flow (Re &lt; 2000)</b>; affected by water condensation.</li>
+  <li><b>Turbine:</b> IR beam counts rotor revolutions (<span class="f">V̇ = ω·r·A / tan β</span>); immune to condensation, but inertia causes start lag &amp; overshoot.</li>
+  <li><b>Ultrasonic ToF:</b> 40–200 kHz (&lt;40 kHz audible, &gt;200 kHz absorption loss); no moving parts, high accuracy, needs gas/T/P/humidity correction.</li>
+  <li><b>Hot-wire anemometer:</b> Constant temperature mode measures input current <i>I</i>; fast &amp; sensitive at low flow, but fragile &amp; needs extra wires/screen for direction.</li>
+</ul>`,W.pneumo);
+
+Q('q_m1_poiseuille','M1','Linear pneumotachometer math',()=>{const mult=pick([2,3]);const factor=Math.pow(mult,4);
+  return num(`In a Fleisch pneumotachograph (R = 8μL / nπr⁴), if the capillary radius <i>r</i> is made <b>${mult}× smaller</b> (r / ${mult}) with everything else constant, by what factor does resistance <b>R</b> increase?`,factor,'×',{tol:.1,explain:`Because R ∝ 1/r⁴, reducing radius by ${mult}× increases R by ${mult}⁴ = <b>${factor}×</b>!`})});
+Q('q_m1_dp','M1','Pneumotachometer pressure drop',()=>{const r=pick([0.2,0.5,0.8]),fl=pick([4,6,10]);
+  return num(`A linear-resistance pneumotachometer has resistance R = ${r} kPa·s/L during laminar flow. What pressure drop <b>ΔP = P₁ − P₂</b> occurs at flow V̇ = ${fl} L/s?`,r*fl,'kPa',{tol:.05,explain:`ΔP = R × V̇ = ${r} × ${fl} = <b>${fx(r*fl,2)} kPa</b>.`})});
+Q('q_m1_tof','M1','Ultrasonic ToF principle',()=>mc('In an ultrasonic pneumotachometer, how does the transit time of a pulse traveling <b>with</b> the gas flow compare to a pulse traveling <b>against</b> the flow?',['With flow takes LESS time (S + V·cos C); against flow takes LONGER (S − V·cos C)','Both take identical time regardless of velocity','With flow takes longer because gas drags the sound wave back','Ultrasonic sensors only work at frequencies above 500 kHz'],{fig:fig('pft_ultrasonic.webp','Ultrasonic ToF transducers A and B across angle C'),explain:'Sound adds to the gas velocity component V·cos(C) downstream and subtracts upstream. Usual operating band is 40–200 kHz.'}));
+Q('q_m1_zscore','M1','GLI Z-scores & LLN',()=>mc('What does the <b>Lower Limit of Normal (LLN)</b> in GLI spirometry equations represent?',['The lower 5th percentile of a healthy population matched for age, height, sex, and ethnicity','Always exactly 80% predicted regardless of age','A Z-score of +2.0','The highest recorded PEF'],{fig:fig('pft_gli_zscore.webp','Normal distribution with Z-scores and percentiles (Stanojevic, 2013)'),explain:'Only 5% of healthy subjects fall below LLN (Z ≈ −1.64). Using Z-scores removes age-related bias.'}));
+Q('q_m1_re','M1','Pneumotachometer comparison',()=>so('Match each limitation or feature to the correct pneumotachometer type.',shuffle([['Requires laminar regime (Re < 2000) & affected by condensation',0],['Inertia causes start threshold & post-test spin overshoot',1],['Operates at 40–200 kHz; no moving parts; high cost',2],['Fragile heated wire; high sensitivity at low flow rates',3]]),['Linear (Fleisch/Lilly)','Turbine','Ultrasonic ToF','Hot-wire'],{explain:'Linear uses ΔP across capillaries/screen; Turbine uses spinning blades; Ultrasonic uses sound transit times; Hot-wire uses heat transfer.'}));
+Q('q_m1_bell','M1','Bell spirometer',()=>mc('In a water-sealed counterbalanced bell spirometer, which way does the inverted bell move during <b>expiration</b>?',['Upwards','Downwards','It stays fixed while water drains','It rotates horizontally'],{fig:fig('pft_bell_spiro.webp','Water-sealed & closed-circuit bell spirometer'),explain:'Exhaled air enters under the bell and lifts it upwards; inspiration draws air out so the bell moves downwards.'}));
+Q('q_m1_loop_anim','M1','Animated flow-volume loop',()=>{const T=pick([['obstructive',0],['restrictive',1],['fixed',2]]);
+  return mc('Watch the animated Flow-Volume loop draw against the gray normal loop. Which pattern is being traced?',['Obstructive (COPD / asthma)','Restrictive (fibrosis)','Fixed upper airway obstruction'],{fixed:true,ans:T[1],anim:el=>runAnim(el,2200,p=>{el.innerHTML=svgFVLoop(T[0],p)}),explain:'Obstructive = scooped concave curve; Restrictive = narrow tall loop; Fixed upper airway = flattened inspiratory and expiratory plateaus.'})});
+
+/* ---------- MODULE 2: MECHANICAL VENTILATION ---------- */
+learn('L_m2_1','M2','Respiratory Failure & Mechanical Ventilation Principles',`
+<div class="two">
+  <div><h4>Type I (Lung Failure · Hypoxemic)</h4>• Alveolar gas exchange obstructed<br>• <b>PaO₂ &lt; 8.0 kPa (&lt; 60 mmHg)</b>, nearly normal PaCO₂<br>• Causes: atelectasis, pulmonary embolism, pulmonary edema, pneumonia, fibrosis</div>
+  <div><h4>Type II (Pump Failure · Hypercapnic)</h4>• Respiratory pump (CNS, nerves, thorax, muscles) fails<br>• <b>PaCO₂ &gt; 6.0 kPa (&gt; 45 mmHg)</b> + low PaO₂<br>• Causes: drug suppression of drive, neuromuscular injury, trauma, severe obstructive/restrictive disorders</div>
+</div>
+<p><b>Three operating principles:</b> ① <b>IPPV</b> (positive pressure +13 cmH₂O pushes air in, 0 cmH₂O exhalation), ② <b>INPV</b> (Iron lung / Cuirass applies negative pressure around chest while mouth/nose open to atmosphere), ③ <b>HFV</b> (high rate ≥150 bpm, low VT 1.5–3.5 mL/kg @ 15–5 Hz for neonates/rescue).</p>
+<div class="key"><b>4 HFV Types:</b> <b>HFOV</b> (oscillations around MAP, VT &lt; dead space, <b>active</b> inhalation &amp; exhalation), <b>HPPV</b> (conventional at max rate), <b>HJV</b> (jet cannula, <b>passive</b> exhalation), <b>HFPV</b> (percussive hybrid).</div>`,W.vent);
+
+Q('q_m2_rf','M2','Respiratory failure',()=>{const t1=Math.random()<.5;return mc(`A patient has arterial blood gases PaO₂ = ${t1?'6.5 kPa (49 mmHg)':'7.0 kPa (52 mmHg)'} and PaCO₂ = ${t1?'5.2 kPa (39 mmHg)':'7.8 kPa (59 mmHg)'}. Which type of respiratory failure is this?`,['Type I (Lung failure / Hypoxemic)','Type II (Pump failure / Hypercapnic)'],{fixed:true,ans:t1?0:1,explain:t1?'Low PaO₂ (<8.0 kPa) with normal PaCO₂ (<6.0 kPa) = Type I lung failure.':'High PaCO₂ (>6.0 kPa) + low PaO₂ = Type II pump failure.'})});
+Q('q_m2_hfv','M2','High-frequency ventilation',()=>mc('Which HFV mode uses <b>active pressures for BOTH inhalation and exhalation</b> with tidal volumes smaller than anatomical dead space?',['HFOV (High-frequency oscillatory ventilation)','HJV (High-frequency jet ventilation)','HPPV','IPPV'],{explain:'HFOV oscillates around Mean Airway Pressure (MAP) actively in both phases; HJV relies on passive exhalation.'}));
+Q('q_m2_inpv','M2','INPV vs IPPV',()=>mc('In Intermittent Negative Pressure Ventilation (INPV, such as an Iron Lung), how does air enter the lungs?',['Negative pressure around the chest expands the thorax while mouth/nose stay at atmospheric pressure','Positive pressure is pumped into an endotracheal tube at +13 cmH₂O','High-frequency oscillation at 15 Hz','By diaphragm pacing only'],{explain:'INPV creates sub-atmospheric pressure outside the chest wall, mimicking physiological chest expansion.'}));
+
+learn('L_m2_2','M2','Ventilator System Composition, Circuits & Airways',`
+<p>The ventilator alone is not the therapy—the <b>Ventilator System</b> has <b>6 components</b>: ① Pressurized O₂ &amp; air supplies (distinct fittings!), ② Electrical supply (AC + integrated battery, ±10% tolerance), ③ Ventilator, ④ Breathing circuit, ⑤ Artificial airway, ⑥ Patient/test lungs.</p>
+${fig('mv_pressures.webp','Pressure cascade in a Galileo ventilator: Gas source (2000–6000 cmH₂O) → Tank (280–340) → Circuit/Lung (5–40) → Ambient (0)')}
+<div class="two">
+  <div>${fig('mv_insp_ch.webp','Inspiratory channels: two proportional valves (left) vs blender + reservoir + one valve (right)')}</div>
+  <div>${fig('mv_niv_ifaces.webp','Non-invasive interfaces: oral, nasal, full/total face mask, and helmet (leakage is the main challenge)')}</div>
+</div>
+<ul>
+  <li><b>Breathing circuits:</b> Types <b>A–C</b> use heated humidifiers (Type C = heated wires + temp sensors); Type <b>D</b> uses an <b>HME filter</b> without humidifier for short-term ventilation. <b>Double-limb</b> most common; <b>coaxial / limb-θ</b> are pseudo single-limb.</li>
+  <li><b>Invasive airways:</b> Endotracheal tube (ETT, short-term/emergency) vs Tracheostomy tube (surgical opening, inflatable cuff prevents gastric aspiration).</li>
+  <li><b>Dräger V500 details:</b> Nonreturn valves prevent gas backflow &amp; pendulum breathing; emergency valves provide backup inspiration/expiration; <b>barometric pressure sensor</b> enables mass-flow to <b>BTPS</b> volume conversion.</li>
+</ul>`);
+
+Q('q_m2_comp','M2','Ventilator pressures',()=>{const stage=pick([['Gas wall source supply','2000 to 6000 cmH₂O'],['Internal mixing tank','280 to 340 cmH₂O'],['Patient circuit & lung','5 to 40 cmH₂O']]);
+  return mc(`In the Galileo ventilator pressure cascade, what is the typical pressure range at the <b>${stage[0]}</b>?`,['2000 to 6000 cmH₂O','280 to 340 cmH₂O','5 to 40 cmH₂O','0 cmH₂O'],{fixed:true,ans:['2000 to 6000 cmH₂O','280 to 340 cmH₂O','5 to 40 cmH₂O'].indexOf(stage[1]),explain:`Source = 2000–6000 cmH₂O (High) → Tank = 280–340 cmH₂O (High) → Circuit/lung = 5–40 cmH₂O (Low).`})});
+Q('q_m2_hfv_vt','M2','HFV tidal volume math',()=>{const wt=pick([1.2,2.0,3.0]),mlkg=pick([2.0,2.5,3.0]);
+  return num(`A ${wt} kg neonate is placed on High-Frequency Ventilation (HFV) with a tidal volume setting of ${mlkg} mL/kg. What is the delivered tidal volume in <b>mL</b>?`,wt*mlkg,'mL',{tol:.1,explain:`V<sub>T</sub> = ${wt} kg × ${mlkg} mL/kg = <b>${fx(wt*mlkg,1)} mL</b> (below anatomical dead space in HFOV!).`})});
+Q('q_m2_circ','M2','Breathing circuits',()=>mc('Which breathing circuit type omits a heated humidifier and uses a passive Heat and Moisture Exchanger (HME) filter for short-term ventilation?',['Type D circuit','Type C circuit','Type A circuit','True single-limb circuit'],{fig:fig('mv_circuit_d.webp','Type D circuit with HME filter (compare to heated Type C circuit)'),explain:'Types A–C use humidifiers (Type C with automatic heated wires); Type D uses an HME filter for short-term use.'}));
+Q('q_m2_expch','M2','Expiratory channel designs',()=>mc('In a ventilator with an <b>external expiratory valve</b>, how does the ventilator control PEEP and exhalation timing?',['Via an expiratory valve control line leading to the valve near the patient Y-piece','Only through an internal heated humidifier','Using a barometric sensor inside the wall hose','By disconnecting the breathing circuit'],{fig:fig('mv_exp_ch.webp','Internal vs external expiratory valve designs'),explain:'Internal expiratory valves sit inside the ventilator on a double-limb circuit; external valves sit near the patient and are actuated via a control line.'}));
+Q('q_m2_drager','M2','Dräger Infinity V500 valves',()=>mc('In the Dräger Infinity V500 pneumatic schematic, what is the role of the <b>nonreturn valves</b>?',['Prevent gas from flowing back into the other supply line and prevent pendulum breathing','Heat the inspired air to 37 °C','Charge the internal battery','Generate 198 kHz current'],{fig:fig('mv_drager_v500.webp','Pneumatic schematic of the Dräger Infinity V500'),explain:'Nonreturn (one-way) valves prevent O₂/air cross-backflow and avoid pendulum breathing during spontaneous breaths.'}));
+Q('q_m2_niv','M2','Artificial airways',()=>mc('What is the biggest technical issue in <b>non-invasive</b> mechanical ventilation (masks / helmets)?',['Gas leakage around the interface','Aspiration around an inflatable tracheostomy cuff','High-pressure tank rupture','Absence of FiO₂ adjustment'],{explain:'Non-invasive ventilation avoids intubation, so mask/interface leakage is the primary challenge.'}));
+Q('q_m2_btps','M2','Dräger V500 sensors',()=>mc('Why does the Dräger Infinity V500 include a <b>barometric pressure sensor</b>?',['To convert measured mass flow to BTPS (Body Temperature & Pressure Saturated) lung volume','To drive the emergency expiratory valve','To inflate the ETT cuff','To mix compressed air and oxygen in the tank'],{explain:'Converting mass flow into accurate anatomical BTPS gas volume requires knowing ambient barometric pressure.'}));
+
+/* ---------- MODULE 3: VENTILATION MODES & PV LOOPS ---------- */
+learn('L_m3_1','M3','Pneumatic Types, Triggers & Ventilation Parameters',`
+<p><b>Pneumatic flow systems:</b> <b>Demand flow</b> (expels gas only in inspiration; adults), <b>Continuous flow</b> (constant gas stream + relief/expiratory valve; neonatology), <b>Combined flow</b> (universal).</p>
+<ul>
+  <li><b>Inspiration trigger:</b> Patient-triggered (flow sensor) vs Machine-triggered (timer using <i>f</i>, <i>I:E</i>, <i>T<sub>i</sub></i>).</li>
+  <li><b>Expiration trigger:</b> <b>Time-cycled</b> (defined <i>T<sub>i</sub></i>) vs <b>Flow-cycled</b> (ends when inspiratory flow drops to a % of peak flow; patient controls exhalation).</li>
+</ul>
+<table class="cmp"><tr><th>Ventilation Form</th><th>Respiratory Muscles</th><th>Respiratory Drive</th></tr>
+<tr><td>Spontaneous Breathing (SPN-CPAP)</td><td>Sufficient</td><td>Intact</td></tr>
+<tr><td>Supported Spontaneous (SPN-CPAP/PS)</td><td>Weak</td><td>Intact</td></tr>
+<tr><td>Mixed Ventilation (VC-SIMV / PC-BIPAP)</td><td>Weak</td><td>Restricted or unstable</td></tr>
+<tr><td>Controlled Ventilation (VC-CMV / PC-CMV)</td><td>Insufficient / paralysed</td><td>Non-existent</td></tr></table>
+<div class="bigf">MV = V<sub>T</sub> · f &nbsp;&nbsp;|&nbsp;&nbsp; ΔP = P<sub>insp</sub> − PEEP &nbsp;&nbsp;|&nbsp;&nbsp; C = ΔV / ΔP</div>
+<p><b>Key adult vs neonate settings:</b> RR: adults 10–15 bpm, neonates 30–60 bpm · V<sub>T</sub>: adults 6–8 mL/kg, neonates 5–7 mL/kg · PEEP: prophylactic 5–10 hPa, therapeutic 10–20 hPa (high PEEP raises P<sub>mean</sub> → hemodynamic load / lower cardiac output!) · FiO₂ &gt; 60% for &gt;24 h can be toxic.</p>`);
+
+Q('q_m3_mv','M3','Minute volume math',()=>{const wt=pick([60,70,80]),mlkg=pick([6,7,8]),f=pick([12,14,15]);const vtL=wt*mlkg/1000,mv=vtL*f;
+  return num(`An ${wt} kg adult is ventilated at ${mlkg} mL/kg tidal volume and respiratory rate f = ${f} bpm. Calculate the <b>Minute Volume (MV)</b> in L/min.`,mv,'L/min',{tol:.1,explain:`V<sub>T</sub> = ${wt} × ${mlkg} = ${wt*mlkg} mL = ${fx(vtL,3)} L. MV = V<sub>T</sub> × f = ${fx(vtL,3)} × ${f} = <b>${fx(mv,2)} L/min</b>.`})});
+Q('q_m3_dp','M3','Driving pressure math',()=>{const pinsp=pick([18,22,25]),peep=pick([5,8,10]);
+  return num(`A pressure-controlled ventilator is set to P<sub>insp</sub> = ${pinsp} hPa and PEEP = ${peep} hPa. What is the pressure difference <b>ΔP</b>?`,pinsp-peep,'hPa',{tol:.1,explain:`ΔP = P<sub>insp</sub> − PEEP = ${pinsp} − ${peep} = <b>${pinsp-peep} hPa</b>.`})});
+Q('q_m3_forms','M3','Ventilation forms matrix',()=>so('Match each ventilation form to the patient status.',shuffle([['Spontaneous breathing (SPN-CPAP)',0],['Supported spontaneous (SPN-CPAP/PS)',1],['Mixed ventilation (SIMV / BIPAP)',2],['Controlled ventilation (VC-CMV / PC-CMV)',3]]),['Sufficient muscles, intact drive','Weak muscles, intact drive','Weak muscles, unstable drive','Paralysed, no drive'],{explain:'As respiratory muscles & drive worsen, support shifts from Spontaneous → Supported → Mixed → Controlled.'}));
+
+learn('L_m3_2','M3','Controlled, Supported, Mixed Modes & P-V Loops',`
+<div class="two">
+  <div><h4>VC-CMV (Volume Controlled)</h4>• <b>Defined:</b> V<sub>T</sub> &amp; constant flow <i>q</i> (with plateau phase)<br>• <b>Variable:</b> P<sub>insp</sub> changes with R &amp; C (set P<sub>high</sub> alarm!)<br>• Not used in neonates (poor recruitment with leaks).</div>
+  <div><h4>PC-CMV (Pressure Controlled)</h4>• <b>Defined:</b> P<sub>insp</sub> (high initial decelerating flow)<br>• <b>Variable:</b> V<sub>T</sub> changes with R &amp; C (risk of volutrauma!)<br>• Protective against barotrauma; keeps P steady during leaks.</div>
+</div>
+${fig('modes_curves.webp','Volume-oriented (square flow, rising pressure peak→plateau) vs Pressure-oriented (square pressure, decelerating flow)')}
+<div class="two">
+  <div>${fig('modes_pv_inflect.webp','Static P-V loop (flow = 0): Lower Inflection Point (lung opening) & Upper Inflection Point (max stretch)')}</div>
+  <div>${fig('modes_pv_dyn.webp','Dynamic P-V loop: higher flow (30 vs 80 L/min) adds resistive pressure, widening the loop and distorting compliance')}</div>
+</div>
+<p><b>Other modes:</b> <b>SPN-CPAP/PS</b> (patient-triggered, flow-cycled pressure support), <b>VC-SIMV/PS</b> &amp; <b>PC-BIPAP/PS</b> (weaning with trigger windows), <b>AC</b> (backup rate), <b>MMV</b> (guaranteed minute volume), <b>VG</b> (Volume Guarantee in neonates), <b>NIV</b> (leak-compensating mask ventilation).</p>`,W.modes);
+
+Q('q_m3_comp_vc','M3','Compliance in VC vs PC',()=>{const isVC=Math.random()<.5,vt=500,c1=50,c2=20;
+  return isVC?num(`In <b>VC-CMV</b>, V<sub>T</sub> is fixed at 500 mL. Initially Compliance C = 50 mL/hPa (ΔP = 10 hPa). If compliance drops to <b>${c2} mL/hPa</b>, what pressure ΔP is now required?`,vt/c2,'hPa',{tol:.2,explain:`C = ΔV/ΔP → ΔP = V<sub>T</sub>/C = 500 / ${c2} = <b>${vt/c2} hPa</b>. In VC, dropping compliance causes pressure spikes!`})
+    :num(`In <b>PC-CMV</b>, driving pressure ΔP is fixed at 10 hPa. Initially C = 50 mL/hPa (V<sub>T</sub> = 500 mL). If compliance drops to <b>${c2} mL/hPa</b>, what V<sub>T</sub> does the patient receive?`,c2*10,'mL',{tol:1,explain:`C = ΔV/ΔP → ΔV = C × ΔP = ${c2} × 10 = <b>${c2*10} mL</b>. In PC, dropping compliance lowers tidal volume!`})});
+Q('q_m3_neon_vc','M3','Neonatal ventilation modes',()=>mc('Why are <b>volume-controlled</b> modes typically NOT used in neonatal patients?',['Poorer lung recruitment, lower mean airway pressure with tube leaks, and patient-ventilator asynchrony','Neonates have higher compliance than adults','Volume modes cannot set FiO₂','Pressure modes cannot monitor MV'],{explain:'Uncuffed neonatal tubes have leaks; PC-CMV / VG maintains preset pressure despite leakage and recruits alveoli more gently.'}));
+Q('q_m3_peep_risk','M3','PEEP & FiO₂ limits',()=>mc('What is a key hemodynamic risk of setting an excessively high <b>PEEP</b> (raising mean airway pressure P<sub>mean</sub>)?',['Reduced venous return / impaired cardiac output, plus barotrauma in non-compliant lungs','Instant drop in FiO₂ below 21%','Switch from demand flow to turbine flow','Elimination of anatomical dead space'],{explain:'High Pmean compresses intrathoracic vessels (affecting cardiac output) and risks barotrauma. Also note: FiO₂ > 60% for >24 h can be toxic.'}));
+Q('q_m3_modes_sort','M3','Ventilation modes & abbreviations',()=>so('Match each ventilation mode abbreviation to its primary feature.',shuffle([['VC-CMV',0],['PC-CMV',1],['SPN-CPAP/PS',2],['VG (Volume Guarantee)',3]]),['Fixed VT, constant flow, variable Pinsp','Fixed Pinsp, decelerating flow, variable VT','Patient-triggered, flow-cycled pressure support','Neonatal PC supplement adapting Pinsp to target VT'],{explain:'VC-CMV controls volume; PC-CMV controls pressure; SPN-CPAP/PS supports spontaneous breaths; VG adjusts PC pressure to guarantee neonatal VT.'}));
+Q('q_m3_pv','M3','P-V loops',()=>mc('Why does a <b>dynamic P-V loop</b> at 80 L/min look wider and shifted right compared to a static P-V loop?',['High gas flow creates extra resistive pressure gradients across airways and the ETT','The alveoli become stiffer at 80 L/min','Static loops are measured without PEEP','Dynamic loops measure only expiratory volume'],{explain:'Static P-V loops are measured at zero flow; during dynamic ventilation, flow × resistance adds extra pressure, masking true compliance.'}));
+Q('q_m3_inflect','M3','P-V loop landmarks',()=>mc('On a static Pressure-Volume loop, what does the <b>Lower Inflection Point</b> represent?',['The lung-opening (alveolar recruitment) pressure','Maximum stretching / overdistension limit','Peak inspiratory flow','End of expiration'],{explain:'Lower Inflection Point = lung-opening pressure; Upper Inflection Point = lung reaches maximum stretching.'}));
+
+/* ---------- MODULE 4: AEROSOL PRODUCTION & DRUG DELIVERY ---------- */
+learn('L_m4_1','M4','Aerosol Definitions, Equivalent Sizes & Deposition Physics',`
+<p><b>Aerosol</b> = suspension of solid or liquid particles in a gas (<b>0.002–100 µm</b>). Key terms: <b>Monodisperse</b> (all same size) vs <b>Polydisperse</b> (wide size range); <b>Homogeneous</b> (chemically identical); <b>Fume</b> (&lt;0.05 µm vapor condensation clusters); <b>Dust</b> (crushed solid); <b>Mist/Fog</b> (spherical liquid); <b>Smog/Smoke</b> (&lt;1–2 µm).</p>
+<div class="key"><b>Aerodynamic Diameter:</b> Diameter of a unit-density sphere (<b>1000 kg/m³</b>, density of water) that has the same terminal settling velocity in still air as the irregular particle.</div>
+<div class="bigf">Stk = ρ<sub>p</sub>·d<sub>p</sub>²·u / (18·μ·d) &nbsp;|&nbsp; v<sub>s</sub> = ρ<sub>p</sub>·d<sub>p</sub>²·g / (18·μ) &nbsp;|&nbsp; D<sub>B</sub> = c·k·T / (3π·μ·d<sub>p</sub>)</div>
+<div class="two">
+  <div>${fig('aer_settling.webp','Settling time for 1 m (ρ=1 g/cm³): 0.1 µm = 304 h · 1 µm = 7.5 h · 5 µm = 20 min · 100 µm = 3.1 s')}</div>
+  <div>${fig('aer_deposition.webp','Deposition sites: >5 µm oropharynx, 1–5 µm conducting airways, 1–2 µm optimal alveolar, <0.5 µm Brownian diffusion')}</div>
+</div>
+<div class="trap"><b>Minimum Deposition Dip:</b> Particles of <b>0.4–0.7 µm</b> have minimum intrinsic mobility (too small for impaction/sedimentation, too big for diffusion) and are mostly exhaled. Inside the ~100% humid lung, <b>hygroscopic growth</b> enlarges particles!</div>`,W.deposition);
+
+Q('q_m4_aero','M4','Aerosol terminology',()=>so('Match each aerosol definition.',shuffle([['All particles have the exact same size',0],['Particles have a wide range of sizes',1],['All particles are chemically identical',2],['Solid aerosol formed by vapor condensation (<0.05 µm)',3]]),['Monodisperse','Polydisperse','Homogeneous','Fume'],{explain:'Monodisperse = uniform size; Polydisperse = wide size range; Homogeneous = uniform chemistry; Fume = condensed solid clusters.'}));
+Q('q_m4_dep','M4','Deposition mechanisms & zones',()=>so('Match each particle size range to its dominant deposition mechanism or behavior.',shuffle([['d = 2–5 µm (upper tract, high velocity)',0],['d = 0.5–5 µm (small airways / alveoli)',1],['d < 0.5 µm (random gas collisions)',2],['d = 0.4–0.7 µm (minimum mobility)',3]]),['Inertial impaction','Gravitational sedimentation','Brownian diffusion','Minimum deposition (exhaled)'],{explain:'Impaction hits bends (>2 µm); Sedimentation settles slowly in alveoli (0.5–5 µm); Diffusion dominates <0.5 µm; 0.4–0.7 µm falls in the valley between mechanisms.'}));
+Q('q_m4_stk','M4','Stokes & settling scaling',()=>{const mult=pick([2,3]);const ans=mult*mult;
+  return num(`Both Stokes number (Stk) and terminal settling velocity (v<sub>s</sub>) depend on d<sub>p</sub>². If particle diameter d<sub>p</sub> increases by <b>${mult}×</b>, by what factor does v<sub>s</sub> increase?`,ans,'×',{tol:.1,explain:`v<sub>s</sub> ∝ d<sub>p</sub>² → increasing diameter by ${mult}× increases settling speed by ${mult}² = <b>${ans}×</b>.`})});
+Q('q_m4_bolus','M4','Bolus diagnostic method',()=>{const nin=pick([1000,2000,5000]),nout=Math.round(nin*pick([.6,.7,.75,.8]));const pct=Math.round((nin-nout)/nin*100);
+  return num(`In a Bolus Injection diagnostic test, ${nin} monodisperse particles are inhaled and ${nout} are exhaled. What percentage of particles deposited in the lungs?`,pct,'%',{tol:.5,explain:`Deposition = (N<sub>in</sub> − N<sub>out</sub>) / N<sub>in</sub> = (${nin} − ${nout}) / ${nin} = <b>${pct}%</b>.`})});
+
+learn('L_m4_2','M4','Aerosol Generators & Pulmonary Drug Delivery',`
+<p><b>VDI 3491 Generators:</b></p>
+<ul>
+  <li><b>Solid dispersion:</b> Brush generator, Belt generator (higher output), Wright Dust Feed (scraper + partial impactor), Fluidised bed (metal beads + air stream).</li>
+  <li><b>Fluid dispersion:</b> 1-component nozzle (liquid pressure), 2-component / DeVilbiss nebulizer (Bernoulli suction + baffle), Laskin nozzle (submerged air bubbles), Ultrasonic nebulizer (standing wave), Vibrating orifice (5–50 µm, ~200/s).</li>
+  <li><b>Condensation:</b> Controlled (Sinclair-La Mer: vapor coats N₂ core nuclei) vs Uncontrolled (Soot / exploding wire, 0.05–0.5 µm, unstable/agglomerates). <b>Cyclones &amp; baffles</b> remove large inertial particles.</li>
+</ul>
+<div class="two">
+  <div>${fig('aer_pmdi.webp','pMDI: 80% propellant, 25–100 µL metering valve (50 µg–5 mg/actuation), 1-component nozzle')}</div>
+  <div>${fig('aer_devilbiss.webp','DeVilbiss / Jet nebulizer: Bernoulli effect + baffle impacts large droplets back into reservoir')}</div>
+</div>
+<p><b>4 Drug Delivery Devices:</b> ① <b>pMDI</b> (canister + propellant), ② <b>SMI</b> (propellant-free tensioned spring, 1.5 s mist), ③ <b>DPI</b> (patient forced inhalation separates drug from excipient), ④ <b>SVN</b> (jet/ultrasonic/mesh, minimal cooperation). <b>Spacers</b> slow aerosol velocity for children/COPD.</p>`);
+
+Q('q_m4_puffs','M4','Inhaler puff calculation',()=>{const tot=pick([120,200]),perDay=pick([2,4]);
+  return num(`A pMDI canister label states it contains <b>${tot} puffs</b>. If a patient takes <b>${perDay} puffs per day</b>, how many days will the canister last?`,tot/perDay,'days',{tol:.1,explain:`Days = ${tot} / ${perDay} = <b>${tot/perDay} days</b>.`})});
+Q('q_m4_aero_diam','M4','Aerodynamic diameter',()=>mc('How is the <b>aerodynamic diameter</b> of an irregular aerosol particle defined?',['Diameter of a water-density sphere (1000 kg/m³) that settles in still air at the same velocity','Diameter of a sphere of the same volume regardless of density','Longest geometric axis measured by microscopy','Twice the Stokes number'],{explain:'Aerodynamic diameter normalizes shape AND density to a 1000 kg/m³ sphere with identical settling velocity.'}));
+Q('q_m4_hygro','M4','Humidity & minimum deposition',()=>mc('Why can inhaled hygroscopic aerosol particles of 0.5 µm deposit more than expected inside the lungs?',['Nearly 100% airway humidity causes hygroscopic growth, increasing their diameter','Brownian diffusion increases at larger diameters','Gravity is stronger inside the alveoli','Cunningham factor drops to zero'],{explain:'Particles 0.4–0.7 µm normally have minimum deposition, but ~100% respiratory humidity makes hygroscopic droplets swell and deposit by sedimentation.'}));
+Q('q_m4_dpi','M4','Dry Powder Inhaler (DPI)',()=>mc('Look at this Dry Powder Inhaler (DPI) mechanism. What provides the energy to disperse the drug from its excipient carrier?',['The patient\'s own forced inhalation airflow','A compressed HFA propellant making up 80% of the canister','A piezoelectric ultrasonic crystal','A tensioned mechanical spring lasting 1.5 s'],{fig:fig('aer_dpi.webp','Dry Powder Inhaler (DPI) dispersion during forced inhalation'),explain:'DPIs are breath-actuated: forced inhalation strips drug particles off larger carrier excipients.'}));
+Q('q_m4_gen','M4','Aerosol generators (VDI 3491)',()=>so('Classify each aerosol generator by its VDI 3491 generation principle.',shuffle([['Brush / Belt / Wright Dust Feed / Fluidised bed',0],['1- or 2-component nozzle / Laskin / Ultrasonic nebulizer',1],['Sinclair-La Mer (vapor + N₂ core nuclei)',2],['Soot generator / Exploding wire',3]]),['Solid dispersion','Fluid dispersion','Controlled condensation','Uncontrolled condensation'],{explain:'VDI 3491 divides test generators into Dispersion (solids vs fluids) and Condensation (controlled with nuclei vs uncontrolled).'}));
+Q('q_m4_dev','M4','Inhaler device principles',()=>so('Match each pulmonary drug delivery device to its driving mechanism.',shuffle([['pMDI',0],['Soft-Mist Inhaler (SMI)',1],['Dry Powder Inhaler (DPI)',2],['Jet Nebulizer (SVN)',3]]),['Propellant (80%) + 1-comp. nozzle','Tensioned mechanical spring (1.5 s mist)','Patient forced inhalation','Compressed air + Bernoulli + baffles'],{explain:'pMDI uses pressurized propellant; SMI uses a mechanical spring; DPI relies on forced inspiratory flow; Jet SVN uses compressed air.'}));
+Q('q_m4_spacer','M4','Spacers & inhaled therapy',()=>mc('What is the main benefit of adding a <b>spacer</b> to a pMDI for children or COPD patients?',['It slows aerosol velocity and reduces coordination difficulty while keeping dose equivalent','It heats the propellant above 100 °C','It doubles the metering valve volume','It converts the drug into a dry powder'],{explain:'A spacer creates an artificial holding chamber that slows high-velocity spray and compensates for poor hand-breath coordination (watch wall electrostatic charge!).'}));
+
+/* ---------- MODULE 5: AEROSOL MEASUREMENTS ---------- */
+learn('L_m5_1','M5','PM Categories, EN 481, Filters & Masks',`
+<ul>
+  <li><b>PM Categories:</b> <b>PM₁</b> (&lt;1 µm), <b>PM₂.₅</b> (&lt;2.5 µm, fine), <b>PM₁₀</b> (&lt;10 µm, coarse).</li>
+  <li><b>EN 481 Fractions:</b> <b>Inhalable</b> (anywhere in tract), <b>Thoracic</b> (beyond larynx), <b>Respirable</b> (deepest lung).</li>
+  <li><b>Sampling hazards:</b> Segregation, agglomeration, hygroscopic growth, bend losses; <b>suction velocity must NOT exceed streaming velocity</b>!</li>
+</ul>
+<div class="two">
+  <div>${fig('meas_efficiency.webp','Air filter U-curve: Diffusion dominates <0.1 µm, Impaction/Interception >0.3 µm, creating a minimum dip (MPPS)')}</div>
+  <div>${fig('meas_masks.webp','Mask standards: FFP1 ≥80%, FFP2 ≥94%, FFP3 ≥99%, N95/KN95 ≥95%, Surgical Type I ≥95%, Type II/IIR ≥98%')}</div>
+</div>`);
+
+Q('q_m5_mask','M5','Mask filtration standards',()=>{const T=pick([['FFP1','80'],['FFP2','94'],['FFP3','99'],['N95 / KN95','95'],['Medical Type II / IIR','98']]);
+  return num(`What is the minimum filtration efficiency (%) required for a <b>${T[0]}</b> mask?`,+T[1],'%',{tol:.2,explain:`EN 149 / EN 14683 / NIOSH standards: FFP1 ≥80%, FFP2 ≥94%, N95/KN95 ≥95%, Type II/IIR ≥98%, FFP3 ≥99%.`})});
+Q('q_m5_en481','M5','EN 481 aerodynamic fractions',()=>so('Match each EN 481 airborne mass fraction to its anatomical penetration.',shuffle([['Inhalable fraction',0],['Thoracic fraction',1],['Respirable fraction',2]]),['Deposited anywhere in respiratory tract','Penetrates beyond the larynx','Enters the deepest part of the lung'],{explain:'Inhalable = entire tract; Thoracic = past larynx; Respirable = alveolar/deepest lung.'}));
+Q('q_m5_ucurve','M5','Filter efficiency curve',()=>mc('Why does a fibrous air filter show a <b>dip in filtration efficiency</b> around 0.1–0.3 µm?',['Particles are too large for strong Brownian diffusion yet too small for impaction and interception','The filter melts at 0.2 µm','Only electrostatic attraction works above 10 µm','Viruses actively swim through the pores'],{explain:'Diffusion captures ultra-small particles (<0.1 µm) and interception/impaction capture larger ones (>0.3 µm), leaving a minimum efficiency point in between.'}));
+
+learn('L_m5_2','M5','Measurement Instruments: Cascade Impactors, OPC, OAS, TOF & CPC',`
+<table class="cmp"><tr><th></th><th>Size Resolving</th><th>Size Integrating</th></tr>
+<tr><td><b>Time Resolving</b></td><td>OPC (0.1–10 µm), OAS (0.1–100 µm), TOF (0.5–10 µm), SMPS, APS</td><td>(Handheld) CPC (0.005–1 µm), DiSCmini, Partector</td></tr>
+<tr><td><b>Time Integrating</b></td><td>Andersen Cascade Impactor (D₅₀ cutoffs, Stage 1 &gt;7 µm)</td><td>Filtration sampler, ESP, NAS</td></tr></table>
+<div class="two">
+  <div>${fig('meas_impactor.webp','Andersen 6-stage Cascade Impactor: progressively smaller nozzles sort particles by aerodynamic D₅₀')}</div>
+  <div>${fig('meas_ranges.webp','Measurement size ranges of principal aerosol instruments (Kulkarni, 2011)')}</div>
+</div>
+<ul>
+  <li><b>Light Scattering:</b> <b>Rayleigh</b> (<span class="f">d ≪ λ</span>, intensity <span class="f">∝ 1/λ⁴</span>, blue sky) vs <b>Mie</b> (<span class="f">d ~ λ</span>, gives particle size &amp; refractive index).</li>
+  <li><b>Coincidence error:</b> Optical counters fail if 2+ particles cross the beam at once. <b>Palas T-aperture</b> analyzes both signal <b>amplitude</b> (size) and <b>duration</b> (coincidence).</li>
+  <li><b>TOF:</b> Measures transit time between <b>two laser beams</b>. <b>CPC:</b> Cools sample below dew point of <b>butanol/IPA</b> so vapor condenses onto nanoparticles (0.005–1 µm) for optical counting.</li>
+</ul>`,W.optics);
+
+Q('q_m5_ranges','M5','Direct-reading size ranges',()=>so('Match each direct-reading instrument to its VDI 3867 particle size range.',shuffle([['CPC (Condensation Particle Counter)',0],['OPC (Optical Particle Counter)',1],['OAS (Optical Aerosol Spectrometer)',2],['TOF (Time-of-Flight Spectrometer)',3]]),['0.005 – 1 µm','0.1 – 10 µm','0.1 – 100 µm','0.5 – 10 µm'],{explain:'CPC detects nanoparticles down to 5 nm (0.005 µm) by growing droplets; OPC covers 0.1–10 µm; OAS up to 100 µm; TOF 0.5–10 µm.'}));
+Q('q_m5_sampling','M5','Representative aerosol sampling',()=>mc('When sampling an aerosol from a flowing stream into a probe, how should the <b>suction velocity</b> compare to the surrounding stream velocity?',['Suction velocity should NOT be faster than the streaming velocity (and avoid sampling inside bends)','Suction velocity should be at least 10× faster than stream velocity','Always place the probe on the outer wall of a sharp 90° bend','Velocity does not affect particle trajectories'],{explain:'Excessive suction velocity or centrifugal forces in bends skew particle inertia and distort the measured size distribution.'}));
+Q('q_m5_fibre','M5','Fibre filter collection',()=>mc('In this cross-section of a fibrous filter, a particle follows a streamline closely without deviating, yet touches the fibre because of its physical radius. Which mechanism is that?',['Interception','Inertial impaction','Brownian diffusion','Electrostatic precipitation'],{fig:fig('meas_fibre.webp','Particle collection mechanisms around a fibre cross-section'),explain:'In interception, the particle stays on the streamline, and its outer edge contacts the fibre as the streamline passes within one particle radius.'}));
+Q('q_m5_coinc','M5','Coincidence & T-aperture',()=>mc('In an Optical Aerosol Spectrometer (OAS), how does the <b>Palas T-shaped aperture</b> detect particle <b>coincidence</b>?',['By evaluating the signal pulse DURATION (alongside amplitude for size) at known constant flow','By freezing particles on an agar plate','By condensing butanol onto nanoparticles','By using two ultrasonic transducers at 198 kHz'],{fig:fig('meas_scatter.webp','Light scattering measuring chamber (1: inflow, 3: light source, 4: measuring volume, 5: light trap, 6: detector)'),explain:'If two particles overlap in the measuring volume, the detector pulse lasts longer than a single-particle transit at fixed flow.'}));
+Q('q_m5_ray','M5','Rayleigh vs Mie scattering',()=>{const ray=Math.random()<.5;return mc(`Which light-scattering regime applies when particles are <b>${ray?'much smaller than the light wavelength (d ≪ λ)':'comparable in size to the light wavelength (d ~ λ)'}</b>?`,['Rayleigh scattering','Mie scattering'],{fixed:true,ans:ray?0:1,explain:ray?'Rayleigh scattering (d ≪ λ, I ∝ 1/λ⁴, explains the blue sky).':'Mie scattering (d ~ λ, provides particle size & refractive index).'})});
+Q('q_m5_class','M5','Instrument classification 2×2',()=>so('Classify each instrument by Time & Size resolution.',shuffle([['OPC / OAS / APS',0],['Handheld CPC',1],['Andersen Cascade Impactor',2],['Filtration Sampler',3]]),['Time-resolving & Size-resolving','Time-resolving & Size-integrating','Time-integrating & Size-resolving','Time-integrating & Size-integrating'],{explain:'OPCs resolve both time & size; CPCs count total grown particles over time; Cascade impactors collect over time sorted by size stages; Filters integrate both.'}));
+
+/* ---------- MODULE 6: LUNG SIMULATION & xPULM ---------- */
+learn('L_m6_1','M6','Lung Models: In Vivo, In Vitro, Ex Vivo & In Silico',`
+<p>More than <b>10% of the EU population (age ≥15)</b> suffers from severe respiratory diseases (COPD causes ~3.2M global deaths/year). Lung models test ventilators, nebulizers, inhalers, and disease mechanics.</p>
+<table class="cmp"><tr><th>Model Type</th><th>Examples</th><th>Pros &amp; Cons</th></tr>
+<tr><td><b>In Vivo</b></td><td>Rodents, pigs, clinical trials</td><td>Whole-body systemic response; ethical <b>3Rs</b> limits &amp; species anatomy differences</td></tr>
+<tr><td><b>In Vitro</b></td><td><b>Polymer:</b> Breathing bags → Test lungs → Passive/Active simulators (ASL 5000, TestChest, xPULM)<br><b>Cell:</b> 2D, 3D organoids, organ-on-a-chip</td><td>Repeatable, validates CFD; limited inner airway anatomy &amp; hardware adaptability</td></tr>
+<tr><td><b>Ex Vivo</b></td><td>Isolated perfused/ventilated lungs (animal 3Rs or human IPHL / EVLP)</td><td>Intact alveoli &amp; tissue compliance; hard explantation, must keep organ alive, no systemic response</td></tr>
+<tr><td><b>In Silico</b></td><td>Weibel (1963) 23-gen symmetric tree vs CT/MRI 3D segmented <b>CFD</b> (Navier–Stokes mesh)</td><td>Highly adaptable, captures particle dynamics; needs experimental validation (e.g. PIV) &amp; high compute</td></tr></table>`);
+
+Q('q_m6_models','M6','Lung model classification',()=>so('Sort each lung model into its correct category.',shuffle([['Ingmar ASL 5000 / Breathing bag / Organ-on-a-chip',0],['Isolated perfused human lung (EVLP / IPHL)',1],['CT-segmented CFD Navier–Stokes simulation',2],['Animal aerosol deposition study with rodents',3]]),['In Vitro','Ex Vivo','In Silico','In Vivo'],{explain:'In Vitro = lab artificial/cell; Ex Vivo = living isolated organ; In Silico = computer simulation; In Vivo = living whole organism.'}));
+Q('q_m6_3r','M6','3Rs principle',()=>mc('What do the <b>3Rs</b> ethical principles stand for in animal / ex-vivo lung research?',['Replace, Reduce, Refine','Reuse, Recycle, Repair','Record, Repeat, Validate','Resist, Relax, Recruit'],{explain:'The 3Rs require researchers to Replace animal use where possible, Reduce animal numbers, and Refine procedures to minimize harm.'}));
+Q('q_m6_weibel','M6','In Silico models',()=>mc('What is a key limitation of the classic <b>Weibel (1963)</b> airway tree compared to modern CT/MRI-based CFD models?',['It assumes a simplified symmetric tree (often only first 3–5 planar generations) instead of true asymmetric 3D anatomy','It cannot model airflow in tubes','It uses living porcine tissue','It does not require boundary conditions'],{explain:'Weibel used idealized symmetric bifurcations across 23 generations; modern CFD segments realistic asymmetric 3D airways from CT/MRI.'}));
+
+learn('L_m6_2','M6','The xPULM™ Active Breathing Simulator (FH Technikum Wien)',`
+<p><b>xPULM™</b> combines <b>in-silico, ex-vivo, and electromechanical</b> approaches to realistically replicate actively breathing human lungs.</p>
+<div class="two">
+  <div>${fig('sim_xpulm.webp','xPULM mathematical model (left) and physical chamber + cRIO + bellows setup (right)')}</div>
+  <div>${fig('sim_xpulm_diag.webp','xPULM components: "The Brain" (LabVIEW PC + cRIO FPGA) and "The Heart" (12 L bellows + ball screw + 350×350×500 mm thoracic chamber)')}</div>
+</div>
+<ul>
+  <li><b>Upper tract:</b> 3D-printed models segmented from clinical CT datasets across age groups.</li>
+  <li><b>Lower tract:</b> Interchangeable polymer/latex bags OR ex-vivo organs inside a sealed thoracic chamber.</li>
+  <li><b>Breathing action:</b> Motor drives ball screw → <b>bellows move down</b> → negative pressure inside thoracic chamber → <b>active inhalation</b>!</li>
+</ul>`);
+
+Q('q_m6_xpulm','M6','xPULM architecture',()=>mc('In the xPULM™ simulator diagram, what makes up <b>"The Brain"</b> vs <b>"The Heart"</b>?',['"The Brain" = PC LabVIEW UI + cRIO real-time FPGA; "The Heart" = 12 L bellows, motor/ball screw, and thoracic chamber','"The Brain" = 3D-printed larynx; "The Heart" = vacuum pump','"The Brain" = latex balloon; "The Heart" = barometric sensor','"The Brain" = Weibel tree; "The Heart" = HME filter'],{explain:'LabVIEW PC + CompactRIO FPGA execute real-time control ("Brain"), driving the bellows-thoracic chamber assembly ("Heart").'}));
+Q('q_m6_testlung','M6','Polymer in-vitro models',()=>mc('How does a <b>Test Lung</b> (e.g., Dräger SelfTestLung / SmartLung) differ from a simple <b>Breathing Bag</b>?',['Test lungs add adjustable resistance, compliance, and leakage simulation for ventilator verification','Test lungs contain living alveolar stem cells','Test lungs are always active spontaneous breathers with CT airways','Breathing bags have 23 bifurcating generations'],{fig:fig('sim_testlungs.webp','Polymer test lungs (Dräger SelfTestLung & SmartLung)'),explain:'Breathing bags have fixed material compliance and no inner structure; test lungs add calibrated resistance/compliance/leakage; full lung simulators add active spontaneous breathing & quantitative flow/pressure telemetry.'}));
+Q('q_m6_cfd','M6','CFD validation',()=>mc('Why must Computational Fluid Dynamics (CFD) lung simulations always be paired with experimental validation (such as PIV)?',['CFD accuracy depends heavily on mesh resolution, turbulence/numerical models, and assumed initial/boundary conditions','CFD cannot solve Navier–Stokes equations in 3D','Experimental validation replaces the need for CT scans','CFD only models liquid water'],{explain:'Simplifications and boundary-condition sensitivity require experimental checks (like Particle Image Velocimetry) to confirm simulation fidelity.'}));
+Q('q_m6_inhale','M6','xPULM mechanics',()=>mc('How does xPULM™ generate <b>active spontaneous inhalation</b> in a lung equivalent?',['The motor pulls the bellows DOWN, creating negative pressure in the sealed thoracic chamber around the lung','Positive pressure is blown directly into the mouthpiece by a turbine','The thoracic chamber is heated to 45 °C','A magnet pulls the lung walls outward'],{explain:'Moving the bellows downward expands the thoracic chamber, lowering pressure around the lung equivalent just like a human diaphragm!'}));
+
+/* ---------- MODULE 7: ELECTRICAL IMPEDANCE TOMOGRAPHY (EIT) ---------- */
+learn('L_m7_1','M7','EIT Basics: Tomography, Signals & Limitations',`
+<p>In neonatology, global ventilator parameters and chest X-rays cannot show regional overdistension vs atelectasis continuously at the bedside—risking <b>VILI</b> (Ventilation-Induced Lung Injury).</p>
+<div class="two">
+  <div>${fig('eit_tomography.webp','EIT belt: rotating current injection (I: 3 mA, 198 kHz) & passive voltage measurement (U) at 48 Hz')}</div>
+  <div>${fig('eit_pleth.webp','EIT plethysmogram (sum signal): EILI peaks, EELI baseline (tracks EELV), and cardiac pulsatility')}</div>
+</div>
+${fig('eit_diff.webp','Difference image (EILI − EELI) isolates regional tidal ventilation compared against CT')}
+<div class="key"><b>EIT Trade-off:</b> Radiation-free, bedside, continuous <b>functional</b> imaging with <b>high temporal resolution (48 Hz)</b>, but <b>low spatial resolution</b> (adding more electrodes does NOT significantly improve spatial resolution; 3D electrical field propagation affects adjacent planes/heart).</div>`);
+
+Q('q_m7_elec','M7','EIT operating parameters',()=>mc('In Frerichs et al. (2008), what electrical current and scan rate does chest EIT typically use?',['~3 mA at 198 kHz injected rotationally, ~48 Hz scan rate','500 mA DC at 1 Hz','10 A at 50 Hz','Ultrasonic pulses at 200 kHz'],{explain:'EIT injects tiny harmless high-frequency currents (~3 mA, 198 kHz) through adjacent electrode pairs and reconstructs ~48 frames/sec.'}));
+Q('q_m7_res','M7','EIT resolution & limits',()=>mc('Which statement accurately describes the imaging characteristics of EIT?',['High temporal resolution (functional imaging) and low spatial resolution — adding more electrodes helps very little','High spatial resolution like CT, but cannot track breathing in real time','Uses low-dose ionizing X-rays','Only works during breath-holds'],{explain:'EIT excels at real-time functional dynamics (high temporal resolution, 0 radiation), but physics limits its spatial resolution.'}));
+Q('q_m7_dz','M7','EIT plethysmogram math',()=>{const eeli=pick([2800,3000,3100]),eili=eeli+pick([450,550,650]);
+  return num(`On an EIT global sum signal, EELI = ${eeli} a.u. and EILI = ${eili} a.u. Calculate the tidal impedance variation <b>ΔZ = EILI − EELI</b>.`,eili-eeli,'a.u.',{tol:1,explain:`ΔZ = EILI − EELI = ${eili} − ${eeli} = <b>${eili-eeli} a.u.</b> (reflects tidal volume!).`})});
+
+learn('L_m7_2','M7','EIT Clinical Applications: PEEP Titration, Intubation, HFOV & Perfusion',`
+<div class="two">
+  <div>${fig('eit_peep_steps.webp','Scaramuzzo (2024) PEEP titration: go slow (max 4 cmH₂O/min), decremental 2–3 cmH₂O steps (30s / 10 breaths), find OD & CL crossing point')}</div>
+  <div>${fig('eit_neonatology.webp','EIT in neonatology: PEEP titration, HFOV-MAP titration, intubation EELV tracking, silent spaces & perfusion')}</div>
+</div>
+<div class="bigf">Compliance<sub>pixel</sub> = ΔZ / (P<sub>plateau</sub> − PEEP)</div>
+<ul>
+  <li><b>Costa PEEP titration:</b> Decremental PEEP trial computes regional pixel compliance; optimal PEEP lies at the <b>crossing point</b> balancing <b>Overdistension (OD%)</b> vs <b>Collapse (CL%)</b>.</li>
+  <li><b>Intubation &amp; Surfactant:</b> EIT detects loss of EELV during sedation/intubation, confirms bilateral ETT ventilation (catching 1-lung intubation!), and tracks surfactant recruitment &amp; prone/supine shifts.</li>
+  <li><b>Safety:</b> Rotate belt positions (<b>P1, P2, P3</b>) to prevent skin irritation during long monitoring.</li>
+  <li><b>Pulmonary Perfusion (2 pathways):</b> ① <b>Hypertonic saline bolus</b> (10 mL 5–10% NaCl via central line during ≥8 s breath-hold → transient impedance drop) vs ② <b>Cardiac pulsatility</b> (ECG-gated / frequency filtering / PCA, works in conscious patients too!).</li>
+</ul>`,W.eit);
+
+Q('q_m7_pixc','M7','Regional compliance math',()=>{const dz=pick([120,150,180]),pplat=pick([22,24,26]),peep=pick([6,8,10]);const dp=pplat-peep,c=dz/dp;
+  return num(`During a decremental PEEP step at PEEP = ${peep} cmH₂O and P<sub>plateau</sub> = ${pplat} cmH₂O, a lung pixel has ΔZ = ${dz} a.u. Calculate <b>Compliance<sub>pixel</sub></b> = ΔZ / (P<sub>plat</sub> − PEEP).`,c,'a.u./cmH₂O',{tol:.2,explain:`Compliance<sub>pixel</sub> = ${dz} / (${pplat} − ${peep}) = ${dz} / ${dp} = <b>${fx(c,1)} a.u./cmH₂O</b>.`})});
+Q('q_m7_costa','M7','Costa PEEP titration',()=>mc('In the Costa / Scaramuzzo EIT-based PEEP titration method, how is the optimal PEEP level identified?',['At the crossing point of the Overdistension (OD%) and Collapse (CL%) curves','At the highest possible PEEP where OD% = 100%','Where EELI drops to zero','At the lowest PEEP where CL% = 100%'],{fig:fig('eit_costa.webp','Costa regional pixel compliance across decremental PEEP steps'),explain:'Decreasing PEEP lowers overdistension (OD%) while increasing collapse (CL%); the crossing point gives the best lung-protective compromise.'}));
+Q('q_m7_peep_time','M7','PEEP titration protocol math',()=>{const steps=pick([5,6,7]),secPerStep=30;const mins=(steps*secPerStep)/60;
+  return num(`Following Scaramuzzo (2024), a decremental EIT PEEP trial holds each PEEP step for 30 seconds across <b>${steps} PEEP steps</b>. How many <b>minutes</b> does the decremental phase take?`,mins,'min',{tol:.1,explain:`${steps} steps × 30 s = ${steps*secPerStep} s = <b>${fx(mins,1)} min</b>. (And remember: during initial PEEP increase, go slow: max 4 cmH₂O/min!)`})});
+Q('q_m7_intub','M7','EIT intubation monitoring',()=>mc('During neonatal intubation, why is a sharp drop in <b>EELI</b> (end-expiratory lung impedance) visible on EIT?',['Loss of End-Expiratory Lung Volume (EELV) from sedation, apnea, and airway disconnection until ETT ventilation restores EELV','Sudden hyperinflation of both lungs','Skin irritation under the belt','Increased barometric pressure'],{explain:'EELI tracks EELV; disconnection/apnea during intubation causes alveolar derecruitment (EELI drops) until successful ETT placement restores bilateral ventilation.'}));
+Q('q_m7_perf','M7','EIT pulmonary perfusion',()=>mc('How do the two main EIT pulmonary perfusion methods differ?',['Hypertonic saline bolus (10 mL, central line, ≥8 s breath-hold) requires intubation/sedation; cardiac pulsatility (ECG-gated/filtering/PCA) also works in conscious patients','Hypertonic saline requires no catheter and works without breath-hold','Cardiac pulsatility uses radioactive tracers','Both require an iron lung'],{explain:'Saline contrast creates a sharp transient impedance drop during a breath-hold; pulsatility extracts small cardiac blood-volume oscillations non-invasively.'}));
+Q('q_m7_skin','M7','EIT clinical safety',()=>mc('How is skin irritation prevented during prolonged neonatal EIT belt monitoring?',['By periodically rotating between belt positions (e.g., P1, P2, P3)','By increasing current from 3 mA to 30 mA','By applying a PEEP of 25 cmH₂O','By turning off the 48 Hz scan rate'],{explain:'Rotating belt positions avoids prolonged pressure/contact irritation on fragile neonatal skin.'}));
+
+/* ============ CHEAT SHEET ============ */
+const CHEAT=`<div class="card"><span class="chip mix">Cheat sheet</span><h2>Respiration Technologies — Master Summary</h2>
+<h3>1 · Pulmonary Function Testing (PFT)</h3><ul>
+<li><b>Air:</b> Inhaled 20.9% O₂, 0.04% CO₂ → Exhaled 16% O₂, 4.5% CO₂ (N₂ stays 79%).</li>
+<li><b>Volumes &amp; Capacities:</b> IRV (2.5–3 L) + VT (0.5 L) + ERV (1.5 L) = <b>VC</b> (4.5–5 L). <b>IC</b> = IRV+VT. <b>FRC</b> = ERV+RV. <b>TLC</b> = VC+RV (6–6.5 L). <b>Spirometry CANNOT measure RV, FRC, or TLC!</b></li>
+<li><b>Spirometry loops:</b> Obstructive = scooped curve, FEV₁/FVC &lt;70%; Restrictive = narrow tall loop, low FVC; Fixed upper airway = flattened insp + exp. ATS FEV₁% grades: &gt;70 Mild, 60–69 Mod, 50–59 Mod-Sev, 35–49 Sev, &lt;35 Very Sev. GLI ±1.64 Z = 90%, ±2 Z = 95%.</li>
+<li><b>Pneumotachometers:</b> Linear (Fleisch/Lilly): <span class="f">R = 8μL/(nπr⁴)</span>, Re &lt; 2000; Turbine: no condensation issue, inertia lag/overshoot; Ultrasonic ToF (40–200 kHz): <span class="f">t = D/(S ± V·cosC)</span>; Hot-wire: fast/sensitive, fragile.</li>
+</ul>
+<h3>2 · Mechanical Ventilation &amp; 3 · Modes</h3><ul>
+<li><b>Respiratory Failure:</b> Type I (Lung, hypoxemic, PaO₂ &lt;8 kPa / 60 mmHg) vs Type II (Pump, hypercapnic, PaCO₂ &gt;6 kPa / 45 mmHg).</li>
+<li><b>Principles:</b> Spontaneous (−1 / +1 cmH₂O), IPPV (+13 / 0 cmH₂O), INPV (Iron lung/Cuirass), HFV (≥150 bpm, 1.5–3.5 mL/kg; HFOV active exhalation vs HJV passive).</li>
+<li><b>Equations:</b> <span class="f">MV = VT · f</span> · <span class="f">ΔP = Pinsp − PEEP</span> · <span class="f">C = ΔV / ΔP</span>. VC-CMV = fixed VT (P varies); PC-CMV = fixed Pinsp (VT varies).</li>
+<li><b>P-V Loops:</b> Static (flow=0; Lower Inflection = opening, Upper = max stretch) vs Dynamic (flow adds resistance widening loop).</li>
+</ul>
+<h3>4 · Aerosol Production &amp; 5 · Measurements</h3><ul>
+<li><b>Deposition:</b> &gt;5 µm oropharynx (Impaction, <span class="f">Stk = ρp·dp²·u/(18μd)</span>) · 1–5 µm conducting (therapeutic) · 0.5–5 µm Sedimentation (<span class="f">v_s = ρp·dp²·g/(18μ)</span>) · &lt;0.5 µm Diffusion (<span class="f">D_B = ckT/(3πμdp)</span>) · <b>0.4–0.7 µm minimum deposition</b>.</li>
+<li><b>Devices:</b> pMDI (80% propellant, 1-comp nozzle), SMI (spring, 1.5 s), DPI (forced inhalation), SVN (jet/ultrasonic/mesh) + Spacer.</li>
+<li><b>Masks &amp; Instruments:</b> FFP1 ≥80%, FFP2 ≥94%, N95/KN95 ≥95%, Type II/IIR ≥98%, FFP3 ≥99%. <b>CPC</b> (0.005–1 µm, butanol condensation), <b>OPC</b> (0.1–10 µm), <b>OAS</b> (0.1–100 µm, Palas T-aperture coincidence check), <b>TOF</b> (0.5–10 µm). Rayleigh (<span class="f">d≪λ</span>) vs Mie (<span class="f">d~λ</span>).</li>
+</ul>
+<h3>6 · Lung Simulation &amp; 7 · EIT</h3><ul>
+<li><b>Models:</b> In Vivo (3Rs), In Vitro (Polymer bags/test lungs/ASL 5000/xPULM &amp; cell organoids), Ex Vivo (IPHL/EVLP), In Silico (Weibel 1963 vs CT-CFD Navier–Stokes). <b>xPULM:</b> LabVIEW+cRIO ("Brain") + 12 L bellows pulling negative thoracic pressure ("Heart").</li>
+<li><b>EIT:</b> 3 mA, 198 kHz, 48 Hz scan rate. High temporal, low spatial resolution, 0 radiation. <b>ΔZ = EILI − EELI</b>. Costa PEEP titration: <span class="f">C_pixel = ΔZ/(P_plat − PEEP)</span>, optimal PEEP at <b>OD% / CL% crossing point</b>. Perfusion: 10 mL hypertonic saline bolus (≥8 s breath-hold) vs cardiac pulsatility.</li>
+</ul>
+<div class="nav"><button class="btn" onclick="home()">Back home</button></div></div>`;
+
+/* ============ STORAGE & RUN ENGINE ============ */
+const KEY='restPrep.v1';let MEM={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return MEM}}
+function save(d){MEM=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+let G=load();G.runs=G.runs||0;G.missed=G.missed||{};G.best=G.best??null;
+let S=G.cur||null;
+function persist(){G.cur=S;save(G)}
+
+const app=$('#app');
+const QIDS=l=>ORDER[l].filter(id=>STEPS[id].type==='q');
+function startRun(mode,lesson){let ids;
+  if(mode==='full')ids=LESSONS.flatMap(l=>ORDER[l]);
+  else if(mode==='lesson')ids=ORDER[lesson].slice();
+  else if(mode==='exam')ids=shuffle(LESSONS.flatMap(l=>shuffle(QIDS(l)).slice(0,5)));
+  else if(mode==='mistakes'){ids=shuffle(Object.keys(G.missed).filter(id=>STEPS[id]));if(!ids.length){home();return}}
+  S={mode,lesson,queue:ids.map(id=>({id})),pos:0,first:{},fixed:{},start:Date.now()};persist();renderStep()}
+let curQ=null,answered=false;
+function header(){const h=$('#hstat'),b=$('#barFill');if(!S){h.textContent=G.runs?`Runs completed: ${G.runs}`:'';b.style.width='0';return}
+  const done=S.pos,tot=S.queue.length;b.style.width=(100*done/tot)+'%';const m=Math.floor((Date.now()-S.start)/60000);
+  const qs=Object.keys(S.first).length,ok=Object.values(S.first).filter(Boolean).length;
+  h.innerHTML=`${S.streak>=3?`<b style="color:#ea580c">🔥 ${S.streak} in a row</b> · `:''}Step ${Math.min(done+1,tot)} / ${tot} · ${qs?`${ok}/${qs} first try · `:''}${m} min`}
+function renderStep(){if(!S){home();return}if(S.pos>=S.queue.length){finish();return}
+  const it=S.queue[S.pos],st=STEPS[it.id];if(!st){S.pos++;renderStep();return}header();window.scrollTo(0,0);
+  const chip=`<span class="chip ${st.lesson}">${LNAME[st.lesson]}</span>`;
+  if(st.type==='learn'){app.innerHTML=`<div class="card">${chip}<h2>${st.title}</h2>${st.html}<div class="wbox"></div><div class="nav"><button class="btn" id="nextBtn">Continue →</button></div></div>`;
+    if(st.widget){const w=document.createElement('div');w.className='widget';$('.wbox',app).appendChild(w);st.widget(w)}
+    $('#nextBtn').onclick=next;return}
+  curQ=st.gen();answered=false;
+  let h=`<div class="card">${chip} ${it.retry?'<span class="chip retry">🔁 Second chance — missed earlier</span>':''}<div class="qnum" style="margin-top:8px">Question · ${st.topic}</div><div class="prompt">${curQ.prompt}</div>${curQ.fig?`<div>${curQ.fig}</div>`:''}${curQ.anim?'<div class="qanim"></div>':''}`;
+  if(curQ.kind==='mc'){const n=curQ.options.length;let order=[...Array(n).keys()];if(!curQ.fixed)order=shuffle(order);
+    const oh=order.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="L">${'ABCD'[k]}</span><span>${curQ.options[oi]}</span></button>`).join('');h+=curQ.grid?`<div class="gopts">${oh}</div>`:oh}
+  else if(curQ.kind==='sort'){h+=`<div class="mut" style="font-size:14px">Tap a category for every item, then press Check.</div>`+curQ.items.map((x,i)=>`<div class="srow" data-i="${i}"><span class="st">${x[0]}</span><div class="seg">${curQ.cats.map((c,ci)=>`<button data-c="${ci}">${c}</button>`).join('')}</div></div>`).join('')+`<div class="nav" style="justify-content:flex-start"><button class="btn" id="chk" disabled>Check</button></div>`}
+  else h+=`<div class="numrow"><input id="numIn" inputmode="decimal" autocomplete="off" placeholder="your answer"><span class="unit">${curQ.unit}</span><button class="btn" id="chk">Check</button></div><div class="kbd">Type a number, then press Enter.</div>`;
+  h+=`<div class="fbx"></div></div>`;app.innerHTML=h;
+  if(curQ.anim)curQ.anim($('.qanim',app));
+  if(curQ.kind==='mc')$$('.opt',app).forEach(b=>b.onclick=()=>answerMC(b));
+  else if(curQ.kind==='sort')wireSort();
+  else{const inp=$('#numIn');inp.focus({preventScroll:true});$('#chk').onclick=answerNum;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!answered)answerNum();else next()}})}}
+function wireSort(){const pickd={};$$('.srow',app).forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||answered)return;pickd[r.dataset.i]=+b.dataset.c;$$('[data-c]',r).forEach(x=>x.classList.toggle('on',x===b));$('#chk').disabled=Object.keys(pickd).length<curQ.items.length}));
+  $('#chk').onclick=()=>{if(answered)return;answered=true;let all=true;curQ.items.forEach((x,i)=>{const r=$(`.srow[data-i="${i}"]`,app),ok=pickd[i]===x[1];if(!ok)all=false;r.classList.add(ok?'ok':'bad');$$('[data-c]',r).forEach(b=>{b.disabled=true;if(+b.dataset.c===x[1])b.classList.add('right')});if(!ok)$('.st',r).insertAdjacentHTML('beforeend',` <span class="bad-t">→ ${curQ.cats[x[1]]}</span>`)});
+    $('#chk').disabled=true;grade(all,'',all?null:'see the corrected rows above')}}
+function answerMC(b){if(answered)return;answered=true;const oi=+b.dataset.oi,ok=oi===curQ.ans;
+  $$('.opt',app).forEach(x=>{x.disabled=true;if(+x.dataset.oi===curQ.ans)x.classList.add('ok')});if(!ok)b.classList.add('bad');grade(ok)}
+function parseNum(s){s=String(s).trim().replace(/[−–—]/g,'-').replace(',','.').replace(/\s+/g,'');if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function answerNum(){if(answered)return;const v=parseNum($('#numIn').value);if(isNaN(v)){$('.fbx',app).innerHTML='<div class="fb bad">Please type a number (for example 12 or 37.5).</div>';return}
+  answered=true;const ok=Math.abs(v-curQ.answer)<=curQ.tol+1e-9;
+  $('#numIn').disabled=true;$('#chk').disabled=true;grade(ok,'',`${+curQ.answer.toFixed(2)} ${curQ.unit}`)}
+function grade(ok,hint='',ansTxt){const it=S.queue[S.pos],id=it.id;
+  if(S.first[id]===undefined)S.first[id]=ok;
+  S.streak=ok?(S.streak||0)+1:0;
+  if(!ok){G.missed[id]=(G.missed[id]||0)+1;const at=Math.min(S.queue.length,S.pos+4);S.queue.splice(at,0,{id,retry:true})}
+  else if(it.retry)S.fixed[id]=true;
+  if(ok&&(S.first[id]===true||S.mode==='mistakes'))delete G.missed[id];
+  persist();header();
+  const fb=ok?`<div class="fb ok"><div class="h">✅ Correct!</div>${curQ.explain||''}</div>`
+    :`<div class="fb bad"><div class="h">❌ Not quite.</div>${hint}${ansTxt?`Correct answer: <b>${ansTxt}</b><br>`:''}${curQ.explain||''}<div class="mut" style="margin-top:6px">🔁 This question will come back in a few steps.</div></div>`;
+  $('.fbx',app).innerHTML=fb+`<div class="nav"><button class="btn" id="nextBtn">Next →</button></div>`;$('#nextBtn').onclick=next;$('#nextBtn').focus({preventScroll:true});if(ok)burst($('.fb.ok',app))}
+function next(){S.pos++;persist();renderStep()}
+function finish(){const ids=Object.keys(S.first),ok=ids.filter(i=>S.first[i]).length,pct=ids.length?Math.round(100*ok/ids.length):100;const mins=Math.round((Date.now()-S.start)/60000);
+  const missed=ids.filter(i=>!S.first[i]);
+  if(S.mode==='full'||S.mode==='exam'){G.runs++;if(G.best==null||pct>G.best)G.best=pct}
+  S=null;persist();header();$('#barFill').style.width='100%';
+  const byTopic={};missed.forEach(i=>{const t=STEPS[i].topic;byTopic[t]=(byTopic[t]||0)+1});
+  const msg=pct>=90?'Excellent — exam ready! 🎉':pct>=75?'Good work! Do one more round to lock it in.':pct>=50?'Getting there. Run it again — the missed ones will feel easier.':'Keep going — review the lessons and retry.';
+  app.innerHTML=`<div class="card"><span class="chip mix">Finished</span><h2>${msg}</h2><div class="score">${pct}%</div><p class="mut">${ok} of ${ids.length} questions correct on the first try · ${mins} min</p>
+   ${missed.length?`<h3>Topics to review</h3><ul>${Object.entries(byTopic).map(([t,n])=>`<li>${t} <span class="mut">(${n} missed)</span></li>`).join('')}</ul><p class="mut">Each missed question was saved — use <b>Practice my mistakes</b> to drill them.</p>`:'<p class="ok-t">No mistakes on the first try!</p>'}
+   <div class="tiles"><button class="tile main" data-go="full"><b>↻ Run the whole course again</b><span>All 7 modules + questions, fresh numbers</span></button><button class="tile" data-go="exam"><b>📝 Exam mode</b><span>35 mixed questions across all 7 lectures</span></button>${Object.keys(G.missed).length?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${Object.keys(G.missed).length} saved questions</span></button>`:''}<button class="tile" data-go="cheat"><b>📄 Cheat sheet</b><span>All formulas &amp; rules on one page</span></button></div></div>`;
+  wireTiles()}
+function openLab(){
+  const LABS=[['spiro','Spirogram'],['fvloop','Flow-Volume Loops'],['pneumo','Pneumotachometers'],['vent','Spont / IPPV / INPV'],['modes','VC vs PC Waveforms'],['deposition','Aerosol Deposition'],['optics','OPC T-Aperture & CPC'],['eit','EIT PEEP Titration']];
+  app.innerHTML=`<div class="card"><span class="chip mix">Interactive Lab</span><h2>Respiratory &amp; Aerosol Simulators</h2><p class="mut">Pick any simulator to explore the animations freely.</p><div class="ctrls">${LABS.map(([k,n])=>`<button class="btn small ghost" data-lab="${k}">${n}</button>`).join('')}</div><div class="w widget"></div><div class="nav"><button class="btn" id="bk">Back home</button></div></div>`;
+  const showL=k=>{$$('[data-lab]',app).forEach(b=>b.classList.toggle('on',b.dataset.lab===k));const w=$('.w',app);w.innerHTML='';W[k](w)};
+  $$('[data-lab]',app).forEach(b=>b.onclick=()=>showL(b.dataset.lab));
+  showL('spiro');$('#bk').onclick=home;window.scrollTo(0,0)}
+function wireTiles(){$$('[data-go]',app).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='cheat'){S&&persist();app.innerHTML=CHEAT;window.scrollTo(0,0);return}if(g==='resume'){renderStep();return}if(g==='lab'){openLab();return}if(g.startsWith('L:'))startRun('lesson',g.slice(2));else startRun(g)})}
+function home(){header();window.scrollTo(0,0);const nm=Object.keys(G.missed).filter(i=>STEPS[i]).length;
+  const nq=Object.values(STEPS).filter(s=>s.type==='q').length;
+  app.innerHTML=`<div class="card"><div class="heroBox1"></div><span class="chip">FH Technikum Wien · REST</span><h1>Respiration Technologies — Exam Prep</h1>
+  <p>Master all 7 lecture decks with animated simulators, original slide diagrams, randomized word problems, sorting tables, and multiple-choice drills. <b>Any question you miss comes back a few steps later</b> until you master it.</p>
+  <div class="stats"><div class="stat">Question generators: <b>${nq}</b></div><div class="stat">Modules: <b>7</b></div><div class="stat">Runs completed: <b>${G.runs}</b></div>${G.best!=null?`<div class="stat">Best score: <b>${G.best}%</b></div>`:''}</div>
+  <div class="tiles">${S?`<button class="tile main" data-go="resume"><b>▶ Continue where you left off</b><span>Step ${S.pos+1} of ${S.queue.length}</span></button>`:''}
+  <button class="tile ${S?'':'main'}" data-go="full"><b>${S?'↻ Start a new full run':'▶ Start full course'}</b><span>All 7 lectures + interactive sims + all questions</span></button>
+  <button class="tile" data-go="L:M1"><b>1 · Pulmonary Function Testing</b><span>Spirometry, volumes, F-V loops, pneumotachometers</span></button>
+  <button class="tile" data-go="L:M2"><b>2 · Mechanical Ventilation</b><span>Resp. failure I/II, IPPV, INPV, HFV, Dräger V500</span></button>
+  <button class="tile" data-go="L:M3"><b>3 · Ventilation Modes &amp; P-V Loops</b><span>VC/PC-CMV, CPAP/PS, SIMV, BIPAP, compliance</span></button>
+  <button class="tile" data-go="L:M4"><b>4 · Aerosol Production &amp; Delivery</b><span>Stk/v_s/D_B, deposition, generators, pMDI/SMI/DPI/SVN</span></button>
+  <button class="tile" data-go="L:M5"><b>5 · Aerosol Measurements</b><span>PM, EN 481, filters/masks, OPC, OAS, TOF, CPC</span></button>
+  <button class="tile" data-go="L:M6"><b>6 · Lung Simulation &amp; xPULM</b><span>In vivo/vitro/ex vivo/silico, CFD, xPULM architecture</span></button>
+  <button class="tile" data-go="L:M7"><b>7 · Electrical Impedance Tomography</b><span>48 Hz belt, EILI/EELI, Costa PEEP titration, perfusion</span></button>
+  <button class="tile" data-go="exam"><b>📝 Exam mode</b><span>35 mixed questions across all 7 modules</span></button>
+  <button class="tile" data-go="lab"><b>🧪 Interactive Simulators Lab</b><span>Free-play all 8 animated respiratory simulators</span></button>
+  ${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved questions</span></button>`:''}
+  <button class="tile" data-go="cheat"><b>📄 Master Cheat Sheet</b><span>Every formula, threshold &amp; table on one page</span></button></div></div>`;
+  wireTiles();hero($('.heroBox1',app))}
+$('#homeBtn').onclick=home;$('#brand').onclick=home;
+setInterval(()=>{if(S)header()},30000);
+home();
+</script>
+</body>
+</html>
