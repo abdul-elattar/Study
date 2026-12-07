@@ -108,6 +108,13 @@ table.cmp th{background:#f1f4fa}
 .tile.main span{color:#e6f7f5}
 .tile.hard{background:linear-gradient(135deg,#b91c1c,#7c3aed);color:#fff;border:0}
 .tile.hard span{color:#fde8e8}
+.tile.topic{display:flex;flex-direction:column}
+.tmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-size:12.8px;color:var(--mut);font-weight:600}
+.tmeta b{display:inline;font-size:13.5px;margin:0;color:var(--blue)}
+.tmeta b.hi{color:var(--green)}
+.tbar{height:5px;background:#e6ebf5;border-radius:99px;overflow:hidden;margin-top:6px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:99px;transition:width .3s}
+.resetbar{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .tfilter{display:flex;flex-direction:column;gap:8px;margin:12px 0}
 .tcheck{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
 .tcheck.on{border-color:var(--blue);background:#f3f7ff}
@@ -1033,8 +1040,9 @@ const CHEAT=`<div class="card"><span class="chip mix">Master Cheat Sheet</span><
 const KEY='restPrep.v2';let MEM={};
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return MEM}}
 function save(d){MEM=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
-let G=load();G.runs=G.runs||0;G.missed=G.missed||{};G.best=G.best??null;
+let G=load();G.runs=G.runs||0;G.missed=G.missed||{};G.best=G.best??null;G.topics=G.topics||{};G.qstat=G.qstat||{};
 let S=G.cur||null;
+if(S&&S.first){Object.entries(S.first).forEach(([id,ok])=>{if(G.qstat[id]===undefined)G.qstat[id]=ok})}
 function persist(){G.cur=S;save(G)}
 
 const app=$('#app');
@@ -1175,6 +1183,7 @@ function answerNum(){if(answered)return;const v=parseNum($('#numIn').value);if(i
   $('#numIn').disabled=true;$('#chk').disabled=true;grade(ok,'',`${+curQ.answer.toFixed(2)} ${curQ.unit}`)}
 function grade(ok,hint='',ansTxt){const it=S.queue[S.pos],id=it.id;
   if(S.first[id]===undefined)S.first[id]=ok;
+  G.qstat[id]=ok;
   S.streak=ok?(S.streak||0)+1:0;
   if(!ok){G.missed[id]=(G.missed[id]||0)+1;const at=Math.min(S.queue.length,S.pos+4);S.queue.splice(at,0,{id,retry:true})}
   else if(it.retry)S.fixed[id]=true;
@@ -1186,7 +1195,19 @@ function grade(ok,hint='',ansTxt){const it=S.queue[S.pos],id=it.id;
 function next(){S.pos++;persist();renderStep()}
 function finish(){const ids=Object.keys(S.first),ok=ids.filter(i=>S.first[i]).length,pct=ids.length?Math.round(100*ok/ids.length):100;const mins=Math.round((Date.now()-S.start)/60000);
   const missed=ids.filter(i=>!S.first[i]);
-  if(S.mode==='full'||S.mode==='exam'||S.mode==='hardexam'){G.runs++;if(G.best==null||pct>G.best)G.best=pct}
+  if(S.mode==='full'||S.mode==='exam'||S.mode==='hardexam'||S.mode==='lesson'){G.runs++;if(G.best==null||pct>G.best)G.best=pct}
+  if(S.mode==='lesson'&&S.lesson){
+    const t=G.topics[S.lesson]=G.topics[S.lesson]||{runs:0,last:null,best:null};
+    t.runs++;t.last=pct;if(t.best==null||pct>t.best)t.best=pct;
+  }else if(S.mode==='full'){
+    LESSONS.forEach(l=>{
+      const qids=QIDS(l),ans=qids.filter(i=>S.first[i]!==undefined);
+      if(!ans.length)return;
+      const lp=Math.round(100*ans.filter(i=>S.first[i]).length/ans.length);
+      const t=G.topics[l]=G.topics[l]||{runs:0,last:null,best:null};
+      t.runs++;t.last=lp;if(t.best==null||lp>t.best)t.best=lp;
+    });
+  }
   S=null;persist();header();$('#barFill').style.width='100%';
   const byTopic={};missed.forEach(i=>{const t=STEPS[i].topic;byTopic[t]=(byTopic[t]||0)+1});
   const msg=pct>=90?'Excellent — exam ready! 🎉':pct>=75?'Good work! Do one more round to lock it in.':pct>=50?'Getting there. Drill your missed topics next.':'Keep going — review the lessons and retry.';
@@ -1201,6 +1222,22 @@ function openLab(){
   $$('[data-lab]',app).forEach(b=>b.onclick=()=>showL(b.dataset.lab));
   showL('spiro');$('#bk').onclick=home;window.scrollTo(0,0)}
 function wireTiles(){$$('[data-go]',app).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='cheat'){S&&persist();app.innerHTML=CHEAT;window.scrollTo(0,0);return}if(g==='resume'){renderStep();return}if(g==='lab'){openLab();return}if(g==='exam'){openExamSetup(false);return}if(g==='hardexam'){openExamSetup(true);return}if(g.startsWith('L:'))startRun('lesson',g.slice(2));else startRun(g)})}
+function topicInfo(l){
+  const t=G.topics[l]||{runs:0,last:null,best:null};
+  const qids=QIDS(l);
+  const ans=qids.filter(id=>(S&&S.first&&S.first[id]!==undefined)||G.qstat[id]!==undefined);
+  const cor=qids.filter(id=>(S&&S.first&&S.first[id]!==undefined)?S.first[id]:G.qstat[id]);
+  const mastery=qids.length?Math.round(100*cor.length/qids.length):0;
+  const pct=t.last!=null?t.last:mastery;
+  return {runs:t.runs||0,pct,best:t.best,answered:ans.length,correct:cor.length,total:qids.length};
+}
+function topicTile(l,title,desc){
+  const st=topicInfo(l);
+  const right=st.runs>0
+    ?`<span>${st.runs} ${st.runs===1?'run':'runs'}${st.best!=null&&st.best!==st.pct?` · Best ${st.best}%`:''}</span>`
+    :`<span>${st.answered?`${st.correct}/${st.total} Qs · `:''}0 runs</span>`;
+  return `<button class="tile topic" data-go="L:${l}"><b>${title}</b><span>${desc}</span><div class="tmeta"><b class="${st.pct>=80?'hi':''}">${st.pct}%</b>${right}</div><div class="tbar"><i style="width:${st.pct}%"></i></div></button>`;
+}
 function home(){header();window.scrollTo(0,0);const nm=Object.keys(G.missed).filter(i=>STEPS[i]).length;
   const allQ=Object.values(STEPS).filter(s=>s.type==='q'),nDiff=allQ.filter(s=>s.diff).length,nOpen=allQ.filter(s=>s.isOpen).length;
   app.innerHTML=`<div class="card"><div class="heroBox1"></div><span class="chip">FH Technikum Wien · REST</span><h1>Respiration Technologies — Complete Exam Prep</h1>
@@ -1210,17 +1247,26 @@ function home(){header();window.scrollTo(0,0);const nm=Object.keys(G.missed).fil
   <button class="tile ${S?'':'main'}" data-go="full"><b>${S?'↻ New Full Course Run':'▶ Start Full Course'}</b><span>All 7 lectures + 10 simulators + all questions</span></button>
   <button class="tile" data-go="exam"><b>📝 Exam Mode (Topic Filter)</b><span>Choose topics, difficulty &amp; format</span></button>
   <button class="tile hard" data-go="hardexam"><b>🔥 Exam Mode (Difficult)</b><span>Topic filter · Difficult paragraph questions only (self-graded)</span></button>
-  <button class="tile" data-go="L:M1"><b>1 · Pulmonary Function Testing</b><span>Air, volumes, loops, GLI/ATS, 4 pneumotachometers</span></button>
-  <button class="tile" data-go="L:M2"><b>2 · Mechanical Ventilation</b><span>Type I/II, IPPV/INPV/HFV, Dräger V500, CoroVent</span></button>
-  <button class="tile" data-go="L:M3"><b>3 · Ventilation Modes &amp; P-V Loops</b><span>VC/PC-CMV, CPAP/PS, SIMV, BIPAP, VG, NIV, P-V</span></button>
-  <button class="tile" data-go="L:M4"><b>4 · Aerosol Production &amp; Delivery</b><span>Stk/v_s/D_B, 5 mechanisms, VDI 3491, pMDI/SMI/DPI/SVN</span></button>
-  <button class="tile" data-go="L:M5"><b>5 · Aerosol Measurements</b><span>PM, EN 481, masks, QA, impactor, OPC/OAS/TOF/CPC</span></button>
-  <button class="tile" data-go="L:M6"><b>6 · Lung Simulation &amp; xPULM</b><span>In vivo/vitro/ex vivo/silico, Weibel, CFD/PIV, xPULM</span></button>
-  <button class="tile" data-go="L:M7"><b>7 · Electrical Impedance Tomography</b><span>48 Hz belt, EILI/EELI, Costa/Scaramuzzo PEEP, perfusion</span></button>
+  ${topicTile('M1','1 · Pulmonary Function Testing','Air, volumes, loops, GLI/ATS, 4 pneumotachometers')}
+  ${topicTile('M2','2 · Mechanical Ventilation','Type I/II, IPPV/INPV/HFV, Dräger V500, CoroVent')}
+  ${topicTile('M3','3 · Ventilation Modes &amp; P-V Loops','VC/PC-CMV, CPAP/PS, SIMV, BIPAP, VG, NIV, P-V')}
+  ${topicTile('M4','4 · Aerosol Production &amp; Delivery','Stk/v_s/D_B, 5 mechanisms, VDI 3491, pMDI/SMI/DPI/SVN')}
+  ${topicTile('M5','5 · Aerosol Measurements','PM, EN 481, masks, QA, impactor, OPC/OAS/TOF/CPC')}
+  ${topicTile('M6','6 · Lung Simulation &amp; xPULM','In vivo/vitro/ex vivo/silico, Weibel, CFD/PIV, xPULM')}
+  ${topicTile('M7','7 · Electrical Impedance Tomography','48 Hz belt, EILI/EELI, Costa/Scaramuzzo PEEP, perfusion')}
   <button class="tile" data-go="lab"><b>🧪 Interactive Simulators Lab</b><span>Free-play all 10 animated respiratory simulators</span></button>
   ${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved questions</span></button>`:''}
-  <button class="tile" data-go="cheat"><b>📄 Master Cheat Sheet</b><span>Every formula, threshold &amp; table on one page</span></button></div></div>`;
-  wireTiles();hero($('.heroBox1',app))}
+  <button class="tile" data-go="cheat"><b>📄 Master Cheat Sheet</b><span>Every formula, threshold &amp; table on one page</span></button></div>
+  <div class="resetbar"><span class="mut" style="font-size:13.5px">Progress is saved automatically in this browser.</span><span id="rstWrap"><button class="btn ghost small" id="rstBtn">🗑 Reset all progress</button></span></div></div>`;
+  wireTiles();
+  const rw=$('#rstWrap',app);
+  const bindRst=()=>{$('#rstBtn',rw).onclick=()=>{
+    rw.innerHTML=`<span class="bad-t" style="font-size:13.5px;margin-right:6px">Reset runs, topic % &amp; mistakes to 0?</span><button class="btn red small" id="rstYes">Yes, reset all</button> <button class="btn ghost small" id="rstNo">Cancel</button>`;
+    $('#rstNo',rw).onclick=()=>{rw.innerHTML=`<button class="btn ghost small" id="rstBtn">🗑 Reset all progress</button>`;bindRst()};
+    $('#rstYes',rw).onclick=()=>{G={runs:0,missed:{},best:null,topics:{},qstat:{},cur:null};S=null;try{localStorage.removeItem(KEY)}catch(e){}save(G);home()};
+  }};
+  bindRst();
+  hero($('.heroBox1',app))}
 $('#homeBtn').onclick=home;$('#brand').onclick=home;
 setInterval(()=>{if(S)header()},30000);
 home();
