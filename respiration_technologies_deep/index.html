@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REST deep study guide</title>
+<meta name="claude:search" content="A study site for a respiration technologies exam, with a home page of topic tiles that open their own pages: pulmonary function testing, ventilators, ventilation modes, aerosols, aerosol measurement, lung simulation and electrical impedance tomography. Each topic page explains the concepts first and then asks calculations, open questions, multiple choice and sketch tasks. It also has an exam mode with a topic filter and a standard or difficult paper, and a master cheat sheet of every formula and threshold. Similar to a revision workbook with a self-graded mock exam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1613);--ink:light-dark(#10231f,#e4eee9);--mut:light-dark(#4c5e59,#9fb3ac);--g:#00463c;--g2:light-dark(#00463c,#7fe3c0);--gl:light-dark(#e6f5c8,#1c3a2c);--line:light-dark(#d9e3df,#25382f);--card:light-dark(#f6f9f7,#13211c);--co:#ff6f59;--ok:light-dark(#11795a,#5fd3a5);--bad:light-dark(#c0392b,#ff8f7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;line-height:1.12;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.btn{padding:0 16px}
+.btn.main{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.co{background:var(--co);color:#10231f;border-color:var(--co)}
+sub,sup{line-height:0}
+.scroll{overflow-x:auto}html{scroll-padding-top:70px}
+table.t{border-collapse:collapse;margin:10px 0;font-size:15px;width:100%}
+table.t td,table.t th{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+#top{position:sticky;top:0;z-index:9;background:var(--g);color:#fff}
+#top .wrap{display:flex;align-items:center;gap:12px;padding-top:9px;padding-bottom:9px}
+#brand{font-family:"Inter Tight";font-weight:700;font-size:18px;background:none;border:0;color:#fff;padding:0}
+#crumb{font-size:14px;color:#bfe0d4;margin-left:auto;text-align:right}
+#top .btn{background:#0b5a4d;border-color:#1d6f60;color:#fff;min-height:38px;flex:none}
+#brand{flex:none;white-space:nowrap}
+@media(max-width:620px){#brand{font-size:16px}#crumb{display:none}}
+
+/* home */
+.hero{background:var(--g);color:#fff;padding:26px 0 34px}
+.hero h1{font-size:clamp(28px,4.6vw,44px);max-width:18ch}
+.hero p{color:#d6ece3;max-width:70ch;margin:12px 0 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:#0b5a4d;border:1px solid #1d6f60;border-radius:10px;padding:6px 12px;font-size:14px}
+.stat b{color:#e6f5c8}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:22px 0 10px}
+.tile{display:block;text-align:left;padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.tile b{display:block;font-family:"Inter Tight";font-size:17px;margin-bottom:3px}
+.tile span{display:block;font-size:14.5px;color:var(--mut)}
+.tile.main{background:var(--g);border-color:var(--g);color:#fff}
+.tile.main span{color:#cfe6dc}
+.tile.hard{background:var(--gl)}
+.tmeta{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13.5px;color:var(--mut)}
+.tmeta b{display:inline;font-size:16px;color:var(--ink)}
+.tmeta b.hi{color:var(--ok)}
+.tbar{height:6px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--g2)}
+.sect{margin-top:26px}
+.sect h3{font-size:14px;letter-spacing:.04em;color:var(--mut);margin-bottom:8px}
+
+/* topic page */
+.page{padding:26px 0 60px}
+.page h2{font-size:clamp(26px,3.6vw,38px)}
+.lead{color:var(--mut);max-width:72ch;margin:8px 0 20px}
+.blk h3{font-size:20px;margin:28px 0 10px;display:flex;gap:10px;align-items:baseline}
+.blk h3 small{font:500 14px Inter;color:var(--mut)}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.lc h4{font-size:17px;margin-bottom:6px}
+.lc p,.lc ul{margin:7px 0}.lc ul{padding-left:20px}.lc li{margin:3px 0}
+.lc .link{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;font-size:15px;color:var(--mut)}
+.lc .link b{color:var(--ink)}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.q .t{font-weight:600}
+.q .tag{font-size:13px;color:var(--mut);margin-bottom:4px}
+.q textarea{width:100%;min-height:86px;margin-top:10px;font:16px/1.5 Inter;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts .m-ok[aria-pressed=true]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.acts .m-rev[aria-pressed=true]{background:var(--co);color:#10231f;border-color:var(--co)}
+.ans{display:none;margin-top:12px;background:var(--gl);border-radius:10px;padding:12px 14px}
+.q.open .ans{display:block}
+.ans ol,.ans ul{margin:6px 0;padding-left:22px}.ans p{margin:6px 0}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:left;padding:10px 14px}
+.opts button.right{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.opts button.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.opts .why{display:none;font-size:15px;color:var(--mut);margin-top:4px}
+.q.done .opts .why{display:block}
+.q.done .opts button{cursor:default}
+svg.fig{width:100%;max-width:560px;height:auto;display:block;margin:10px 0;color:var(--ink)}
+svg.fig text{font:13px Inter;fill:currentColor}
+.navrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* exam */
+.ex{max-width:780px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:10px 0}
+.pick button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.pick button{text-align:left;padding:9px 13px;font-size:15px}
+#bar2{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:14px 0}
+#bar2 i{display:block;height:100%;background:var(--co);width:0}
+.fb{border-radius:10px;padding:11px 14px;margin-top:12px;font-size:15.5px}
+.fb.ok{background:var(--gl)}
+.fb.no{background:light-dark(#fdecea,#3a201c)}
+.score{font:700 54px "Inter Tight";color:var(--g2);margin:6px 0}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer{padding:28px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<button id="brand">REST exam prep</button>
+<button class="btn" id="homeBtn">Home</button>
+<span id="crumb"></span>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">Built from the REST course material: the six lecture decks and EIT handout, the three assignments and the group lab report. Where a standard formula is added that the slides do not show (ARDSnet predicted body weight, BTPS correction), it is marked in the text. Progress is saved in this browser only.</div></footer>
+
+<script src="d1.js"></script>
+<script src="d1b.js"></script>
+<script src="d2.js"></script>
+<script src="d3.js"></script>
+<script src="d3b.js"></script>
+<script src="d4.js"></script>
+<script src="d5.js"></script>
+<script src="d6.js"></script>
+<script src="d7.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
