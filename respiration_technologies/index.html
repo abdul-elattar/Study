@@ -150,7 +150,7 @@ table.cmp th{background:#f1f4fa}
 <body>
 <header>
   <div class="hin">
-    <div class="brand" id="brand">Respiration Technologies<small>PFT · Ventilation · Modes · Aerosols · Lung Sim · EIT</small></div>
+    <div class="brand" id="brand">Respiration Technologies<small>PFT · Ventilation · Modes · Aerosols · Lung Sim · EIT · Labs · Synthesis</small></div>
     <div class="sp"></div>
     <div class="hstat" id="hstat"></div>
     <button class="btn ghost small" id="homeBtn">Home</button>
@@ -552,8 +552,8 @@ function hero(el){
 
 /* ============ STEPS REGISTRY ============ */
 const STEPS={};
-const LESSONS=['M1','M2','M3','M4','M5','M6','M7'];
-const ORDER={M1:[],M2:[],M3:[],M4:[],M5:[],M6:[],M7:[]};
+const LESSONS=['M1','M2','M3','M4','M5','M6','M7','M8','M9'];
+const ORDER={M1:[],M2:[],M3:[],M4:[],M5:[],M6:[],M7:[],M8:[],M9:[]};
 const LNAME={
   M1:'1 · Pulmonary Function Testing',
   M2:'2 · Mechanical Ventilation',
@@ -561,7 +561,9 @@ const LNAME={
   M4:'4 · Aerosol Production & Drug Delivery',
   M5:'5 · Aerosol Measurements',
   M6:'6 · Lung Simulation & xPULM',
-  M7:'7 · Electrical Impedance Tomography (EIT)'
+  M7:'7 · Electrical Impedance Tomography (EIT)',
+  M8:'8 · Laboratory Experiments & Assignments',
+  M9:'9 · Cross-Topic Synthesis'
 };
 function learn(id,lesson,title,html,widget){STEPS[id]={id,type:'learn',lesson,title,html,widget};ORDER[lesson].push(id)}
 function Q(id,lesson,topic,gen,opts={}){STEPS[id]={id,type:'q',lesson,topic,gen,diff:!!opts.diff,isOpen:!!opts.open};ORDER[lesson].push(id)}
@@ -1009,6 +1011,314 @@ Q('q_m7_perf','M7','EIT perfusion pathways',()=>mc('Compare the two technical pa
 Q('q_m7_open1','M7','EIT Clinical Case: PEEP Titration & Intubation',()=>openQ('Walk through (a) how EIT monitors a 2.9 kg neonate across sedation, mask ventilation, intubation, and successful ETT placement using EELI and regional images, and (b) how the Scaramuzzo/Costa decremental PEEP titration protocol finds personalized optimal PEEP (include preparations, ramp rate, step timing, formula, and crossing point).',['(a) Sedation/apnea & ineffective mask ventilation cause progressive EELI drop (loss of EELV). Effective 2-handed mask ventilation partially restores EELI. During laryngoscopy/intubation EELI plunges due to disconnection/derecruitment; once ETT is positioned, bilateral symmetric regional ΔZ & EELI recover (ruling out 1-lung intubation).','(b) Prep: turn off automated mattress, check signal stability, avoid fluid bolus/diuretics, stabilize hemodynamics. Increase PEEP max 4 cmH₂O/min, hold 2 min. Decremental steps of 2–3 cmH₂O for 30 s (10 breaths) each. Compute Compliance_pixel = ΔZ/(Pplat−PEEP) per step; optimal PEEP = crossing point where Overdistension (OD%) and Collapse (CL%) curves intersect.']),{diff:true,open:true});
 Q('q_m7_open2','M7','EIT Physics, Limitations & Perfusion Engineering',()=>openQ('Why is EIT classified as a functional imaging modality with high temporal resolution but low spatial resolution, and why does adding 64 electrodes instead of 16 not match CT resolution? Additionally, contrast the engineering requirements and patient eligibility of contrast-enhanced saline EIT vs cardiac-pulsatility EIT for detecting pulmonary embolism.',['EIT injects 3 mA @ 198 kHz at 48 Hz, tracking millisecond-by-millisecond impedance changes (EILI/EELI/cardiac action) with zero radiation. Unlike X-ray CT photons traveling straight lines, electrical currents diffuse in 3D across neighboring planes (so heart/adjacent slices interact), making inverse reconstruction ill-posed regardless of electrode count.','Perfusion: Hypertonic saline (10 mL 5–10% via central venous catheter + ≥8 s breath-hold) gives a clear first-pass impedance drop but restricts use to sedated/intubated patients. Cardiac pulsatility (ECG-gated, FDF, or PCA) isolates smaller blood-volume oscillations non-invasively in both conscious and mechanically ventilated patients.']),{diff:true,open:true});
 
+
+/* ==================== MODULE 8: LABORATORY EXPERIMENTS & ASSIGNMENTS ==================== */
+learn('L_m8_1','M8','Lab A: Nebuliser Characterisation (jet vs mesh)',`
+<p><b>Setup:</b> Palas <b>Promo 2000 OAS</b> with <b>Welas 2200</b> sensor and <b>LDD 100 dilution system</b>, sampling from the aerosol chamber. Nebulisers: <b>Beurer IH 58 Kids</b> (jet, compressed air) and <b>Beurer IH 57</b> (vibrating mesh). Three 45 s trials each, with a 1 min background recording before each generator.</p>
+<div class="two">
+  <div><h4>Jet nebuliser (IH 58 Kids)</h4>A compressor forces air through a narrow nozzle; the low-pressure zone (<b>Venturi effect</b>) draws liquid into the air jet, which breaks it into droplets. Needs compressed air and tubing; <b>low output efficiency</b>.</div>
+  <div><h4>Mesh nebuliser (IH 57)</h4>A vibrating membrane with funnel-shaped holes pumps liquid through and releases droplets, <b>with no driving air flow</b>. Silent, portable, short treatment time, minimal residual volume, higher output; more expensive, cannot nebulise viscous liquids.</div>
+</div>
+<h4>Results (mean of three trials)</h4>
+<table class="t"><tr><th>Nebuliser</th><th>Mean C<sub>n</sub> [P/cm³]</th><th>Background [P/cm³]</th><th>VMD [µm]</th><th>PM10 [mg/m³]</th><th>PM2.5 [mg/m³]</th></tr>
+<tr><td>IH 58 Kids (jet)</td><td>231.8</td><td>50.1</td><td>4.89</td><td>0.92</td><td>0.050</td></tr>
+<tr><td>IH 57 (mesh)</td><td>2,075.6</td><td>55.5</td><td>4.15</td><td>18.55</td><td>1.957</td></tr></table>
+<div class="key"><b>The headline numbers:</b> mesh produced <b>9.0×</b> the number concentration and <b>20.3×</b> the mass concentration, with <b>smaller</b> droplets (VMD 4.15 vs 4.89 µm) and a larger respirable fraction (<b>63.7% vs 44.3%</b> of mass below 5 µm). PM10 was ~100% of the measured mass for both, so both aerosols are fully <b>inhalable</b>. In number both are dominated by sub-micron particles, which carry under 1% of the mass.</div>
+<div class="trap"><b>Exam trap:</b> number and mass tell opposite stories. Sub-micron particles dominate the <b>count</b> but are almost irrelevant to the <b>mass</b> — so always say which distribution you mean (dC<sub>n</sub> vs dC<sub>m</sub>/dV).</div>
+${fig('aer_deposition.webp','Deposition by particle size — the basis for reading VMD and the respirable fraction')}`);
+
+Q('q_m8_jetmesh','M8','Lab A: generator principles',()=>mc('What physically drives droplet formation in the <b>jet</b> nebuliser used in Lab A?',[
+ 'Compressed air through a narrow nozzle creates a low-pressure zone (Venturi) that draws liquid into the jet',
+ 'A vibrating membrane with funnel-shaped holes pumps the liquid through',
+ 'A piezo crystal forms a standing wave on the liquid surface',
+ 'A rotating disc flings the liquid outwards'],
+ {explain:'Jet = compressor + nozzle + Venturi suction. The vibrating membrane is the <b>mesh</b> nebuliser (IH 57); the standing wave is an ultrasonic nebuliser.'}));
+
+Q('q_m8_bg','M8','Lab A: background correction',()=>{const raw=pick([232,240,250]),bg=pick([50,55,60]);
+ return num(`A jet-nebuliser trial reads <b>${raw} P/cm³</b> with a background of <b>${bg} P/cm³</b>. Give the background-corrected concentration.`,raw-bg,'P/cm³',{tol:.01,explain:`${raw} − ${bg} = <b>${raw-bg} P/cm³</b>. At these low concentrations the background is a large share of the reading (~${Math.round(100*bg/(raw-bg))}%), which is why a background was recorded before every generator.`})});
+
+Q('q_m8_ratio','M8','Lab A: comparing the two nebulisers',()=>{const mesh=pick([2000,2100,1800]),jet=pick([200,210,225]);
+ return num(`Mesh nebuliser: <b>${mesh} P/cm³</b>. Jet nebuliser: <b>${jet} P/cm³</b>. How many times higher is the mesh concentration? (one decimal)`,mesh/jet,'×',{tol:.1,explain:`${mesh}/${jet} ≈ <b>${fx(mesh/jet,1)}×</b>. In the lab the measured ratio was 9.0× in number and 20.3× in mass — the mass ratio is larger because the mesh aerosol also carried more volume per particle.`})});
+
+Q('q_m8_resp','M8','Lab A: respirable fraction',()=>mc('The mesh aerosol had 63.7% of its mass below 5 µm, the jet 44.3%. What does this mean clinically?',[
+ 'The mesh nebuliser delivers a larger share — and, with ~20× the mass output, a much larger absolute amount — to the lower airways',
+ 'The jet nebuliser delivers more drug to the alveoli because its droplets are larger',
+ 'Both deliver the same lung dose because PM10 is ~100% for both',
+ 'Neither aerosol is inhalable because the VMD is above 4 µm'],
+ {explain:'Mass below 5 µm is the respirable share. Above 5 µm deposits mainly by impaction in mouth, throat and upper airways; the mesh sends both a larger fraction and a far larger absolute mass to the lower airways.'}));
+
+Q('q_m8_open_lab_a','M8','Lab A: full discussion',()=>openQ('Compare the jet and mesh nebulisers from Lab A: operating principle, measured number and mass concentrations, VMD, inhalable and respirable fractions, and the expected deposition sites. Explain why the number distribution and the volumetric distribution give different impressions, and state one limitation of the measurement.',['Jet = compressor forces air through a narrow nozzle, Venturi low-pressure zone draws liquid in, needs compressed air + tubing, low output efficiency. Mesh = vibrating membrane with funnel-shaped holes, no driving airflow, silent/portable, short treatment time, minimal residual volume, higher output, more expensive, not for viscous liquids.','Numbers: jet 231.8 P/cm³ (bg 50.1), mesh 2,075.6 P/cm³ (bg 55.5) → 9.0× in number; mass 0.92 vs 18.55 mg/m³ PM10 → 20.3×. VMD 4.89 (jet) vs 4.15 µm (mesh).','Both volumetric distributions between ~1 and 10 µm. PM10 ≈ 100% of mass for both → fully inhalable; PM2.5 5.5% (jet) vs 10.5% (mesh); PM1 <1% both. Respirable (mass <5 µm) 44.3% vs 63.7%.','Deposition: >5 µm impaction in mouth/throat/upper airways (so 55.7% of jet mass), <5 µm reaches lower airways where sedimentation and diffusion dominate.','Number vs volume: sub-micron particles dominate the count but carry <1% of the mass, so dCn suggests a fine aerosol while dCm/dV shows the dose is carried by 1–10 µm droplets.','Limitations: mesh trial 2 ran 15 s too long and gave the highest value; jet trials were more repeatable than mesh; only three 45 s trials each; optical sizing depends on refractive index; dilution needed to avoid coincidence.'],
+ {explain:'Marks come from: principles, both distributions with numbers, inhalable vs respirable, deposition site by size, and a stated limitation.'}),{diff:true,open:true});
+
+learn('L_m8_2','M8','Lab B: Personal Protective Equipment (mask testing)',`
+<p><b>Setup:</b> Palas Promo 2000 OAS at the sampling port of a <b>3D-printed upper airway model</b>; a calibration syringe connected to the bottom of the model through a filter and a <b>Sensirion SFM3300D</b> flow sensor simulated inhalation. Sprays: <b>Balea MEN Fresh</b> (pressurised can) and <b>Balea Sensitive</b> (pump spray).</p>
+<div class="bigf">Inhaled particles = (peak C<sub>n</sub> − background) × inhaled volume</div>
+<table class="t"><tr><th>Scenario</th><th>Peak C<sub>n</sub> [P/cm³]</th><th>Inhaled volume [mL]</th><th>Inhaled particles</th><th>VMD [µm]</th></tr>
+<tr><td>MEN Fresh — no mask</td><td>756,253</td><td>1,006</td><td>7.61 × 10⁸</td><td>4.39</td></tr>
+<tr><td>MEN Fresh — surgical</td><td>414,212</td><td>981</td><td>4.06 × 10⁸</td><td>3.29</td></tr>
+<tr><td>Sensitive — no mask</td><td>2,350</td><td>940</td><td>1.66 × 10⁶</td><td>3.67</td></tr>
+<tr><td>Sensitive — FFP2</td><td>942</td><td>919</td><td>3.25 × 10⁵</td><td>3.23</td></tr></table>
+<div class="key"><b>Surgical mask:</b> inhaled particles −46.6%, peak C<sub>n</sub> −45.2%, mean dV −66.1%, VMD 4.39 → 3.29 µm. <b>Larger droplets were removed preferentially</b> while sub-micron particles still reached the airway model. <b>FFP2:</b> nothing distinguishable from background passed — but the pump spray produced only a small signal even unmasked (peak 2,350 vs background range 255–1,463), <b>so its efficiency could not be quantified</b>.</div>
+<div class="trap"><b>Exam trap — the honest conclusion:</b> the two masks were tested with <b>different sprays</b>, so they <b>cannot be compared directly</b>. The pressurised can produced ~322× the peak concentration of the pump spray.</div>
+<h4>Standards behind the result</h4>
+<p><b>EN 14683 (surgical):</b> filtration tested at about 3 µm, <b>no requirement at 0.1 µm and no inward-leakage requirement</b> — it protects others. <b>EN 149 (FFP2):</b> ≥94% at <b>0.3 µm</b> with <b>≤8% total inward leakage</b>, tested on the whole mask — it protects the wearer.</p>
+${fig('meas_masks.webp','Mask standards and filtration requirements')}
+<p><b>Simulated inhalation:</b> the syringe pulls lasted 0.54–1.09 s with peak flows of 77.6–148.9 L/min and volumes of 919–1,006 mL. The protocol specified a 500 mL syringe over 2 s (mean flow 15 L/min), so the pulls were <b>faster and about twice the intended volume</b>. Higher flow raises impaction in the model and leakage around the mask.</p>`);
+
+Q('q_m8_mask_red','M8','Lab B: mask reduction math',()=>{const a=pick([760,756,800]),b=pick([406,410,400]);
+ return num(`Inhaled particles fell from <b>${a} × 10⁶</b> (no mask) to <b>${b} × 10⁶</b> (surgical mask). Give the reduction in <b>%</b>.`,100*(a-b)/a,'%',{tol:1.5,explain:`(${a} − ${b})/${a} × 100 ≈ <b>${fx(100*(a-b)/a,1)}%</b>. The lab measured 46.6% — far below the ≥94% an FFP2 must achieve at 0.3 µm, which is expected for a surgical mask.`})});
+
+Q('q_m8_mask_why','M8','Lab B: why the VMD shifted',()=>mc('With the surgical mask the VMD fell from 4.39 to 3.29 µm. Why?',[
+ 'Larger droplets are removed preferentially by impaction and interception, so the surviving aerosol is finer',
+ 'The mask makes the droplets evaporate and shrink',
+ 'The mask charges the droplets so they repel each other',
+ 'The flow sensor under-reads when a mask is fitted'],
+ {explain:'Filter media capture large particles by impaction/interception and the smallest by diffusion; the surviving aerosol is shifted towards the most-penetrating size, so the median diameter falls. Mean dV fell 66.1% — the mass removed was mostly in the big droplets.'}));
+
+Q('q_m8_std','M8','Lab B: standards',()=>so('Match each requirement to the correct mask standard.',shuffle([['≥94% filtration at 0.3 µm',1],['≤8% total inward leakage, tested on the whole mask',1],['Filtration tested at about 3 µm',0],['No inward-leakage requirement at all',0]]),['EN 14683 (surgical)','EN 149 (FFP2)'],
+ {explain:'EN 149 (FFP2) protects the wearer: 0.3 µm (the most-penetrating size) and a leakage limit. EN 14683 (surgical) protects others: ~3 µm bacterial filtration, no leakage requirement.'}));
+
+Q('q_m8_open_lab_b','M8','Lab B: critical evaluation',()=>openQ('Evaluate the PPE experiment: what was measured, what the surgical mask and FFP2 results were, what the standards require of each mask, and why the experiment does <b>not</b> allow you to conclude that the FFP2 outperformed the surgical mask. Include the effect of the simulated inhalation technique.',['Measured: peak Cn at the sampling port of a 3D-printed upper airway model with syringe-simulated inhalation (Sensirion SFM3300D flow sensor); inhaled particles = (peak Cn − background) × inhaled volume.','Surgical mask with the pressurised can: peak Cn −45.2%, inhaled particles 7.61×10⁸ → 4.06×10⁸ (−46.6%), mean dV −66.1%, VMD 4.39 → 3.29 µm; large droplets preferentially removed, sub-micron particles passed.','FFP2 with the pump spray: 1.66×10⁶ → 3.25×10⁵, no signal distinguishable from background — but the unmasked pump spray peak (2,350 P/cm³) was already close to the background range (255–1,463), so efficiency could not be quantified.','Standards: EN 14683 tests ~3 µm, no 0.1 µm requirement, no inward leakage requirement (source control); EN 149 requires ≥94% at 0.3 µm and ≤8% total inward leakage on the whole mask (wearer protection).','Why no comparison: the two masks were tested with different sprays — the pressurised can produced ~322× the peak concentration of the pump spray and a larger VMD (4.39 vs 3.67 µm) — so filtration performance and challenge aerosol are confounded.','Inhalation technique: pulls were 0.54–1.09 s at 77.6–148.9 L/min and 919–1,006 mL, versus the specified 500 mL over 2 s (15 L/min); higher flows increase impaction in the model and leakage around the mask, and a manual pull is a single short inspiration that varies between trials.'],
+ {explain:'The examinable skill here is stating what the data does <i>not</i> support, with the confound named.'}),{diff:true,open:true});
+
+learn('L_m8_3','M8','Lab C: Air Quality Characterisation (CPC walk)',`
+<p><b>Instrument:</b> TSI <b>CPC 3007</b> — size range <b>10 nm to &gt;1 µm</b>, measuring range <b>0–100,000 P/cm³</b>, accuracy <b>±20%</b>, log mode 1 s. Position from phone GPS (phyphox, ~3 m accuracy outdoors, unusable indoors and underground). 17 locations over a 49 min walk.</p>
+<h4>Selected results</h4>
+<table class="t"><tr><th>Location</th><th>Median ± SD [P/cm³]</th><th>Note</th></tr>
+<tr><td>Building B, 3rd floor</td><td>3,520 ± 117</td><td>lowest on campus</td></tr>
+<tr><td>Cafeteria</td><td>7,737 ± 104</td><td>below the walk median despite food smell</td></tr>
+<tr><td>Underground parking</td><td>16,708 ± 346</td><td>no car moving — old exhaust, little ventilation</td></tr>
+<tr><td>A Aula</td><td>21,347 ± 444</td><td>highest median</td></tr>
+<tr><td>Smoking area</td><td>17,837 ± 72,677</td><td>max <b>305,281</b> — above instrument range</td></tr></table>
+<div class="key"><b>Walk median 12,232 P/cm³.</b> WHO calls &gt;10,000 P/cm³ (24 h mean) or &gt;20,000 P/cm³ (1 h mean) high; 71% of values were above 10,000 and 6% above 20,000. The walk lasted 49 min, so it <b>cannot be compared directly</b> with a 24 h value.</div>
+<div class="trap"><b>Three data-quality points the examiner can ask about:</b> ① the CPC clock was <b>3 min 55 s ahead</b> of the phone and had to be aligned; ② <b>33 drop-outs</b> to ~0 P/cm³ (506 of 2,939 samples, 17%) were removed as non-physical; ③ the smoking-area peak of 305,281 P/cm³ is <b>above the 100,000 P/cm³ range</b>, so it is not quantitative.</div>
+<p><b>Exposure vs time:</b> the smoking area was only <b>1.8% of the time</b> but <b>8.4% of total exposure</b> — short, strong sources dominate the dose.</p>`);
+
+Q('q_m8_cpc_range','M8','Lab C: instrument limits',()=>mc('The CPC displayed 305,281 P/cm³ in the smoking area. How should this be reported?',[
+ 'As exceeding the instrument range (>100,000 P/cm³) — it is not a quantitative value',
+ 'As 305,281 ± 20%, since that is the stated accuracy',
+ 'As 100,000 P/cm³ exactly, because the instrument saturates there',
+ 'As invalid data that must be deleted like the drop-outs'],
+ {explain:'The CPC 3007 range is 0–100,000 P/cm³. Readings above it are real events but not quantitative. The ±20% accuracy only applies inside the range; the drop-outs to ~0 were a different problem (non-physical, removed).'}));
+
+Q('q_m8_cpc_acc','M8','Lab C: accuracy and significance',()=>{const v=pick([10,12,15]);
+ return num(`The CPC is accurate to <b>±20%</b>. For a reading of <b>${v} thousand P/cm³</b>, how large is the uncertainty, in <b>thousands</b> of P/cm³?`,v*0.2,'thousand P/cm³',{tol:.1,explain:`0.2 × ${v} = <b>${fx(v*0.2,1)} thousand P/cm³</b>, so the true value lies between ${fx(v*0.8,1)} and ${fx(v*1.2,1)} thousand. Two locations differing by less than about 20% cannot be meaningfully ranked.`})});
+
+Q('q_m8_exposure','M8','Lab C: exposure vs time',()=>mc('The smoking area was 1.8% of the walk time but 8.4% of total exposure. What is the general lesson?',[
+ 'Short, high-concentration sources contribute a disproportionate share of the inhaled dose',
+ 'Exposure is proportional to time spent, so the two percentages should match',
+ 'The CPC over-reads in outdoor air',
+ 'Exposure is dominated by the locations where you spend the most time'],
+ {explain:'Exposure is the sum of concentration over time, so a brief stay at 10× the median outweighs long stays at the median. This is why peak sources (smoking, cooking, traffic) matter for dose.'}));
+
+Q('q_m8_open_lab_c','M8','Lab C: interpretation & limitations',()=>openQ('Interpret the air-quality walk: what instrument was used and what are its limits, how do the measured locations compare with WHO guidance, what explains the highest and lowest locations, and what data-quality corrections were necessary before analysis?',['Instrument: TSI CPC 3007, 10 nm to >1 µm, 0–100,000 P/cm³, ±20%, 1 s logging; counts all particles above 10 nm, not only ultrafine. WHO: >10,000 P/cm³ (24 h) or >20,000 P/cm³ (1 h) is high; walk median 12,232 P/cm³ with 71% of values >10,000 and 6% >20,000, but a 49 min walk cannot be compared directly with a 24 h mean; 10,000–20,000 is common in European cities in winter, traffic being the main source.','Highest: A Aula 21,347 (open entrance, coffee and snacks), smoking area 17,837 with peaks 100,000–305,000 (smoking is among the strongest ultrafine sources), underground parking 16,708 (old exhaust, little ventilation, even with no car moving).','Lowest: building B ~3,500 (buildings keep out part of the outdoor particles) despite many people present. Cafeteria/kitchen were below the median despite food smell — extraction may have worked or little was cooked.','Corrections: CPC clock was 3 min 55 s ahead of the phone (aligned using noted display values, agreeing within 4%); 33 drop-outs to ~0 P/cm³ lasting 4–33 s (506 of 2,939 samples, 17%) removed as non-physical since no location was below 3,500; peaks above 100,000 flagged as out of range; GPS unusable indoors/underground so those points were placed at the nearest fix (80% of valid samples mapped). Limitation: each location measured once for about a minute.'],
+ {explain:'Full marks need the instrument limits, the WHO comparison <i>with its caveat</i>, physical explanations per location, and the three data corrections.'}),{diff:true,open:true});
+
+learn('L_m8_4','M8','Lab D: Electromechanical Lung Simulation & Airway Mechanics',`
+<h4>Part 1 — breathing simulator (negative pressure)</h4>
+<p>Flow settings 20/40/60 L/min at 12 and 15 breaths/min, with optional resistors Rp50 and Rp200.</p>
+<table class="t"><tr><th>Setting</th><th>P mean ± SD [mbar]</th><th>P min [mbar]</th></tr>
+<tr><td>20 L/min, 12 bpm</td><td>−4.11 ± 3.17</td><td>−8.69</td></tr>
+<tr><td>60 L/min, 12 bpm</td><td>−10.46 ± 8.19</td><td>−22.64</td></tr>
+<tr><td>60 L/min, 12 bpm + Rp50</td><td>−14.30 ± 9.66</td><td>−28.10</td></tr>
+<tr><td>60 L/min, 12 bpm + Rp200</td><td>−15.32 ± 11.04</td><td>−31.00</td></tr></table>
+<div class="key">Rates of 12 and 15 bpm are inside the normal adult resting range (12–20). But real alveolar pressure swings only about <b>±1 mmHg (±1.3 mbar)</b>, while the simulator reached −8.7 to −22.6 mbar — the simulator measures a pressure difference <b>inside the apparatus</b>, not alveolar pressure. Adding resistance drove the minimum from −22.64 → −28.10 → −31.00 mbar: <b>the same flow through a larger resistance needs a larger pressure difference</b> — the mechanism of COPD.</div>
+
+<h4>Part 2 — Bellavista 1000 with SmartLung 2000</h4>
+<p>Fixed settings: V<sub>T</sub> = 1000 mL, f = 12 bpm, T<sub>insp</sub> = 1.5 s (I:E 1:2.3), PEEP = 5 cmH₂O, R set = 5 mbar/L/s; PCMV P<sub>insp</sub> = 17 cmH₂O.</p>
+<table class="t"><tr><th>C set [mL/mbar]</th><th>C measured VCMV</th><th>C measured PCMV</th><th>V<sub>T</sub> VCMV [L]</th><th>P peak VCMV [hPa]</th></tr>
+<tr><td>25</td><td>19.4</td><td>20.4</td><td>0.25</td><td>19.6</td></tr>
+<tr><td>60</td><td>45.2</td><td>46.9</td><td>0.56</td><td>18.0</td></tr>
+<tr><td>75</td><td>131.5</td><td>145.3</td><td>1.03</td><td>17.7</td></tr></table>
+<div class="trap"><b>The key finding:</b> VCMV did <b>not</b> behave like volume control. The Bellavista applies <b>PLV (pressure-limited ventilation)</b>, capping pressure 5 mbar below the upper P<sub>peak</sub> alarm (~22 mbar). A true VCMV at V<sub>T</sub> = 1 L would have needed P<sub>peak</sub> = PEEP + R·V̇ + V<sub>T</sub>/C ≈ <b>50 / 28 / 25 hPa</b> for C = 25 / 60 / 75. So VCMV showed a rectangular pressure curve, decelerating flow and C-dependent V<sub>T</sub> — i.e. it behaved like PCMV.</div>
+<div class="bigf">τ = R · C &nbsp;&nbsp;·&nbsp;&nbsp; P<sub>peak</sub> = PEEP + R·V̇ + V<sub>T</sub>/C</div>
+<p><b>Time constant:</b> τ rose from <b>0.17 s</b> (C = 25) to <b>0.77 s</b> (C = 75). At C = 25 the lung filled in ≈0.3 s (volume plateau); at C = 75 it was still filling at the end of T<sub>insp</sub> (≈2τ). That also explains the 35% higher PCMV peak flow at C = 75: alveolar pressure rises more slowly, so the gradient across R stays larger.</p>
+<p><b>Why measured ≠ set:</b> C measured was 18–25% <b>below</b> the set value at C = 25 and 60, but 75–94% <b>above</b> it at C = 75. Reasons: no end-inspiratory hold (so C<sub>stat</sub> was estimated from dynamic data), a leak of 4–16%, the simulator's nominal and volume-dependent mechanical compliance, and incomplete equilibration at C = 75. R<sub>insp</sub> measured 6.9–10.3 vs 5 set, because the ventilator measures the whole flow path (tubing, Y-piece, flow sensor); R<sub>exp</sub> (15.7–18.6) was about twice R<sub>insp</sub> because of the expiratory limb and valve.</p>
+${fig('modes_curves.webp','VCMV vs PCMV waveform shapes — what the Bellavista should have shown in each mode')}`,W.modes);
+
+Q('q_m8_tau','M8','Lab D: time constant',()=>{const c=pick([25,50,60,75]),r=pick([5,10]);const tau=r*c/1000;
+ return num(`SmartLung with C = ${c} mL/mbar and R = ${r} mbar/L/s. Calculate the time constant τ. (τ = R·C, with C in L/mbar)`,tau,'s',{tol:.02,explain:`C = ${c} mL/mbar = ${c/1000} L/mbar. τ = ${r} × ${c/1000} = <b>${fx(tau,2)} s</b>. Filling is ~63% complete after 1τ and ~95% after 3τ, so T<sub>insp</sub> must be at least 3τ = ${fx(3*tau,2)} s for the lung to equilibrate.`})});
+
+Q('q_m8_ppeak','M8','Lab D: what VCMV should have produced',()=>{const c=pick([25,50]),vt=1.0,peep=5,rv=6;const el=vt*1000/c;const p=peep+rv+el;
+ return num(`A true VCMV breath: V<sub>T</sub> = 1.0 L, C = ${c} mL/mbar, PEEP = 5 cmH₂O, resistive drop R·V̇ ≈ 6 cmH₂O. Calculate the required P<sub>peak</sub>.`,p,'cmH₂O',{tol:.5,explain:`Elastic part = V<sub>T</sub>/C = 1000/${c} = ${el} cmH₂O. P<sub>peak</sub> = PEEP + R·V̇ + V<sub>T</sub>/C = 5 + 6 + ${el} = <b>${p} cmH₂O</b>. The Bellavista capped at ~17 hPa because of PLV, which is why the measured VCMV behaved like PCMV. Note ${p} cmH₂O is ${p>30?'well above':'near'} the protective plateau limit of 30.`})});
+
+Q('q_m8_plv','M8','Lab D: why VCMV looked like PCMV',()=>mc('In the lab, volume-controlled breaths showed a rectangular pressure curve and a V<sub>T</sub> that depended on compliance. Why?',[
+ 'The Bellavista applied pressure-limited ventilation (PLV), capping pressure 5 mbar below a low P<sub>peak</sub> alarm limit, so the set V<sub>T</sub> could never be delivered',
+ 'The SmartLung resistor was set too high',
+ 'Volume control always produces a rectangular pressure waveform',
+ 'The flow sensor was uncalibrated'],
+ {explain:'PLV limited pressure to ≈17 cmH₂O while 1 L needed 25–50 cmH₂O. Once pressure is the limiting variable, the breath is pressure-controlled in everything but name: square pressure, decelerating flow, V<sub>T</sub> set by compliance.'}));
+
+Q('q_m8_rmeas','M8','Lab D: measured vs set resistance',()=>mc('Measured R<sub>insp</sub> was 6.9–10.3 mbar/L/s against a set 5, and R<sub>exp</sub> was about twice R<sub>insp</sub>. Why?',[
+ 'The ventilator measures the whole flow path (tubing, Y-piece, flow sensor), and the expiratory limb adds the expiratory valve',
+ 'The SmartLung resistor was faulty',
+ 'Expiratory flow is always turbulent and inspiratory flow always laminar',
+ 'The ventilator measures R at a different temperature'],
+ {explain:'The ventilator cannot isolate the simulator resistor. Resistances in series add, and the expiratory valve is a large one. The SmartLung resistors are also flow-dependent (R = K·V̇), which is why R<sub>insp</sub> rose as peak flow rose with compliance.'}));
+
+Q('q_m8_open_lab_d','M8','Lab D: mechanics, modes and measurement error',()=>openQ('Using the Bellavista/SmartLung experiment: (a) explain how compliance changed V<sub>T</sub>, peak pressure and peak flow in each mode and why; (b) explain, with the time constant, why the C = 75 setting behaved differently from C = 25; and (c) give four reasons why the measured compliance and resistance differed from the set values.',['(a) Tripling C (25→75) raised VT about fourfold (0.25→1.03 L VCMV, +310%; 0.27→1.07 L PCMV, +295%) at an unchanged driving pressure of ≈12 cmH₂O, so volume was determined by C.','Peak pressure stayed nearly constant (PCMV 16.7 hPa; VCMV 17.7–19.6) because PLV capped it. Peak flow was 59–64 L/min in VCMV with no trend, and rose 48→65 L/min in PCMV.','In true VCMV, VT and flow are set and pressure is dependent (a stiffer lung → higher Ppeak, guaranteed VT); in PCMV pressure is set and a stiffer lung or higher R reduces VT while flow decelerates.','(b) τ = R·C rose from 0.17 s (C = 25) to 0.77 s (C = 75). With Tinsp = 1.5 s, C = 25 is ~9τ so the lung filled within ≈0.3 s and reached a volume plateau; C = 75 is only ≈2τ, so it was still filling at end-inspiration (~86% of the final volume).','The longer τ also explains the 35% higher PCMV peak flow at C = 75: alveolar pressure rises more slowly so the pressure gradient across R stays larger.','(c) Measured C was 18–25% below set at C = 25 and 60 but 75–94% above at C = 75 because: no end-inspiratory hold, so Cstat was estimated from dynamic data; a leak of 4–16%; the simulator compliance is nominal and volume-dependent; and the lung was not equilibrated at C = 75.','R measured high because the ventilator measures the entire flow path (tubing, Y-piece, sensor), not just the resistor; Rexp ≈ 2× Rinsp due to the expiratory limb and valve; and the SmartLung resistors are flow-dependent (R = K·V̇), so Rinsp rose with peak flow.'],
+ {explain:'This is the single richest open question in the course material — mode behaviour, time constant and measurement validity in one.'}),{diff:true,open:true});
+
+learn('L_m8_5','M8','Lab E: Neonatal HFO & Forced Oscillation Technique',`
+<p><b>Setup:</b> two neonatal test lungs (Model A, Model B) on a <b>Fabian HFO</b> ventilator. HFO at <b>20 Hz</b>, amplitude 10 cmH₂O, I:E 1:2, flow 8 L/min. Mean oscillation pressure P<sub>mitt</sub> raised 5 → 30 cmH₂O in 5 cmH₂O steps and back down (11 steps), recording tidal volume and <b>respiratory reactance X<sub>rs</sub></b> at each step.</p>
+<table class="t"><tr><th>P<sub>mitt</sub> [cmH₂O]</th><th>A: V<sub>t</sub> [mL]</th><th>A: X<sub>rs</sub> [mbar·s/L]</th><th>B: V<sub>t</sub> [mL]</th><th>B: X<sub>rs</sub> [mbar·s/L]</th></tr>
+<tr><td>5 (up)</td><td>3.4</td><td>−17.0</td><td>1.5</td><td>−18.0</td></tr>
+<tr><td>15 (up)</td><td>3.5</td><td>−18.0</td><td>1.5</td><td>−27.5</td></tr>
+<tr><td>30 (peak)</td><td>2.6</td><td>−27.0</td><td>1.4</td><td>−40.0</td></tr>
+<tr><td>15 (down)</td><td>3.4</td><td>−18.0</td><td>1.4</td><td>−28.5</td></tr>
+<tr><td>5 (down)</td><td>3.4</td><td>−15.0</td><td>1.5</td><td>−18.0</td></tr></table>
+<div class="key"><b>X<sub>rs</sub> is the out-of-phase component of respiratory impedance</b>, reflecting elastic and inertial properties. At low frequency <b>elastance dominates, so a more negative X<sub>rs</sub> means a stiffer system</b>. In HFOV, X<sub>rs</sub> rises with recruitment and falls with overdistension, so <b>its maximum during a pressure trial marks the optimal mean airway pressure</b>. Comparing inflation with deflation at equal pressure shows whether the lung is <b>recruitable</b>.</div>
+<div class="trap"><b>What the data showed:</b> Model B had less than half the tidal volume of Model A and a more negative X<sub>rs</sub> at every step — <b>B is the stiffer system</b>. Inflation and deflation values were almost identical (at 25 cmH₂O: −24 vs −25 for A, −36 vs −37 for B), so <b>neither model showed hysteresis</b>: both behave like stiff, <b>non-recruitable</b> systems, unlike a real surfactant-deficient lung where ~87.5% of extremely preterm infants show hysteresis.</div>`);
+
+Q('q_m8_xrs','M8','Lab E: reading reactance',()=>mc('At every pressure step Model B showed a more negative X<sub>rs</sub> than Model A. What does that mean?',[
+ 'Model B is stiffer (higher elastance), which is confirmed by its smaller tidal volume at the same driving pressure',
+ 'Model B has a higher airway resistance',
+ 'Model B is more compliant and therefore easier to ventilate',
+ 'Model B has more gas inertia in its airways'],
+ {explain:'At low frequency reactance is dominated by elastance, so more negative = stiffer. Vt confirms it: 1.3–1.5 mL (B) versus 2.6–3.5 mL (A) at the same amplitude. Resistance is the in-phase component; inertance dominates only at high frequencies.'}));
+
+Q('q_m8_hyst','M8','Lab E: hysteresis and recruitability',()=>mc('Inflation and deflation X<sub>rs</sub> values were nearly identical at each pressure. What does the absence of hysteresis indicate?',[
+ 'The models behave as stiff, non-recruitable systems — a recruitable surfactant-deficient lung would show hysteresis and derecruitment at low pressure',
+ 'The measurement was invalid, because hysteresis always occurs',
+ 'The lungs were already fully recruited at the lowest pressure',
+ 'Reactance is independent of pressure in healthy lungs'],
+ {explain:'Hysteresis means the lung follows a different path on deflation because units opened during inflation stay open. Mechanical test lungs have no recruitable units, so both limbs coincide. Both models <i>did</i> show a pressure-dependent fall in Xrs — that is overdistension, not recruitment.'}));
+
+Q('q_m8_hfo_vt','M8','Lab E: HFOV tidal volume vs dead space',()=>{const kg=pick([1,2,3]);const vt=1.5*kg,vd=2*kg;
+ return num(`A ${kg} kg neonate on HFOV at 15 Hz receives V<sub>T</sub> = 1.5 mL/kg. Give the tidal volume in mL.`,vt,'mL',{tol:.01,explain:`1.5 × ${kg} = <b>${vt} mL</b>, against an anatomical dead space of about 2 mL/kg = ${vd} mL. V<sub>T</sub> is <b>below</b> the dead space, so conventional alveolar ventilation (V<sub>T</sub> − V<sub>D</sub>)·f would be negative — HFOV exchanges gas by augmented dispersion, pendelluft and asymmetric velocity profiles instead.`})});
+
+Q('q_m8_open_lab_e','M8','Lab E: FOT-guided pressure titration',()=>openQ('Explain what respiratory reactance measures, how a stepwise P<sub>mitt</sub> trial with FOT can identify the optimal mean airway pressure during HFOV, and what the two lung models in the lab showed. Why can the lab results not be compared quantitatively with published infant data?',['Xrs is the out-of-phase (imaginary) component of respiratory impedance, reflecting elastic (elastance) and inertial properties; at the low frequencies used, elastance dominates, so a more negative Xrs indicates a stiffer, less compliant system.','In HFOV small tidal volumes are superimposed on a constant distending pressure that sets lung volume; Xrs improves (rises) with recruitment and worsens (falls) with overdistension, so the maximum of Xrs during a stepwise pressure trial marks the optimal mean airway pressure, and the inflation-versus-deflation comparison at equal pressure reveals recruitability.','Lab results: both models showed Vt and Xrs falling as Pmitt rose (A: 3.4 → 2.6 mL, −17 → −27 mbar·s/L; B: 1.5 → 1.3–1.4 mL, −18 → −40), i.e. progressive overdistension with no optimum below 30 cmH₂O.','Model A had more than double the tidal volume of B and a less negative Xrs at every step, so A is more compliant. Inflation and deflation were nearly identical (25 cmH₂O: −24 vs −25 for A; −36 vs −37 for B), with deflation slightly more negative — the opposite of recruitment — so both are stiff, non-recruitable mechanical systems with neither hysteresis nor low-pressure derecruitment.','Comparison limits: published spontaneously breathing infant data (preterm more negative than term, RDS lower than preterm without RDS) were obtained at other frequencies and without a pressure manoeuvre, and the extremely preterm HFOV data showing hysteresis in 87.5% were measured at 10 Hz versus 20 Hz here, so only the qualitative link (stiffer lung → more negative Xrs) transfers.'],
+ {explain:'Note the honest conclusion: no optimum was found because these are rigid models — the method is demonstrated, not the physiology.'}),{diff:true,open:true});
+
+learn('L_m8_6','M8','Assignments: GLI spirometry, ventilator design & the ARDS case',`
+<h4>Assignment 1 — GLI spirometry (worked patient)</h4>
+<p>Southeast Asian male, 55 years, 173 cm. FVC 2.85 L, FEV₁ 2.35 L.</p>
+<div class="bigf">M = exp(a₀ + a₁·ln(Height) + a₂·ln(Age) + a₃·AfrAm + a₄·NEAsia + a₅·SEAsia + M<sub>spline</sub>)</div>
+<table class="t"><tr><th>Parameter</th><th>FVC</th><th>FEV₁</th></tr>
+<tr><td>Predicted (M)</td><td>4.02 L</td><td>3.25 L</td></tr>
+<tr><td>% predicted</td><td>70.9%</td><td>72.3%</td></tr>
+<tr><td>Tiffeneau index</td><td colspan="2">2.35/2.85 = <b>82.5%</b> — normal, so <b>not</b> obstructive</td></tr></table>
+<div class="key"><b>Interpretation:</b> a preserved FEV₁/FVC with both volumes reduced and below their lower limits points to a <b>restrictive pattern</b> — which spirometry alone cannot confirm, because TLC needs plethysmography.</div>
+<div class="bigf">z = [(measured/M)<sup>L</sup> − 1] / (L·S) &nbsp;&nbsp;·&nbsp;&nbsp; LLN = M·(1 − 1.645·L·S)<sup>1/L</sup></div>
+${fig('pft_gli_zscore.webp','GLI z-score and LLN: why % predicted is age-biased')}
+
+<h4>Assignment 2 — ventilator design & RMVs</h4>
+<p>Choose real components for the yellow-marked parts of the V500 pneumatic schematic (safety valve, expiratory flow sensor, O₂ sensor, CO₂ sensor), with measuring range, accuracy and cost, justified against adult requirements: V<sub>T</sub>, rate, pressure range, flow, ETT sizes, NIV mask sizes, PEEP, and O₂/CO₂ values. Second part: rapidly manufactured ventilators (RMVs) in an epidemic.</p>
+<div class="trap"><b>Design sanity rule:</b> a component's range must bracket the clinical range with headroom, and its medium must match (gas, not liquid). An adult flow sensor needs roughly ±250 slm; a barometric sensor for BTPS conversion about 10–1200 mbar; a safety valve opens within a few tens of cmH₂O, not at bar-level pressures.</div>
+${fig('mv_drager_v500.webp','Dräger Infinity V500 pneumatic schematic — the components to specify')}
+
+<h4>Assignment 3 — waveforms, capnograms, ARDS</h4>
+<p>Sketch and compare VCV and PCV waveforms; interpret three capnograms; manage an ARDS case.</p>
+<table class="t"><tr><th>Capnogram</th><th>Reading</th><th>Causes</th></tr>
+<tr><td>Sudden drop to ~0, waveform lost</td><td>no CO₂ reaching the sensor</td><td>disconnection, extubation or tube misplacement, obstruction, apnoea, sampling-line fault</td></tr>
+<tr><td>Normal shape, etCO₂ rising to 60</td><td>true CO₂ rise</td><td>hypoventilation, or increased production (fever, sepsis, shivering)</td></tr>
+<tr><td>Normal shape, etCO₂ falling</td><td>less CO₂ delivered to the lung</td><td>falling cardiac output or pulmonary perfusion (blood loss, shock, embolism); hyperventilation</td></tr></table>
+<div class="bigf">PBW (female) = 45.5 + 0.91 × (height[cm] − 152.4) &nbsp;&nbsp;·&nbsp;&nbsp; V<sub>T</sub> = 6 mL/kg PBW</div>
+<p><b>Note:</b> the ARDSnet constant is <b>45.5</b> for women and <b>50</b> for men (the assignment used 45, giving 51.9 kg instead of 52.4 kg for a 160 cm woman). Targets: plateau ≤30 cmH₂O, driving pressure ideally ≤15, rate up to 35/min, PEEP/FiO₂ from the ARDSnet table, prone positioning for refractory hypoxaemia.</p>`);
+
+Q('q_m8_tiff','M8','Assignment 1: Tiffeneau index',()=>{const fvc=pick([2.85,3.00,3.20]),fev=pick([2.35,2.40]);
+ return num(`FVC = ${fvc} L and FEV₁ = ${fev} L. Calculate the Tiffeneau index in <b>%</b>.`,100*fev/fvc,'%',{tol:1,explain:`FEV₁/FVC × 100 = ${fev}/${fvc} × 100 = <b>${fx(100*fev/fvc,1)}%</b>. Above ~70% rules out an obstructive pattern; with low volumes it suggests restriction, to be confirmed by TLC.`})});
+
+Q('q_m8_pctpred','M8','Assignment 1: % predicted',()=>{const meas=pick([2.85,3.0]),pred=pick([4.0,4.02]);
+ return num(`Measured FVC = ${meas} L, predicted FVC = ${pred} L. Give the % predicted.`,100*meas/pred,'%',{tol:1,explain:`(${meas}/${pred}) × 100 = <b>${fx(100*meas/pred,1)}%</b>. Remember the GLI argument: a fixed 80% cut-off is too strict for the young and too lenient for the old, because the spread S changes with age — which is why the z-score and the 5th-centile LLN are preferred.`})});
+
+Q('q_m8_z','M8','Assignment 1: z-score with L = 1',()=>{const M_=pick([4.0,5.0]),S=pick([0.1,0.125]),meas=pick([3.0,3.5,4.0]);const z=(meas/M_-1)/S;
+ return num(`GLI with L = 1 (no skew): M = ${M_} L, S = ${S}, measured = ${meas} L. Calculate the <b>z-score</b>. (With L = 1, z = (measured/M − 1)/S)`,z,'',{tol:.1,explain:`(${meas}/${M_} − 1)/${S} = (${fx(meas/M_,3)} − 1)/${S} = <b>${fx(z,2)}</b>. Below −1.645 is under the 5th-centile LLN, i.e. abnormal.`})});
+
+Q('q_m8_lln','M8','Assignment 1: lower limit of normal',()=>{const M_=pick([4.0,5.0]),S=pick([0.1,0.12]);const lln=M_*(1-1.645*S);
+ return num(`With L = 1, M = ${M_} L and S = ${S}, calculate the <b>5th-centile LLN</b>. (LLN = M(1 − 1.645·S))`,lln,'L',{tol:.05,explain:`${M_} × (1 − 1.645 × ${S}) = ${M_} × ${fx(1-1.645*S,3)} = <b>${fx(lln,2)} L</b>. That is ${fx(100*lln/M_,0)}% of predicted — note it is not 80%, which is the whole point of GLI.`})});
+
+Q('q_m8_pbw','M8','Assignment 3: ARDSnet tidal volume',()=>{const h=pick([160,165,170]);const pbw=45.5+0.91*(h-152.4);const vt=6*pbw;
+ return num(`A woman of ${h} cm with ARDS. Using PBW = 45.5 + 0.91 × (height − 152.4), calculate the tidal volume at <b>6 mL/kg PBW</b>, to the nearest 10 mL.`,vt,'mL',{tol:8,explain:`PBW = 45.5 + 0.91 × ${fx(h-152.4,1)} = ${fx(pbw,1)} kg. V<sub>T</sub> = 6 × ${fx(pbw,1)} ≈ <b>${fx(vt,0)} mL</b>. For a man the constant is 50 instead of 45.5.`})});
+
+Q('q_m8_dp','M8','Assignment 3: driving pressure',()=>{const plat=pick([28,30,32]),peep=pick([10,12]);const vt=pick([350,400]);const dp=plat-peep;
+ return num(`ARDS patient: plateau ${plat} cmH₂O, PEEP ${peep} cmH₂O, V<sub>T</sub> ${vt} mL. Calculate the <b>static compliance</b>.`,vt/dp,'mL/cmH₂O',{tol:.4,explain:`Driving pressure = ${plat} − ${peep} = ${dp} cmH₂O. C = V<sub>T</sub>/ΔP = ${vt}/${dp} = <b>${fx(vt/dp,1)} mL/cmH₂O</b> — severely reduced (normal ≈ 50–100). Driving pressure ${dp} cmH₂O is ${dp>15?'above':'within'} the ≤15 target.`})});
+
+Q('q_m8_capno','M8','Assignment 3: capnogram interpretation',()=>so('Match each capnogram change to its most likely cause.',shuffle([['Sudden loss of waveform, etCO₂ to zero',0],['Normal shape, etCO₂ slowly rising to 60 mmHg',1],['Normal shape, etCO₂ progressively falling',2],['Shape preserved, etCO₂ falls abruptly with a drop in blood pressure',2]]),['Airway/equipment failure','Hypoventilation or ↑ production','↓ cardiac output / perfusion'],
+ {explain:'A lost waveform is a mechanical problem (disconnection, extubation, obstruction, apnoea, sampling line). A preserved shape with a changing level is physiological: rising = hypoventilation or more CO₂ production; falling = less CO₂ delivered to the lung, i.e. falling perfusion (or hyperventilation).'}));
+
+Q('q_m8_rmv','M8','Assignment 2: RMVs vs ICU ventilators',()=>mc('What is the main clinical limitation of a rapidly manufactured ventilator (RMV)?',[
+ 'Controlled modes only, with minimal monitoring — it cannot synchronise with spontaneous effort or wean a patient',
+ 'It cannot deliver oxygen above 21%',
+ 'It cannot be used on adults, only on children',
+ 'It has no alarms of any kind'],
+ {explain:'RMVs use off-the-shelf microcontrollers, on/off solenoid valves and mechanical pop-off valves, offering CMV/VCV with threshold alarms and basic monitoring (PIP, PEEP, FiO₂). They support a sedated or paralysed patient in a crisis, but lack proportional valves, waveform monitoring, assisted modes and active humidification — so no synchrony and no weaning. Ventilators are Class IIb under EU MDR 2017/745.'}));
+
+Q('q_m8_open_assign','M8','Assignments: GLI interpretation in full',()=>openQ('For the assignment patient (Southeast Asian male, 55 y, 173 cm, FVC 2.85 L, FEV₁ 2.35 L, predicted 4.02 and 3.25 L): work through the Tiffeneau index, % predicted, LLN and z-score, state the pattern, and explain why GLI z-scores are preferred over % predicted and what further test is needed.',['Tiffeneau = FEV₁/FVC = 2.35/2.85 = 82.5% — normal, so obstruction is excluded. % predicted: FVC 2.85/4.02 = 70.9%; FEV₁ 2.35/3.25 = 72.3% — both below the conventional 80%, both reduced roughly in proportion.','LLN = M(1 − 1.645·L·S)^(1/L) gives the 5th centile; z = [(measured/M)^L − 1]/(L·S) expresses the result in standard deviations (z = 0 is 100% predicted; LLN is z = −1.645; 90% of healthy people lie within ±1.64 and 95% within ±1.96).','Both measured values fall below their LLN (z ≈ −2.0 and −1.9), so both are abnormal. Pattern: preserved ratio with proportionally reduced FVC and FEV₁ = restrictive pattern.','Why z-scores: % predicted ignores how much healthy people vary, and that spread (S) and skew (L) change with age, so a fixed cut-off such as 80% is too strict in the young and too lenient in the old; GLI LMS equations are derived from large multi-ethnic reference populations (hence the Southeast Asian coefficient) and give statistically comparable limits at every age, removing the age and ethnicity bias.','Further test: spirometry cannot measure RV or TLC, so restriction must be confirmed by body plethysmography (or gas dilution); a full assessment also needs history, physical examination and laboratory data, and may add diffusion capacity and bronchodilator testing.'],
+ {explain:'This is the most likely open PFT question: the arithmetic is easy, the marks are in the interpretation and the justification of z-scores.'}),{diff:true,open:true});
+
+/* ==================== MODULE 9: CROSS-TOPIC SYNTHESIS ==================== */
+learn('L_m9_1','M9','The one patient story: how the seven modules connect',`
+<p>The professor said you must <b>understand how the concepts relate</b>. Every module is one stage of the same clinical story.</p>
+<ol>
+ <li><b>PFT (M1)</b> — a patient has symptoms. Spirometry quantifies severity and separates obstructive from restrictive, using flow sensors whose physics you must know.</li>
+ <li><b>Ventilators (M2)</b> — if the lung or the pump fails, blood gases define type I or type II failure and a ventilator system takes over.</li>
+ <li><b>Modes (M3)</b> — the mode decides what is set and what results; C and R link pressure, volume and flow.</li>
+ <li><b>Aerosols (M4)</b> — drugs reach the lung as aerosol; particle size decides the deposition site.</li>
+ <li><b>Measurement (M5)</b> — the aerosol, the air and the protective equipment are all characterised with the same instruments.</li>
+ <li><b>Simulation (M6)</b> — devices and settings are developed on models before patients.</li>
+ <li><b>EIT (M7)</b> — at the bedside, regional imaging shows what the global numbers hide.</li>
+</ol>
+<h4>Concepts that reappear in several modules</h4>
+<table class="t"><tr><th>Concept</th><th>Where it shows up</th></tr>
+<tr><td>C = ΔV/ΔP</td><td>restriction (M1) · VC vs PC (M3) · SmartLung (lab) · regional pixel compliance (M7)</td></tr>
+<tr><td>ΔP = R·V̇</td><td>Fleisch sensitivity (M1) · peak − plateau (M3) · SmartLung resistors (lab) · airway obstruction</td></tr>
+<tr><td>d² scaling</td><td>settling velocity · Stokes number · hygroscopic growth · deposition and filter minima (M4, M5)</td></tr>
+<tr><td>Laminar flow, Re &lt; 2000</td><td>pneumotachometer linearity (M1) · CFD assumptions (M6)</td></tr>
+<tr><td>FRC / EELV</td><td>lung volumes (M1) · PEEP (M3) · EELI (M7) · HFOV mean airway pressure</td></tr>
+<tr><td>Impaction</td><td>oropharyngeal deposition (M4) · cyclones and baffles (M4) · impactor stages (M5) · filter fibres (M5)</td></tr>
+<tr><td>Validation</td><td>CFD vs PIV (M6) · simulator vs physiology (lab) · EIT vs CT (M7) · spirometry vs reference equations (M1)</td></tr>
+</table>
+<div class="bigf">P<sub>aw</sub> = PEEP + V/C + R·V̇ &nbsp;&nbsp;·&nbsp;&nbsp; τ = R·C</div>
+<div class="key">If you can write that equation and say which term each measurement isolates — plateau − PEEP = V<sub>T</sub>/C (elastic), peak − plateau = R·V̇ (resistive) — you can answer most mechanics questions in M3, the labs and M7.</div>`);
+
+Q('q_m9_same','M9','Same physics, different module',()=>mc('Which pair of quantities is governed by the <b>same</b> physical relationship?',[
+ 'Fleisch pneumotachometer sensitivity and the peak-minus-plateau pressure difference',
+ 'Stokes number and the Tiffeneau index',
+ 'EELI and FEV₁',
+ 'Compliance and the Cunningham correction factor'],
+ {explain:'Both are ΔP = R·V̇ — a resistive pressure drop caused by flow. The Fleisch head makes that drop deliberately (and measures it); in a ventilated patient the same drop appears as the gap between peak and plateau pressure.'}));
+
+Q('q_m9_etttube','M9','Nebulised drug through an ETT',()=>mc('A drug aerosol with VMD 4.9 µm is nebulised into a ventilator circuit; peak inspiratory flow through an 8 mm ETT is about 20 m/s. What do you expect, and what helps?',[
+ 'High Stokes number → heavy impaction losses in the tube and Y-piece; use smaller droplets, place the nebuliser away from the Y-piece, synchronise with inspiration and lower the flow',
+ 'Low Stokes number → almost all the drug reaches the alveoli',
+ 'Deposition is unaffected by tube velocity because the tube is straight',
+ 'Larger droplets would improve delivery because they carry more mass'],
+ {explain:'Stk = ρd²u/18μd — both a large droplet and a high velocity raise it. Tube velocities are far above natural airway values, so impaction losses dominate. Mitigations all reduce d or u, or put the aerosol where less of it is lost.'}));
+
+Q('q_m9_overdist','M9','Detecting overdistension four ways',()=>so('Match each sign of overdistension to the method that reveals it.',shuffle([['Curve flattens beyond the upper inflection point',0],['Plateau pressure rises while V_T falls (compliance falls as PEEP rises)',1],['Pixel compliance is better at a lower PEEP; %OD rises',2],['Reactance becomes more negative again as mean airway pressure rises',3]]),['Static P-V loop','Ventilator numbers','EIT (Costa)','FOT during HFOV'],
+ {explain:'All four detect the same thing — the lung has left the steep part of its pressure-volume relationship — but at different scales: whole-lung mechanics, bedside numbers, regional pixels, and oscillatory impedance.'}));
+
+Q('q_m9_fail','M9','Blood gases to mode choice',()=>mc('A patient has PaO₂ 7 kPa and PaCO₂ 7 kPa. Classify the failure and say what it implies.',[
+ 'Both abnormal (≈52.5 mmHg each) → type II pump failure: ventilation itself is inadequate, so the priority is to support or take over ventilation',
+ 'Type I lung failure: only oxygenation is impaired, so give oxygen and PEEP',
+ 'Normal blood gases — 7 kPa is within range for both',
+ 'Type I, because PaO₂ is below 8 kPa regardless of the CO₂'],
+ {explain:'×7.5 converts kPa to mmHg: 52.5 mmHg for both. PaO₂ <60 and PaCO₂ >45 together define type II. Type I would have a normal or low CO₂ and is treated primarily with O₂ and recruitment.'}));
+
+Q('q_m9_dsq','M9','Where d² comes from',()=>mc('Settling velocity, Stokes number and relaxation time all scale with d². Why?',[
+ 'The driving force (gravity or inertia) scales with mass, i.e. d³, while Stokes drag scales with d — the ratio goes with d²',
+ 'Because the cross-sectional area of a sphere is proportional to d²',
+ 'Because the Cunningham correction introduces a square term',
+ 'Because particle density is proportional to diameter'],
+ {explain:'Mass ∝ d³, drag ∝ d, so every inertia-versus-drag quantity carries d². Diffusion is the exception (D_B ∝ 1/d), which is why the two families oppose each other and create the deposition minimum at 0.4–0.7 µm and the filter MPPS near 0.1–0.3 µm.'}));
+
+Q('q_m9_peak','M9','Peak rises, plateau does not',()=>mc('A ventilated patient in VC shows peak pressure rising from 25 to 38 cmH₂O while plateau stays 18, and EIT shows reduced ventilation to the right lung. Most likely cause?',[
+ 'Partial obstruction of the right main bronchus — secretions or tube migration',
+ 'Developing pulmonary oedema',
+ 'Overdistension from excessive PEEP',
+ 'A leak in the inspiratory limb'],
+ {explain:'Only the resistive term (peak − plateau) changed, so compliance is unchanged — this is an airway problem, and EIT localises it to one side. Oedema and overdistension raise the plateau; a leak lowers pressures and volume.'}));
+
+Q('q_m9_open_compliance','M9','Compliance across the whole course',()=>openQ('Trace compliance through the entire course: where and how it is measured in PFT, in ventilation modes, in the laboratory, during HFOV with FOT, and in EIT — and explain what a low value means in each setting.',['PFT: spirometry does not measure compliance, but restriction (low FVC and TLC with a preserved FEV₁/FVC) is its clinical footprint; TLC requires body plethysmography or gas dilution.','Ventilation modes: C = ΔV/ΔP, measured as VT/(Pplateau − PEEP) with an end-inspiratory hold; in VC a falling C raises the plateau pressure (barotrauma risk, P_high alarm), in PC it lowers VT (hypoventilation, VT limits).','Equation of motion: Paw = PEEP + V/C + R·V̇, so plateau − PEEP isolates the elastic term and peak − plateau the resistive one; τ = R·C sets how long filling takes (63% at 1τ, 95% at 3τ).','Laboratory: C is set on the SmartLung and compared with the ventilator Cstat; deviations were explained by the absence of an end-inspiratory hold, a 4–16% leak, the nominal and volume-dependent simulator compliance, and incomplete equilibration at C = 75 where Tinsp was only ≈2τ.','HFOV/FOT: reactance Xrs at low frequency is dominated by elastance, so a more negative Xrs means a stiffer system; the pressure at which Xrs is maximal marks the optimal mean airway pressure, and inflation-deflation hysteresis indicates recruitability.','EIT: compliance is computed per pixel as ΔZ/(Pplateau − PEEP), turning one global number into a regional map; pixels whose compliance is better at lower PEEP are overdistended, those better at higher PEEP are collapsed, and the %OD/%CL crossing point gives the compromise PEEP.','Meaning of a low value: always the same physics — a given pressure buys less volume — but different causes: fibrosis or oedema (stiff tissue), atelectasis (fewer open units), overdistension (units already at their limit), or simply a stiff mechanical simulator.'],
+ {explain:'A top answer names the measurement method in each setting, not just the concept.'}),{diff:true,open:true});
+
+Q('q_m9_open_validation','M9','Validation across the course',()=>openQ('Explain the role of validation and calibration in this course. For spirometry, optical aerosol instruments, ventilators, CFD models, lung simulators and EIT, state what each is checked against and what happens if it is not.',['Spirometry: measured values are meaningless without reference equations — GLI-2012 LMS equations from large multi-ethnic healthy populations give LLN and z-scores; the manoeuvre itself must meet acceptability and reproducibility criteria, otherwise poor effort (slow start, cough, early termination) corrupts FEV₁ or FVC.','Flow sensors are calibrated, and condensation, gas composition, temperature and humidity shift their readings. Optical aerosol instruments: calibrated with near-perfect polystyrene latex spheres because the response depends on refractive index and scattering angle; without dilution, coincidence makes several particles read as one larger one, under-counting number and oversizing the distribution.','Sampling must be isokinetic, or large particles are under- or over-sampled even with a perfect instrument. Ventilators: verified against test lungs and lung simulators with known R and C; in the lab the measured values differed systematically from the set ones, which had to be explained (no hold, leak, nominal simulator compliance, whole flow path measured) rather than ignored, and PLV was identified from the waveform shape.','CFD: mesh convergence shows only mesh independence; accuracy also depends on the numerical model and the boundary conditions, and the airway tree is truncated after a few generations with assumed outlet conditions, so models must be validated experimentally, classically against PIV velocity fields in a replica of the same geometry.','Lung simulators: compared with physiological values — the breathing simulator reproduced 12 and 15 breaths/min correctly but produced pressure swings far larger than the ~2 mmHg of resting alveolar pressure, because it measures a pressure difference inside the apparatus.','EIT: developed and interpreted against CT, used with consensus terminology and standardised acquisition (Scaramuzzo), with signal stability checked before a PEEP trial.','Without validation each method yields precise numbers that are confidently wrong.'],
+ {explain:'The examinable theme is that a measurement is only as good as the reference it has been checked against — and that stating the limitation is part of the answer.'}),{diff:true,open:true});
+
+Q('q_m9_open_hfov','M9','Choosing and checking a pressure in a preterm infant',()=>openQ('A preterm infant is on HFOV. Using at least three modules, explain how you would choose the mean airway pressure and how you would verify that the choice is right.',['Ventilation principles (M2/M3): HFOV superimposes tidal volumes smaller than the dead space (1.5 mL/kg at 15 Hz to 3.5 mL/kg at 5 Hz) on a constant distending pressure; MAP sets lung volume while the oscillation does gas exchange, and both inspiration and expiration are active.','Too low a MAP allows collapse (atelectrauma, shunt); too high overdistends, reducing compliance and venous return. Simulation and FOT (M6/lab): forced oscillation gives respiratory reactance Xrs, dominated at low frequency by elastance; stepping MAP up and down and recording Xrs produces a curve whose maximum marks the optimal pressure, while comparing inflation with deflation at equal pressure shows recruitability — in the laboratory both mechanical models showed a monotonic fall in Xrs with no hysteresis, i.e. stiff non-recruitable systems with no optimum, which is how the method looks when there is nothing to recruit.','EIT (M7): during the same trial, EIT shows the oscillations regionally, so one can see whether a pressure step recruits dorsal regions or merely inflates ventral ones, and whether EELI rises and stays risen; the handout preterm case showed a small oxygenation gain but a clear improvement in tidal oscillations.','Cross-check with global measures: oxygenation (FiO₂, SpO₂), CO₂ and haemodynamics, since a regional optimum must also be tolerated by the circulation.','Safety: raise pressure slowly, watch MAP and HR, and rotate the EIT belt position to protect the skin during prolonged monitoring.'],
+ {explain:'The structure to copy: what the setting does physiologically → how to find the optimum → how to verify it regionally → how to confirm it is tolerated.'}),{diff:true,open:true});
+
 /* ============ MASTER CHEAT SHEET ============ */
 const CHEAT=`<div class="card"><span class="chip mix">Master Cheat Sheet</span><h2>Respiration Technologies — Complete Reference</h2>
 <h3>1 · Pulmonary Function Testing (PFT)</h3><ul>
@@ -1030,6 +1340,22 @@ const CHEAT=`<div class="card"><span class="chip mix">Master Cheat Sheet</span><
 <h3>6 · Lung Simulation &amp; 7 · EIT</h3><ul>
 <li><b>Models:</b> In Vivo (3Rs), In Vitro (bags, test lungs, ASL 5000, organoids), Ex Vivo (3Rs, IPHL/EVLP), In Silico (Weibel 1963 vs CT-CFD + PIV). <b>xPULM:</b> LabVIEW/cRIO ("Brain") + 12 L bellows ("Heart") pulling negative thoracic P.</li>
 <li><b>EIT:</b> 3 mA, 198 kHz, 48 Hz, 0 radiation, high temporal / low spatial res, 3D field. <b>ΔZ=EILI−EELI</b>. Costa <span class="f">C_pixel=ΔZ/(Pplat−PEEP)</span>; Scaramuzzo: max 4 cmH₂O/min, 30s steps, OD/CL crossing point; rotate belt P1–P3. Perfusion: 10 mL hypertonic saline (≥8s hold) vs cardiac pulsatility.</li>
+</ul>
+<h3>8 · Laboratory Experiments &amp; Assignments</h3>
+<ul>
+<li><b>Lab A nebulisers:</b> jet IH 58 (Venturi, compressed air) 231.8 P/cm³, VMD 4.89 µm, PM10 0.92 mg/m³, 44.3% mass &lt;5 µm · mesh IH 57 (vibrating membrane, no airflow) 2,075.6 P/cm³, VMD 4.15 µm, PM10 18.55 mg/m³, 63.7% &lt;5 µm → <b>9.0× number, 20.3× mass</b>. Sub-micron dominates count, carries &lt;1% of mass.</li>
+<li><b>Lab B masks:</b> inhaled particles = (peak C<sub>n</sub> − background) × inhaled volume. Surgical: 7.61×10⁸ → 4.06×10⁸ (<b>−46.6%</b>), peak −45.2%, mean dV −66.1%, VMD 4.39 → 3.29 µm. FFP2: nothing above background, but challenge aerosol too weak → <b>not comparable</b> (different sprays; can ≈322× the pump spray). EN 14683 ≈3 µm, no leakage limit · EN 149 ≥94% @0.3 µm, ≤8% inward leakage.</li>
+<li><b>Lab C air quality:</b> CPC 3007, 10 nm–&gt;1 µm, 0–100,000 P/cm³, ±20%. Walk median <b>12,232 P/cm³</b>; A Aula 21,347 · smoking area 17,837 (max 305,281, <b>out of range</b>) · parking 16,708 · building B ~3,500. WHO high: &gt;10,000 (24 h) / &gt;20,000 (1 h). Smoking area = 1.8% of time, <b>8.4% of exposure</b>. Corrections: clock 3 min 55 s offset, 17% drop-outs removed.</li>
+<li><b>Lab D mechanics:</b> <span class="f">P_peak = PEEP + R·V̇ + V_T/C</span>, <span class="f">τ = R·C</span> (63% @1τ, 95% @3τ). C 25→75 mL/mbar: V<sub>T</sub> 0.25→1.03 L, τ 0.17→0.77 s. True VCMV at 1 L would need ≈50/28/25 hPa; Bellavista <b>PLV</b> capped ≈17 → VCMV behaved like PCMV. Measured C off by −25% to +94%: no hold, 4–16% leak, nominal volume-dependent simulator, not equilibrated. R<sub>insp</sub> 6.9–10.3 vs 5 set (whole flow path); R<sub>exp</sub> ≈2× R<sub>insp</sub>.</li>
+<li><b>Lab E HFO/FOT:</b> 20 Hz, amplitude 10 cmH₂O, P<sub>mitt</sub> 5→30→5. X<sub>rs</sub> = out-of-phase impedance; at low frequency <b>more negative = stiffer</b>; maximum marks optimal MAP; inflation vs deflation shows recruitability. Model A 3.4→2.6 mL, −17→−27 · Model B 1.5→1.4 mL, −18→−40 → B stiffer, <b>no hysteresis in either = non-recruitable</b>.</li>
+<li><b>Assignment 1 GLI:</b> Tiffeneau 82.5% (normal) · predicted FVC 4.02 / FEV₁ 3.25 L · 70.9% / 72.3% predicted · <span class="f">z=[(meas/M)^L−1]/(L·S)</span>, <span class="f">LLN=M(1−1.645·L·S)^(1/L)</span> → restrictive pattern, confirm with plethysmography.</li>
+<li><b>Assignment 3 ARDS:</b> <span class="f">PBW♀=45.5+0.91(h−152.4)</span>, ♂ 50 instead of 45.5 · V<sub>T</sub> 6 mL/kg PBW · plateau ≤30 · driving pressure ≤15 · rate ≤35. Capnograms: lost waveform = airway/equipment · rising etCO₂ = hypoventilation or ↑production · falling etCO₂ = ↓cardiac output/perfusion.</li>
+</ul>
+<h3>9 · Cross-Topic Synthesis</h3>
+<ul>
+<li><b>One equation behind the mechanics:</b> <span class="f">P_aw = PEEP + V/C + R·V̇</span> — plateau − PEEP = V<sub>T</sub>/C (elastic), peak − plateau = R·V̇ (resistive).</li>
+<li><b>Shared concepts:</b> C = ΔV/ΔP (M1 restriction, M3 modes, lab, M7 pixel) · ΔP = R·V̇ (Fleisch, peak−plateau, resistors) · d² scaling (v<sub>s</sub>, Stk, τ<sub>relax</sub>; diffusion ∝ 1/d → minima at 0.4–0.7 µm airway, 0.1–0.3 µm filter) · FRC/EELV (volumes, PEEP, EELI, MAP) · validation (CFD↔PIV, simulator↔physiology, EIT↔CT, spirometry↔GLI).</li>
+<li><b>Overdistension, four detections:</b> static P-V beyond UIP · plateau ↑ with V<sub>T</sub> ↓ · EIT %OD rises, pixel compliance better at lower PEEP · X<sub>rs</sub> more negative as MAP rises.</li>
 </ul>
 <div class="nav"><button class="btn" onclick="home()">Back home</button></div></div>`;
 
@@ -1251,6 +1577,8 @@ function home(){header();window.scrollTo(0,0);const nm=Object.keys(G.missed).fil
   ${topicTile('M5','5 · Aerosol Measurements','PM, EN 481, masks, QA, impactor, OPC/OAS/TOF/CPC')}
   ${topicTile('M6','6 · Lung Simulation &amp; xPULM','In vivo/vitro/ex vivo/silico, Weibel, CFD/PIV, xPULM')}
   ${topicTile('M7','7 · Electrical Impedance Tomography','48 Hz belt, EILI/EELI, Costa/Scaramuzzo PEEP, perfusion')}
+  ${topicTile('M8','8 · Laboratory Experiments &amp; Assignments','Nebulisers, masks, CPC walk, Bellavista/SmartLung, HFO &amp; FOT, GLI + ARDS assignments')}
+  ${topicTile('M9','9 · Cross-Topic Synthesis','How the modules connect: shared equations, overdistension four ways, exam-style links')}
   <button class="tile" data-go="lab"><b>🧪 Interactive Simulators Lab</b><span>Free-play all 10 animated respiratory simulators</span></button>
   ${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved questions</span></button>`:''}
   <button class="tile" data-go="cheat"><b>📄 Master Cheat Sheet</b><span>Every formula, threshold &amp; table on one page</span></button></div>
