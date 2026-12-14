@@ -525,7 +525,8 @@ const SKIP=['l1_5','l2_9','l3_5','l4_6','l5_4'];
 const ORDER={};LESSONS.forEach(l=>ORDER[l]=[]);
 const LNAME={M1:'Chapter 1 · Origins of Hindu India',M3:'Chapter 3 · The Mauryas and the Guptas'};
 function learn(id,lesson,title,html,widget){lesson=MAP[lesson];if(!lesson||SKIP.includes(id))return;STEPS[id]={id,type:'learn',lesson,title,html,widget};ORDER[lesson].push(id)}
-function Q(id,lesson,topic,gen,opts={}){lesson=MAP[lesson];if(!lesson)return;STEPS[id]={id,type:'q',lesson,topic,gen,diff:!!opts.diff,isOpen:!!opts.open};ORDER[lesson].push(id)}
+const KEEPQ=new Set('q1_d q1_f q1_h q1_i q1_j q1_l q2_a q2_c q2_d q2_f q2_h q2_j q2_n q2_p q2_t q3_c q3_e q3_g q3_j q3_o q3_f q3_n q4_a q4_d q4_f q4_i q4_k q4_l q4_n q4_o q4_q q4_s q5_a q5_b q5_f q5_j q5_k q5_n'.split(' '));
+function Q(id,lesson,topic,gen,opts={}){lesson=MAP[lesson];if(!lesson)return;if(!KEEPQ.has(id))return;STEPS[id]={id,type:'q',lesson,topic,gen,diff:!!opts.diff,isOpen:!!opts.open};ORDER[lesson].push(id)}
 const mc=(prompt,options,o={})=>Object.assign({kind:'mc',prompt,options,ans:o.ans??0},o);
 const num=(prompt,answer,unit,o={})=>Object.assign({kind:'num',prompt,answer,unit,tol:o.tol??0},o);
 const so=(prompt,items,cats,o={})=>Object.assign({kind:'sort',prompt,items,cats},o);
