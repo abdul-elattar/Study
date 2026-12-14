@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="India Prep">
+<title>India’s First Empires — Grade 9 Exam Prep</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#1b2333;--mut:#5b6478;--line:#e2e7f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--orange:#ea580c;--purple:#7c3aed;--teal:#0e9488;--indigo:#4f46e5;--sky:#0284c7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.hin{max-width:940px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{font-weight:800;letter-spacing:-.01em;cursor:pointer}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.sp{flex:1}
+.hstat{font-size:13px;color:var(--mut);text-align:right}
+.bar{height:6px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal),var(--purple));transition:width .35s}
+main{max-width:940px;margin:auto;padding:18px 14px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,60,.04);animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:1.7rem;margin:.2em 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.38rem;margin:.35em 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1em 0 .4em}
+h4{margin:.2em 0 .4em;font-size:.95rem}
+p{margin:.5em 0}
+ul,ol{padding-left:1.3em;margin:.4em 0}
+li{margin:.22em 0}
+.mut{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#e6eeff;color:var(--blue);letter-spacing:.02em}
+.chip.M1{background:#e6eeff;color:var(--blue)}
+.chip.M2{background:#f1ebff;color:var(--purple)}
+.chip.M3{background:#e3f6f3;color:var(--teal)}
+.chip.M4{background:#fff0e5;color:var(--orange)}
+.chip.M5{background:#eef2ff;color:var(--indigo)}
+.chip.M6{background:#dcfce7;color:var(--green)}
+.chip.M7{background:#e0f2fe;color:var(--sky)}
+.chip.retry{background:#fde8e8;color:var(--red)}
+.chip.diff{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.chip.open{background:#f3e8ff;color:#6d28d9;border:1px solid #d8b4fe}
+.chip.mix{background:#e3f6f3;color:var(--teal)}
+.key{background:#eef4ff;border-left:4px solid var(--blue);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap{background:#fff4e8;border-left:4px solid var(--orange);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap b:first-child{color:var(--orange)}
+.f{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.08em;white-space:nowrap}
+.bigf{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.22rem;text-align:center;margin:10px 0;padding:10px;background:#f8fbff;border:1px solid var(--line);border-radius:12px}
+.btn{appearance:none;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:650;padding:11px 18px;border-radius:11px;cursor:pointer;transition:transform .05s,filter .15s}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:#eef1f6;color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:14px;border-radius:9px}
+.btn.on{background:var(--ink);color:#fff}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn.purple{background:var(--purple)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.nav{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
+.opt:hover:not(:disabled){border-color:#9db7f5;transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.10)}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;background:#eef1f6;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.ok{border-color:var(--green);background:#ecfdf3;animation:pop .45s}.opt.ok .L{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:#fef2f2;animation:shake .4s}.opt.bad .L{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.numrow input{font:inherit;font-size:1.15rem;padding:10px 12px;border:2px solid var(--line);border-radius:11px;width:180px}
+.numrow input:focus,.openbox textarea:focus{outline:none;border-color:var(--blue)}
+.openbox textarea{width:100%;min-height:130px;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;resize:vertical;margin:10px 0;line-height:1.5}
+.rubric{background:#f8f5ff;border:1.5px solid #d8b4fe;border-radius:12px;padding:14px 16px;margin-top:12px;animation:rise .3s both}
+.rubric .h{font-weight:800;color:#5b21b6;margin-bottom:6px}
+.unit{font-weight:650;color:var(--mut)}
+.fb{border-radius:12px;padding:14px 16px;margin-top:14px;animation:rise .3s both}
+.fb.ok{background:#ecfdf3;border:1px solid #bbe7cc}
+.fb.bad{background:#fef2f2;border:1px solid #f5c2c2}
+.fb .h{font-weight:800;margin-bottom:4px}
+.plot{width:100%;max-width:600px;height:auto;display:block;margin:6px auto}
+.plot .grid{stroke:#e1e6ef;stroke-width:1}
+.plot .axis{stroke:#1b2333;stroke-width:1.7}
+.plot .tick{font-size:11px;fill:#5b6478}
+.plot .alabel{font-size:12.5px;font-weight:700;fill:#1b2333}
+.plot .lab{font-size:13px;font-weight:800}
+.figwrap{margin:12px 0;text-align:center}
+.figimg{max-width:100%;max-height:380px;width:auto;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;padding:4px;display:block;margin:0 auto}
+.figcap{font-size:12.5px;color:var(--mut);margin-top:4px}
+.widget{background:#f9fbff;border:1.5px dashed #c6d3ea;border-radius:14px;padding:14px;margin-top:16px}
+.widget .wt{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.03em;margin-bottom:6px;text-transform:uppercase}
+.sl{display:block;margin:8px 0}
+.sl span{font-size:14.5px}
+.sl input{width:100%;accent-color:var(--blue)}
+input[type=range]{height:30px;cursor:pointer}
+.readout{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14.6px}
+.wgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.two>div,.three>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14.3px}
+.two h4,.three h4{margin-top:0}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.cmp th{background:#f1f4fa}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-top:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:#9db7f5;box-shadow:0 4px 14px rgba(37,99,235,.08)}
+.tile b{display:block;font-size:1.03rem;margin-bottom:3px}
+.tile span{color:var(--mut);font-size:13.6px}
+.tile.main{background:linear-gradient(135deg,#2563eb,#0e9488);color:#fff;border:0}
+.tile.main span{color:#e6f7f5}
+.tile.hard{background:linear-gradient(135deg,#b91c1c,#7c3aed);color:#fff;border:0}
+.tile.hard span{color:#fde8e8}
+.tile.topic{display:flex;flex-direction:column}
+.tmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-size:12.8px;color:var(--mut);font-weight:600}
+.tmeta b{display:inline;font-size:13.5px;margin:0;color:var(--blue)}
+.tmeta b.hi{color:var(--green)}
+.tbar{height:5px;background:#e6ebf5;border-radius:99px;overflow:hidden;margin-top:6px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:99px;transition:width .3s}
+.resetbar{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.tfilter{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.tcheck{display:flex;align-items:center;gap:10px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.tcheck.on{border-color:var(--blue);background:#f3f7ff}
+.tcheck input{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
+.tcheck .cnt{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{background:#f1f4fa;border-radius:10px;padding:8px 12px;font-size:14px}
+.stat b{font-size:1.1rem}
+.score{font-size:3rem;font-weight:900;letter-spacing:-.03em;margin:.1em 0}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gopts .opt{flex-direction:column;align-items:stretch;margin:0;padding:8px}
+.gopts .opt .L{align-self:flex-start}
+.gopts .opt svg{margin:0 auto}
+.confetti{position:fixed;pointer-events:none;z-index:60;width:8px;height:12px;border-radius:2px;animation:fall .95s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
+.qanim{background:#f9fbff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.heroBox1{margin:-4px 0 8px}
+.ok-t{color:var(--green);font-weight:700}.bad-t{color:var(--red);font-weight:700}
+.qnum{font-size:13px;color:var(--mut);font-weight:600}
+.prompt{font-size:1.06rem;font-weight:600;margin:8px 0 4px}
+.kbd{font-size:12px;color:var(--mut)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+.srow .st{flex:1 1 210px;font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{appearance:none;font:inherit;font-size:13.5px;font-weight:650;min-height:40px;padding:6px 11px;border-radius:10px;border:2px solid var(--line);background:#f6f8fc;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button.right{border-color:var(--green)}
+.srow.ok{border-color:var(--green);background:#ecfdf3}.srow.bad{border-color:var(--red);background:#fef2f2;animation:shake .4s}
+@media (max-width:650px){.wgrid,.two,.three{grid-template-columns:1fr}.card{padding:16px}h1{font-size:1.4rem}.brand small{display:none}.hstat{font-size:11.5px}.f{white-space:normal}.bigf{font-size:1.08rem}main{padding:12px 8px 80px}.gopts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card,.opt,.fb,.confetti{animation:none!important}}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.rvb{appearance:none;font:inherit;color:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:64px;transition:transform .12s,box-shadow .15s,background .15s}
+.rvb:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.10)}
+.rvb.on{background:#f3f7ff;border-color:var(--c)}
+.rvb b{display:block}.rvb small{display:block;color:var(--mut);font-size:12.5px;margin-top:1px}
+.rvi{display:block;font-size:1.5rem;line-height:1.1;margin-bottom:2px}
+table.cov td.a:not(.shown){background:#e2e7f0;color:transparent;cursor:pointer;user-select:none}
+table.cmp th:first-child{white-space:nowrap}
+.opt.sel:not(.ok):not(.bad){border-color:var(--blue);background:#f3f7ff}
+input[type=range]{height:38px}
+.btn,.tile,.opt,.rvb,.seg button{touch-action:manipulation}
+.cheat table.cmp td,.cheat table.cmp th{font-size:13.5px}
+.qfig svg{max-width:100%}
+.hidev b{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="brand" id="brand">India’s First Empires<small>Grade 9 Social Studies · Lessons 1 &amp; 3</small></div>
+    <div class="sp"></div>
+    <div class="hstat" id="hstat"></div>
+    <button class="btn ghost small" id="homeBtn">Home</button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+<main id="app"></main>
+<script>
+"use strict";
+const C={blue:'#2563eb',green:'#16a34a',red:'#dc2626',orange:'#ea580c',purple:'#7c3aed',teal:'#0e9488',indigo:'#4f46e5',sky:'#0284c7',ink:'#1b2333',gray:'#8a93a6'};
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fx=(v,d)=>{if(Math.abs(v)<1e-9)v=0;return v.toFixed(d)};
+const dec=s=>s>=1?0:(s>=0.1?1:2);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+
+function slider(label,k,min,max,step,v,unit){return `<label class="sl"><span>${label}: <b data-o="${k}">${fx(+v,dec(step))}</b> ${unit||''}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`}
+function bind(el,draw){$$('input[type=range]',el).forEach(i=>i.addEventListener('input',()=>{const o=$(`[data-o="${i.dataset.k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step));draw()}))}
+const val=(el,k)=>parseFloat($(`[data-k="${k}"]`,el).value);
+function setVal(el,k,v){const i=$(`[data-k="${k}"]`,el);if(!i)return;i.value=v;const o=$(`[data-o="${k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step))}
+function loop(el,period,frame){const t0=performance.now();function f(now){if(!document.body.contains(el))return;frame((((now-t0)%period)+period)%period/period);requestAnimationFrame(f)}requestAnimationFrame(f)}
+function animate(el,dur,onFrame,onDone){const t0=performance.now();function f(now){if(!document.body.contains(el))return;const p=Math.max(0,Math.min(1,(now-t0)/dur));onFrame(p);if(p<1)requestAnimationFrame(f);else onDone&&onDone()}requestAnimationFrame(f)}
+function runAnim(el,dur,frame,done){el._tok=(el._tok||0)+1;const tok=el._tok;animate(el,dur,p=>{if(el._tok===tok)frame(p)},()=>{if(el._tok===tok&&done)done()})}
+function burst(el){if(!el)return;const r=el.getBoundingClientRect();const cs=['#2563eb','#16a34a','#f59e0b','#0e9488','#7c3aed'];for(let i=0;i<18;i++){const d=document.createElement('i');d.className='confetti';d.style.left=(r.left+40+Math.random()*60)+'px';d.style.top=(r.top+16)+'px';d.style.background=cs[i%5];const a=Math.random()*Math.PI*2,R=50+Math.random()*90;d.style.setProperty('--dx',Math.cos(a)*R+'px');d.style.setProperty('--dy',(Math.sin(a)*R-50)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+
+/* ===================== INDIA WIDGETS ===================== */
+const yr=y=>y<0?`${-y} B.C.`:`A.D. ${y}`;
+const W={};
+
+/* ---- generic tap-to-reveal cards ---- */
+function revealW(title,items,note){return el=>{let sel=-1;
+  const draw=()=>{el.innerHTML=`<div class="wt">${title}</div><div class="rv">${items.map((it,i)=>`<button class="rvb ${sel===i?'on':''}" data-i="${i}" style="--c:${it.c||C.blue}"><span class="rvi">${it.i||''}</span><b>${it.h}</b><small>${it.s||''}</small></button>`).join('')}</div><div class="readout r">${sel<0?'Tap a card to reveal it. Try to say the answer out loud first!':items[sel].t}</div>${note?`<div class="mut" style="font-size:13px;margin-top:6px">${note}</div>`:''}`;
+    $$('.rvb',el).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()})};
+  draw()}}
+
+/* ---- generic table with cover mode ---- */
+function tableW(title,head,rows,note){return el=>{let cov=false;
+  const draw=()=>{el.innerHTML=`<div class="wt">${title}</div><div class="ctrls"><button class="btn small ${cov?'on':'ghost'}" id="cv">${cov?'👁 Show all answers':'🙈 Cover answers (test yourself)'}</button></div><div style="overflow-x:auto"><table class="cmp ${cov?'cov':''}"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th>${c}</th>`:`<td class="a">${c}</td>`).join('')}</tr>`).join('')}</table></div>${cov?'<div class="mut" style="font-size:13px">Tap a grey box to reveal it.</div>':''}${note?`<div class="mut" style="font-size:13px;margin-top:6px">${note}</div>`:''}`;
+    $('#cv',el).onclick=()=>{cov=!cov;draw()};
+    $$('td.a',el).forEach(td=>td.onclick=()=>td.classList.add('shown'))};
+  draw()}}
+
+/* ---- interactive timeline ---- */
+const EV=[
+ [-1500,'Aryas appear in northwest India (c. 1500 B.C.)'],
+ [-400,'Persians extend their empire into western India (after 400 B.C.)'],
+ [-327,'Alexander the Great enters northwest India (327 B.C.)'],
+ [-324,'Candragupta Maurya founds the Mauryan Empire (324 B.C.)'],
+ [-301,'Candragupta Maurya’s reign ends (301 B.C.)'],
+ [-232,'Aśoka dies; the Mauryan Empire begins to decline (232 B.C.)'],
+ [-183,'Last Mauryan ruler is killed (183 B.C.)'],
+ [50,'Kushān kingdom set up by nomadic warriors (1st century A.D.)'],
+ [250,'Persian invaders overrun the Kushāns (3rd century A.D.)'],
+ [320,'Candra Gupta creates the Gupta state (A.D. 320)'],
+ [380,'Candra Gupta II begins his reign (A.D. 380–415)'],
+ [415,'Candra Gupta II’s reign ends (A.D. 415)'],
+ [480,'Huns begin invading (late 400s A.D.)'],
+ [650,'Short Gupta revival (mid-600s A.D.), then collapse']
+];
+const BARS=[
+ {n:'Mauryan',a:-324,b:-183,c:C.orange,row:0},
+ {n:'Kushān (about 2 centuries)',a:50,b:250,c:C.teal,row:1},
+ {n:'Gupta',a:320,b:480,c:C.purple,row:2},
+ {n:'Gupta (weakened)',a:480,b:650,c:C.purple,row:2,faded:true}
+];
+W.timeline=(el,opt={})=>{
+  const VIEWS={all:[-1500,700,'Whole story'],maur:[-400,-150,'Mauryan era'],late:[0,700,'Kushān &amp; Gupta']};
+  let view=opt.view||'all',cur=opt.start??-324,playing=false,raf=0;
+  el.innerHTML=`<div class="wt">Interactive timeline — drag the slider or press play</div>
+  <div class="ctrls">${Object.entries(VIEWS).map(([k,v])=>`<button class="btn small ghost" data-v="${k}">${v[2]}</button>`).join('')}<button class="btn small green tpl">▶ Play</button></div>
+  <div class="g"></div><label class="sl"><span>Year: <b class="yv"></b></span><input type="range" class="ys" step="1"></label><div class="readout r"></div>`;
+  const ys=$('.ys',el);
+  function setRange(){const [a,b]=VIEWS[view];ys.min=a;ys.max=b;cur=Math.max(a,Math.min(b,cur));ys.value=cur;$$('[data-v]',el).forEach(x=>x.classList.toggle('on',x.dataset.v===view))}
+  function draw(){
+    const [a,b]=VIEWS[view],X=y=>20+(y-a)/(b-a)*600,Wd=640,H=200;
+    const step=view==='all'?500:view==='maur'?50:100;let ticks='';
+    for(let t=Math.ceil(a/step)*step;t<=b;t+=step){const lab=t===0?'1 B.C./A.D. 1':t<0?`${-t} B.C.`:`A.D. ${t}`;ticks+=`<line x1="${X(t)}" y1="150" x2="${X(t)}" y2="156" stroke="#1b2333"/><text x="${X(t)}" y="170" text-anchor="middle" class="tick">${t===0?'0':lab}</text>`}
+    let bars='';BARS.forEach(B=>{if(B.b<a||B.a>b)return;const x1=X(Math.max(B.a,a)),x2=X(Math.min(B.b,b)),y=30+B.row*32;
+      bars+=`<rect x="${x1}" y="${y}" width="${Math.max(3,x2-x1)}" height="22" rx="6" fill="${B.c}" opacity="${B.faded?.35:.85}"/>`;
+      if(x2-x1>70)bars+=`<text x="${x1+8}" y="${y+15}" font-size="12" font-weight="800" fill="#fff">${B.faded?'weakened':B.n}</text>`;
+      else bars+=`<text x="${x1}" y="${y-4}" font-size="11.5" font-weight="800" fill="${B.c}">${B.n}</text>`});
+    const thr=(b-a)/35;let dots='';EV.forEach(e=>{if(e[0]<a||e[0]>b)return;const on=Math.abs(e[0]-cur)<=thr;dots+=`<circle cx="${X(e[0])}" cy="150" r="${on?6:4}" fill="${on?C.red:C.gray}"/>`});
+    $('.g',el).innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" class="plot" style="max-width:700px"><rect x="2" y="2" width="${Wd-4}" height="${H-4}" rx="12" fill="#f8fbff" stroke="#dbe5f5"/>${bars}<line x1="20" y1="150" x2="620" y2="150" stroke="#1b2333" stroke-width="2"/>${ticks}${dots}<line x1="${X(cur)}" y1="18" x2="${X(cur)}" y2="150" stroke="${C.red}" stroke-width="2.5"/><circle cx="${X(cur)}" cy="18" r="6" fill="${C.red}"/></svg>`;
+    $('.yv',el).textContent=yr(cur);
+    const act=BARS.filter(B=>cur>=B.a&&cur<=B.b&&!B.faded).map(B=>B.n.split(' ')[0]);
+    if(cur>=480&&cur<=650)act.push('Gupta (weakened by Huns)');
+    const near=EV.filter(e=>Math.abs(e[0]-cur)<=thr).map(e=>e[1]);
+    $('.r',el).innerHTML=`<b>${yr(cur)}</b> — ${act.length?`empire on the map: <b>${act.join(' · ')}</b>`:'<span class="mut">no empire from this lesson on the map</span>'}${near.length?`<br>📍 ${near.join('<br>📍 ')}`:''}`;
+  }
+  const stop=()=>{playing=false;cancelAnimationFrame(raf);$('.tpl',el).textContent='▶ Play'};
+  ys.addEventListener('input',()=>{stop();cur=+ys.value;draw()});
+  $$('[data-v]',el).forEach(b=>b.onclick=()=>{stop();view=b.dataset.v;cur=VIEWS[view][0];setRange();draw()});
+  $('.tpl',el).onclick=()=>{if(playing){stop();return}playing=true;$('.tpl',el).textContent='⏸ Pause';const [a,b]=VIEWS[view];const start=cur>=b-1?a:cur,t0=performance.now(),dur=8000*(b-start)/(b-a);
+    const f=now=>{if(!document.body.contains(el)||!playing)return;const p=Math.min(1,(now-t0)/dur);cur=Math.round(start+(b-start)*p);ys.value=cur;draw();if(p<1)raf=requestAnimationFrame(f);else stop()};raf=requestAnimationFrame(f)};
+  setRange();draw();
+};
+
+/* ---- varnas ---- */
+W.varna=revealW('The four varnas (in the order the lesson lists them)',[
+ {i:'📜',h:'1 · Brahmins',s:'priests',c:C.purple,t:'<b>Brahmins = priests.</b> They performed religious rituals. The source says this view of society places the most importance on rituals.'},
+ {i:'⚔️',h:'2 · Kshatriyas',s:'warriors &amp; administrators',c:C.red,t:'<b>Kshatriyas = warrior-administrators.</b> They governed and protected.'},
+ {i:'🌾',h:'3 · Vaisyas',s:'artisans, farmers, herders',c:C.green,t:'<b>Vaisyas = the “folk”.</b> Artisans, farmers and herders who were the <b>majority of the population</b>. They made goods and grew food.'},
+ {i:'🤝',h:'4 · Sudras',s:'served the other three',c:C.blue,t:'<b>Sudras</b> had the duty to <b>serve the other three classes</b>, supporting the stability and functioning of the whole society.'}
+],'Remember: <b>varna</b> (“color”) here means <b>class or classification — NOT skin color</b>.');
+
+/* ---- caste vs varna ---- */
+W.caste=el=>{
+  let sel='';const items={
+    jobs:'The caste system influenced <b>what jobs</b> people could have.',
+    marriage:'The caste system influenced <b>whom people could marry</b>.',
+    social:'The caste system influenced <b>with whom people could socialize</b> (social contact).',
+    birth:'Birth (<i>jati</i>) was the main point of a person’s identity and place in society — it was fixed, not chosen.'};
+  const draw=()=>{el.innerHTML=`<div class="wt">What did the caste system control?</div>
+  <div class="ctrls">${[['jobs','💼 Jobs'],['marriage','💍 Marriage'],['social','🤝 Social contact'],['birth','👶 Birth']].map(([k,l])=>`<button class="btn small ${sel===k?'on':'ghost'}" data-k="${k}">${l}</button>`).join('')}</div>
+  <div class="readout">${sel?items[sel]:'Tap each part of life to see how the caste system affected it.'}</div>
+  <div class="two" style="margin-top:12px"><div><h4>Varna</h4>4 broad classes · an <i>ideal</i> social order · Brahmins, Kshatriyas, Vaisyas, Sudras</div><div><h4>Caste system</h4>Many rigid groups · based on <b>birth</b> · affected jobs, marriage and social contact</div></div>
+  <div class="trap"><b>Historical inequality:</b> people called “Untouchables” were treated as outside the system. Many now call themselves <b>Dalit</b>, “the oppressed.” The system caused <b>unequal treatment</b>.</div>`;
+    $$('[data-k]',el).forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()})};draw()};
+
+/* ---- Brahman & atman ---- */
+W.brahman=el=>{
+  el.innerHTML=`<div class="wt">Atman seeks union with Brahman</div><div class="g"></div>${slider('Spiritual practice (yoga)','prac',0,100,1,10,'%')}<div class="ctrls"><button class="btn small green" id="pl">▶ Play</button><button class="btn small ghost" id="bm">Brahma ≠ Brahman</button></div><div class="readout r"></div><div class="note"></div>`;
+  const draw=(p=0)=>{const pr=val(el,'prac');const ax=70+pr/100*232,ay=95+Math.sin(p*Math.PI*2)*(pr>=100?0:9);
+    const merged=pr>=100;
+    $('.g',el).innerHTML=`<svg viewBox="0 0 480 190" class="plot" style="max-width:520px"><rect x="2" y="2" width="476" height="186" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>
+    <circle cx="390" cy="95" r="${58+4*Math.sin(p*6.28)}" fill="#fde68a" opacity=".35"/><circle cx="390" cy="95" r="44" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/><text x="390" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">BRAHMAN</text><text x="390" y="108" text-anchor="middle" font-size="10.5" fill="#78350f">ultimate reality</text>
+    ${merged?'':`<ellipse cx="${ax}" cy="${ay}" rx="34" ry="24" fill="none" stroke="${C.gray}" stroke-dasharray="5 4" stroke-width="2"><animate attributeName="stroke-dashoffset" from="0" to="18" dur="2s" repeatCount="indefinite"/></ellipse><text x="${ax}" y="${ay-30}" text-anchor="middle" class="tick">cycle of earthly life</text>`}
+    <circle cx="${merged?366:ax}" cy="${merged?95:ay}" r="19" fill="${C.blue}" stroke="#fff" stroke-width="3"/><text x="${merged?366:ax}" y="${(merged?95:ay)+3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">atman</text></svg>`;
+    $('.r',el).innerHTML=merged?'<b>Union!</b> The atman (individual self) merges with Brahman (the Great World Soul) and leaves the <b>cycle of earthly life</b> behind.':pr>50?'The atman is getting closer to Brahman through yoga…':'The <b>atman</b> is the individual self. Its duty is to seek the ultimate reality, <b>Brahman</b>.'};
+  loop(el,2600,draw);bind(el,()=>{});
+  $('#pl',el).onclick=()=>{setVal(el,'prac',0);runAnim(el,5000,p=>setVal(el,'prac',Math.round(p*100)))};
+  $('#bm',el).onclick=()=>{$('.note',el).innerHTML=`<div class="trap"><b>Common mix-up:</b> <b>Brahman</b> = the ultimate reality (Great World Soul). <b>Brahma</b> = the creator god, one of three chief gods. Different words, different meanings!</div>`}};
+
+/* ---- yoga paths ---- */
+W.yoga=el=>{
+  const P=[['Knowledge','learning and understanding',C.blue,'🧠'],['Love','devotion and love',C.red,'❤️'],['Work','right action and service',C.green,'🛠️'],['Meditation','stilling the mind',C.purple,'🧘']];
+  let sel=3;
+  el.innerHTML=`<div class="wt">Yoga = “union” · four paths, one goal</div><div class="ctrls">${P.map((p,i)=>`<button class="btn small ghost" data-p="${i}">${p[3]} ${p[0]}</button>`).join('')}</div><div class="g"></div><div class="readout r"></div>`;
+  const draw=t=>{
+    const nx=[64,184,296,416],ny=188;let ln='',dot='';
+    P.forEach((p,i)=>{const on=i===sel;ln+=`<line x1="${nx[i]}" y1="${ny-28}" x2="240" y2="62" stroke="${on?p[2]:'#cbd5e1'}" stroke-width="${on?5:2.5}" ${on?'stroke-dasharray="8 6"':''}/>`;
+      ln+=`<circle cx="${nx[i]}" cy="${ny}" r="32" fill="${on?p[2]:'#e2e8f0'}"/><text x="${nx[i]}" y="${ny+4}" text-anchor="middle" font-size="11" font-weight="800" fill="${on?'#fff':'#475569'}">${p[0]}</text>`});
+    const s=P[sel],x=nx[sel]+(240-nx[sel])*t,y=(ny-28)+(62-(ny-28))*t;dot=`<circle cx="${x}" cy="${y}" r="7" fill="${s[2]}"/>`;
+    $('.g',el).innerHTML=`<svg viewBox="0 0 480 230" class="plot" style="max-width:520px"><rect x="2" y="2" width="476" height="226" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>${ln}<circle cx="240" cy="40" r="32" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/><text x="240" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#78350f">Brahman</text>${dot}</svg>`;
+    $('.r',el).innerHTML=`<b>Path of ${s[0].toLowerCase()}</b>: ${s[1]}. All four paths seek <b>union with Brahman</b> and freedom from the cycle of earthly life.`};
+  $$('[data-p]',el).forEach(b=>b.onclick=()=>{sel=+b.dataset.p});
+  loop(el,2200,draw)};
+
+/* ---- three gods ---- */
+W.gods=el=>{
+  const G=[['Brahma','Creator',C.blue],['Vishnu','Preserver',C.green],['Shiva','Destroyer',C.red]];
+  el.innerHTML=`<div class="wt">The three chief gods — expressions of one Brahman</div><div class="g"></div><div class="three">${G.map(g=>`<div style="text-align:center"><b style="color:${g[2]}">${g[0]}</b><br>${g[1]}</div>`).join('')}</div><div class="readout">Many Hindus saw the gods as <b>different expressions of Brahman</b>. Temples gave people a concrete way to show devotion and to ask for salvation <i>and</i> ordinary needs.</div>`;
+  loop(el,3000,p=>{
+    const r=[10+34*p,34+3*Math.sin(p*6.28*2),34*(1-p)+4];
+    const op=[1,1,1-p*.6];
+    $('.g',el).innerHTML=`<svg viewBox="0 0 480 150" class="plot" style="max-width:520px"><rect x="2" y="2" width="476" height="146" rx="14" fill="#fffbeb" stroke="#fde68a"/>${G.map((g,i)=>`<circle cx="${80+i*160}" cy="72" r="46" fill="none" stroke="#fde68a" stroke-dasharray="4 4"/><circle cx="${80+i*160}" cy="72" r="${r[i]}" fill="${g[2]}" opacity="${op[i]}"/><text x="${80+i*160}" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="${g[2]}">${g[1]}</text>`).join('')}</svg>`})};
+
+/* ---- reincarnation cycle ---- */
+W.cycle=el=>{
+  let goal=false,t0=0,from=null;
+  el.innerHTML=`<div class="wt">Reincarnation: the cycle of rebirth</div><div class="g"></div><div class="ctrls"><button class="btn small green" id="gl">Reach union with Brahman →</button><button class="btn small ghost" id="rs">↺ Back into the cycle</button></div><div class="readout r"></div>`;
+  const cx=165,cy=110,R=78,node=a=>[cx+R*Math.cos(a),cy+R*Math.sin(a)];
+  const NODES=[['1 · Lives',-Math.PI/2],['2 · Body dies',Math.PI/6],['3 · Reborn',5*Math.PI/6]];
+  const draw=p=>{
+    const ang=-Math.PI/2+p*Math.PI*2;let pos=node(ang);
+    if(goal){const q=Math.min(1,(performance.now()-t0)/1400);pos=[from[0]+(380-from[0])*q,from[1]+(110-from[1])*q]}
+    const done=goal&&performance.now()-t0>1400;
+    $('.g',el).innerHTML=`<svg viewBox="0 0 480 220" class="plot" style="max-width:520px"><rect x="2" y="2" width="476" height="216" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${goal?'#e2e8f0':C.indigo}" stroke-width="4" stroke-dasharray="10 8"/>
+    ${NODES.map(n=>{const [x,y]=node(n[1]);return `<circle cx="${x}" cy="${y}" r="9" fill="${C.indigo}"/><text x="${x+(Math.cos(n[1])>0.1?14:Math.cos(n[1])<-0.1?-14:0)}" y="${y+(Math.abs(Math.cos(n[1]))<.1?-16:5)}" text-anchor="${Math.cos(n[1])>0.1?'start':Math.cos(n[1])<-0.1?'end':'middle'}" font-size="12.5" font-weight="700" fill="#1b2333">${n[0]}</text>`}).join('')}
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="12" font-weight="800" fill="${C.orange}">KARMA decides</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="12" font-weight="800" fill="${C.orange}">how you are reborn</text>
+    <rect x="350" y="70" width="110" height="80" rx="14" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/><text x="405" y="105" text-anchor="middle" font-size="14" font-weight="800" fill="#78350f">BRAHMAN</text><text x="405" y="124" text-anchor="middle" font-size="11" fill="#78350f">4 · final goal</text>
+    <circle cx="${done?395:pos[0]}" cy="${done?110:pos[1]}" r="11" fill="${C.blue}" stroke="#fff" stroke-width="3"/></svg>`;
+    $('.r',el).innerHTML=done?'<b>Final goal:</b> union with Brahman <b>ends the cycle</b> of earthly life.':'The atman keeps moving through <b>live → die → be reborn</b>. Karma (the force of your actions) helps decide the next life.'};
+  loop(el,6000,draw);
+  $('#gl',el).onclick=()=>{const p=(performance.now()%6000)/6000;from=node(-Math.PI/2+p*Math.PI*2);t0=performance.now();goal=true};
+  $('#rs',el).onclick=()=>{goal=false}};
+
+/* ---- Arjuna ---- */
+W.arjuna=el=>{
+  const S=[
+   ['1 · Arjuna prepares to fight','Arjuna, a warrior, stands ready for a great battle.'],
+   ['2 · He sees friends and relatives','Many of the people in the opposing army are his friends and relatives.'],
+   ['3 · Despair — he asks Krishna','Arjuna is in despair and asks Krishna what he should do.'],
+   ['4 · Krishna: do your duty','Krishna explains it is Arjuna’s <b>duty as a warrior</b> to fight for what is right and uphold <b>dharma</b> — without worrying about success or failure.']];
+  let i=0;
+  const draw=()=>{el.innerHTML=`<div class="wt">Arjuna’s dilemma (Bhagavad Gita)</div>
+  <svg viewBox="0 0 480 150" class="plot" style="max-width:520px"><rect x="2" y="2" width="476" height="146" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>
+   <circle cx="90" cy="80" r="20" fill="${i>=2?'#94a3b8':C.blue}"/><text x="90" y="118" text-anchor="middle" font-size="12" font-weight="800">Arjuna</text>
+   ${i>=1?`<g opacity="1">${[0,1,2,3].map(k=>`<circle cx="${350+k*30}" cy="${70+(k%2)*22}" r="11" fill="${C.red}" opacity=".8"/>`).join('')}<text x="395" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="${C.red}">friends &amp; relatives</text></g>`:''}
+   ${i>=2?`<text x="90" y="40" text-anchor="middle" font-size="12.5" fill="#475569">“What should I do?”</text>`:''}
+   ${i>=3?`<circle cx="210" cy="80" r="18" fill="${C.orange}"/><text x="210" y="118" text-anchor="middle" font-size="12" font-weight="800">Krishna</text><text x="210" y="40" text-anchor="middle" font-size="12.5" font-weight="800" fill="${C.orange}">“Do your duty.”</text><line x1="190" y1="80" x2="116" y2="80" stroke="${C.orange}" stroke-width="3"/>`:''}</svg>
+  <div class="readout"><b>${S[i][0]}</b><br>${S[i][1]}</div>
+  <div class="ctrls"><button class="btn small ghost" id="pv" ${i===0?'disabled':''}>← Back</button><button class="btn small" id="nx" ${i===3?'disabled':''}>Next →</button></div>
+  ${i===3?'<div class="key"><b>Meaning:</b> dharma can require a <b>hard choice</b>. Arjuna must protect righteousness even when it causes personal pain.</div>':''}`;
+    $('#pv',el).onclick=()=>{i--;draw()};$('#nx',el).onclick=()=>{i++;draw()}};draw()};
+
+/* ---- belief → society chain ---- */
+W.chain=el=>{
+  const B=[['Past actions','Karma: a person’s actions in a past life',C.orange],['Present status','A person’s social position was explained through past karma',C.blue],['Dharma','Duties connected to a person’s position in society',C.purple],['Future life','Following dharma was believed to improve a future condition',C.green]];
+  let pin=-1;
+  el.innerHTML=`<div class="wt">How belief and social structure were connected</div><div class="g"></div><div class="readout r"></div><div class="trap"><b>Careful:</b> explain this as <b>history</b>, not as a justification. The caste system restricted people and caused unequal treatment.</div>`;
+  loop(el,6000,p=>{const act=pin>=0?pin:Math.floor(p*4)%4;
+    $('.g',el).innerHTML=`<svg viewBox="0 0 480 120" class="plot" style="max-width:540px"><rect x="2" y="2" width="476" height="116" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>${B.map((b,i)=>`<g data-i="${i}" style="cursor:pointer"><rect x="${14+i*118}" y="26" width="104" height="58" rx="12" fill="${act===i?b[2]:'#e2e8f0'}"/><text x="${66+i*118}" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="${act===i?'#fff':'#475569'}">${b[0]}</text></g>${i<3?`<text x="${124+i*118}" y="60" font-size="20" fill="${C.gray}">→</text>`:''}`).join('')}<text x="240" y="108" text-anchor="middle" class="tick">tap a box to pin it</text></svg>`;
+    $('.r',el).innerHTML=`<b>${B[act][0]}:</b> ${B[act][1]}.`;
+    $$('g[data-i]',el).forEach(g=>g.onclick=()=>{pin=pin===+g.dataset.i?-1:+g.dataset.i})})};
+
+/* ---- Mauryan government ---- */
+W.govt=el=>{
+  let mode='central';
+  el.innerHTML=`<div class="wt">How the Mauryan Empire was governed</div><div class="ctrls"><button class="btn small" data-m="central">Mauryan: centralized</button><button class="btn small ghost" data-m="split">Before: small kingdoms</button></div><div class="g"></div><div class="readout r"></div>`;
+  loop(el,3000,p=>{
+    const c=mode==='central';
+    let s=`<svg viewBox="0 0 480 220" class="plot" style="max-width:520px"><rect x="2" y="2" width="476" height="216" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>`;
+    if(c){
+      s+=`<rect x="190" y="14" width="100" height="36" rx="10" fill="${C.orange}"/><text x="240" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">KING</text>`;
+      [70,240,410].forEach((x,i)=>{s+=`<line x1="240" y1="50" x2="${x}" y2="92" stroke="#94a3b8" stroke-width="2.5"/><rect x="${x-62}" y="92" width="124" height="34" rx="10" fill="#fff" stroke="${C.blue}" stroke-width="2"/><text x="${x}" y="114" text-anchor="middle" font-size="13" font-weight="700">Province ${i+1}</text><line x1="${x}" y1="126" x2="${x}" y2="156" stroke="#94a3b8" stroke-width="2.5"/><rect x="${x-62}" y="156" width="124" height="44" rx="10" fill="#eef4ff" stroke="${C.blue}"/><text x="${x}" y="174" text-anchor="middle" font-size="12" font-weight="700">Governor</text><text x="${x}" y="190" text-anchor="middle" font-size="11" fill="#475569">appointed by the king</text>`;
+        const q=(p+i*.2)%1;s+=`<circle cx="${240+(x-240)*Math.min(1,q*2)}" cy="${50+42*Math.min(1,q*2)}" r="5" fill="${C.red}"/>`});
+    }else{
+      [70,240,410].forEach((x,i)=>{s+=`<rect x="${x-52}" y="60" width="104" height="90" rx="12" fill="#fff" stroke="${C.gray}" stroke-dasharray="5 4" stroke-width="2"/><text x="${x}" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">Kingdom ${'ABC'[i]}</text><text x="${x}" y="118" text-anchor="middle" font-size="11.5" fill="#475569">own ruler</text>`});
+      s+=`<text x="155" y="108" font-size="18" fill="${C.red}" text-anchor="middle">⚔</text><text x="325" y="108" font-size="18" fill="${C.red}" text-anchor="middle">⚔</text><text x="240" y="196" text-anchor="middle" font-size="12.5" fill="${C.red}" font-weight="700">small kingdoms often fought each other</text>`}
+    $('.g',el).innerHTML=s+'</svg>';
+    $('.r',el).innerHTML=c?'The king divided the empire into <b>provinces</b> ruled by <b>governors the king appointed</b>. This <b>centralized</b> government let one king control a very large empire.':'Between 1500 and 400 B.C. India had many small kingdoms that often fought each other, so <b>lasting peace was difficult</b>.'});
+  $$('[data-m]',el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('[data-m]',el).forEach(x=>x.classList.toggle('ghost',x!==b))})};
+
+/* ---- Aśoka ---- */
+W.asoka=revealW('Aśoka: Buddhist ideals guide his rule',[
+ {i:'🏥',h:'Care for people &amp; animals',s:'welfare',c:C.green,t:'Aśoka set up <b>hospitals</b> for people <i>and</i> animals and ordered <b>trees and shelters along roads</b> so travelers had shade and rest. (This is <b>welfare</b>: something that aids well-being.)'},
+ {i:'🌏',h:'Spread Buddhism',s:'missionaries',c:C.orange,t:'He sponsored <b>Buddhist missionaries</b> who carried Buddhism through India and eventually to <b>China</b>.'},
+ {i:'⚖️',h:'Support righteousness',s:'teach people to be good',c:C.purple,t:'He hired <b>officials to teach the way of righteousness</b> (how to be good). He said he thought of all people as his children and wanted them to be happy.'},
+ {i:'💰',h:'Trade grew',s:'India prospered',c:C.blue,t:'Aśoka was more than a kind ruler: his kingdom <b>prospered</b> as India’s role in commerce grew — India became a major crossroads in a trade network.'}
+],'<b>Conversion</b> = a change from one belief to another. Aśoka was the <b>grandson</b> of Candragupta Maurya.');
+
+/* ---- Silk Road schematic ---- */
+const SK={Rome:[50,120],Persia:[190,92],Bactria:[330,108],China:[592,88],Pataliputra:[470,172],Port:[300,212]};
+function silkSVG(hl,live){
+  let s=`<svg viewBox="0 0 640 260" class="plot" style="max-width:680px"><rect x="2" y="2" width="636" height="256" rx="14" fill="#f8fbff" stroke="#dbe5f5"/>
+  <ellipse cx="390" cy="130" rx="118" ry="64" fill="${C.teal}" opacity=".13" stroke="${C.teal}" stroke-dasharray="6 5"/><text x="390" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="${C.teal}">Kushān Empire</text>
+  <path id="land" d="M50,120 L190,92 L330,108 L460,86 L592,88" fill="none" stroke="#b45309" stroke-width="3.5"/>
+  <path id="sea" d="M50,126 Q90,236 300,212" fill="none" stroke="${C.sky}" stroke-width="3" stroke-dasharray="7 6"/>
+  <path id="sea2" d="M300,212 L420,150 L592,88" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="2 5"/>`;
+  const lab={Rome:'Rome',Persia:'Persia',Bactria:'Bactria',China:'China',Pataliputra:'Pataliputra',Port:'W. coast ports'};
+  Object.entries(SK).forEach(([k,[x,y]])=>{const on=hl===k;s+=`<circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${on?C.red:'#1b2333'}" ${on?`stroke="#fff" stroke-width="3"`:''}/>${on?`<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="${C.red}" stroke-width="3"/>`:''}<text x="${x}" y="${y+(k==='Port'||k==='Pataliputra'?26:-18)}" text-anchor="middle" font-size="${on&&!live?20:12}" font-weight="800" fill="${on&&!live?C.red:C.ink}">${(on&&!live)?'?':lab[k]}</text>`});
+  return s+'<text x="628" y="252" text-anchor="end" class="tick">schematic map — not to scale</text></svg>';
+}
+W.silk=el=>{
+  let sea=true,sel='';
+  const INFO={Bactria:'<b>Bactria</b> (present-day Afghanistan): where the Kushāns began. One section of the Silk Road passed through the mountains northwest of India.',Rome:'<b>Roman Empire:</b> most trade through the Kushān Empire was between Rome and China.',China:'<b>China:</b> silk was China’s most valuable product — the road is named after it.',Persia:'<b>Persia:</b> invaders from Persia overran the Kushān kingdom in the 3rd century A.D. (and Zoroastrianism came from Persia).',Pataliputra:'<b>Pataliputra</b> (modern Patna, Ganges Valley): capital of the Mauryans and later of the Guptas.',Port:'<b>West-coast seaports:</b> sailors who understood Indian Ocean currents and monsoon winds could ship goods from the Mediterranean to here; then goods went overland to China.'};
+  el.innerHTML=`<div class="wt">The Silk Road through the Kushān Empire</div><div class="ctrls"><button class="btn small ${sea?'on':'ghost'}" id="sb">⛵ Sea route + monsoon winds</button>${Object.keys(INFO).map(k=>`<button class="btn small ghost" data-k="${k}">${k==='Port'?'Ports':k}</button>`).join('')}</div><div class="g"></div><div class="readout r">Brown line = <b>Silk Road</b> (land). Blue dashed = <b>sea route</b>. Moving dots = silk going west, goods going east. Tap a place name.</div>`;
+  const draw=p=>{$('.g',el).innerHTML=silkSVG(sel,true);const g=$('svg',el);
+    const L=$('#land',g),Sx=$('#sea',g),S2=$('#sea2',g);
+    if(!sea){Sx.style.display='none';S2.style.display='none'}
+    const add=(path,t,col,r=6)=>{const l=path.getTotalLength(),pt=path.getPointAtLength(l*t);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',r);c.setAttribute('fill',col);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2');g.appendChild(c)};
+    add(L,1-p,C.red);add(L,1-((p+.5)%1),C.red);add(L,p,C.blue);add(L,(p+.5)%1,C.blue);
+    if(sea){add(Sx,p,C.sky,5);add(Sx,(p+.5)%1,C.sky,5)}};
+  loop(el,7000,draw);
+  $('#sb',el).onclick=()=>{sea=!sea;$('#sb',el).className='btn small '+(sea?'on':'ghost')};
+  $$('[data-k]',el).forEach(b=>b.onclick=()=>{sel=b.dataset.k;$('.r',el).innerHTML=INFO[sel]})};
+
+W.kushanCulture=revealW('The Kushāns: a bridge between cultures',[
+ {i:'🛕',h:'Religion',s:'3 religions',c:C.purple,t:'The Kushāns practiced <b>Hinduism and Buddhism</b>, and also <b>Zoroastrianism</b>, which came from <b>Persia</b>.'},
+ {i:'🔤',h:'Language',s:'Greek alphabet',c:C.blue,t:'The <b>Greek alphabet</b> reached Bactria. The Kushāns <b>adapted it</b> for their own language.'},
+ {i:'📅',h:'Calendar',s:'sun + moon',c:C.orange,t:'They developed a calendar based on <b>both the sun and the moon</b>. It is the basis of the Indian calendar used today.'}
+],'<b>Think:</b> trade moves more than goods — it spreads ideas, languages, religions and inventions. The Kushāns stayed distinctly Indian while adapting ideas from outside.');
+
+/* ---- two Candra Guptas ---- */
+W.guptaNames=el=>{el.innerHTML=`<div class="wt">Two different rulers with almost the same name</div>
+ <div class="two"><div style="border-top:4px solid ${C.orange}"><h4 style="color:${C.orange}">Candragupta <u>Maurya</u></h4>• Founded the <b>Mauryan</b> Empire<br>• <b>324–301 B.C.</b><br>• Capital: Pataliputra<br>• Grandfather of Aśoka</div>
+ <div style="border-top:4px solid ${C.purple}"><h4 style="color:${C.purple}">Candra <u>Gupta</u></h4>• Founded the <b>Gupta</b> state<br>• <b>A.D. 320</b> (central Ganges Valley)<br>• Capital: Pataliputra<br>• Father of Samudra Gupta</div></div>
+ <div class="trap"><b>Exam trap:</b> they were <b>NOT related</b>. The Guptas put their capital at Pataliputra, the site of the <i>decaying</i> palace of the Mauryas.</div>
+ <div class="readout"><b>Gupta rulers to know:</b> Candra Gupta (founder) → son <b>Samudra Gupta</b> (expanded the empire; fierce warrior) → <b>Candra Gupta II</b> (reigned <b>A.D. 380–415</b>, golden age).</div>`};
+
+W.golden=revealW('Why historians call the Gupta era a “golden age”',[
+ {i:'🎨',h:'Arts &amp; religion',s:'Hindu + Buddhist',c:C.purple,t:'<b>Hindu and Buddhist arts flourished</b>, and many new temples and shrines were built.'},
+ {i:'🏙️',h:'Trade &amp; cities',s:'China · SE Asia · Mediterranean',c:C.teal,t:'Trade connected India with <b>China, Southeast Asia and the Mediterranean</b>. Cities famous for temples and prosperity grew along trade routes. Trade in cloth, salt and iron also grew inside India.'},
+ {i:'🪙',h:'Prosperity',s:'mines · land · profits',c:C.orange,t:'Rulers owned <b>gold and silver mines</b> and vast lands, and made large profits from trade. Much wealth came from <b>religious trade</b> (pilgrims).'},
+ {i:'🧳',h:'Pilgrims',s:'a person who travels to a holy place',c:C.blue,t:'<b>Pilgrims</b> came from across India and as far as China to visit Hindu and Buddhist centers, supporting religious trade.'},
+ {i:'📖',h:'Evidence: Faxian',s:'Chinese Buddhist monk',c:C.green,t:'<b>Faxian</b>, a Buddhist monk from China, visited India looking for documents about the Buddha’s teachings. He described the Gupta rulers’ respect for Buddhism and the empire’s <b>prosperity</b>.'}
+],'A <b>classical civilization</b> = a society that served as a model of excellence and had lasting value.');
+
+W.cmp=tableW('Compare the three empires',['','Mauryan','Kushān','Gupta'],[
+ ['When','324 B.C.','1st century A.D.','A.D. 320'],
+ ['Where','Ganges Valley · capital Pataliputra','Began in Bactria (Afghanistan); spread across N. India, Pakistan, Central Asia','Central Ganges Valley · capital Pataliputra; loose control of central India'],
+ ['Memory trick','FIRST big (pan-Indian) empire','TRADE (Silk Road)','GOLDEN AGE'],
+ ['People','Candragupta Maurya · Aśoka','Nomadic warriors from Bactria','Candra Gupta · Samudra Gupta · Candra Gupta II'],
+ ['Strength','Strong central government; Aśoka’s Buddhist welfare policies; trade','Silk Road wealth; mixed cultures; sun-moon calendar','Arts, science, math, trade, pilgrims; gold and silver mines'],
+ ['How it ended','Declined after Aśoka died (232 B.C.); last ruler killed 183 B.C.','Persian invaders overran it (3rd century A.D.)','Huns invaded (late 400s); short revival mid-600s; then collapsed']
+]);
+
+/* ---- literature, architecture ---- */
+W.lit=revealW('Indian literature',[
+ {i:'📿',h:'Vedas',s:'earliest literature',c:C.purple,t:'The <b>earliest surviving Indian literature</b>: hymns, stories, charms (and rituals and spiritual thought). Passed down <b>orally</b> by trained specialists for centuries; only written down in modern times.'},
+ {i:'⚔️',h:'Mahabharata',s:'epic · war of cousins',c:C.red,t:'A huge <b>epic about a war between cousins</b> for control of a kingdom. The longest poem in any written language. Contains the <b>Bhagavad Gita</b>, whose teaching is to focus on the <b>moral rightness of an action</b>, not on success or failure.'},
+ {i:'🏹',h:'Ramayana',s:'epic · Rama &amp; Sita',c:C.green,t:'An epic about <b>Rama</b>, a ruler forced into exile, and his effort to <b>rescue his wife Sita</b> from a demon-king. Shorter than the Mahabharata.'},
+ {i:'☁️',h:'Kālidāsa',s:'Gupta-era poet',c:C.blue,t:'A famous Gupta-era author. His poem <b>The Cloud Messenger</b> is still one of the most popular Sanskrit poems.'}
+],'The epics celebrate heroic deeds, preserve information about early Indian culture, and are filled with <b>religious and moral lessons</b>.');
+
+const svgPillar='<svg width="64" height="70" viewBox="0 0 64 70"><rect x="26" y="22" width="12" height="44" fill="#d6b98c"/><rect x="20" y="62" width="24" height="6" fill="#b89968"/><ellipse cx="32" cy="16" rx="13" ry="9" fill="#c9a46c"/><circle cx="26" cy="12" r="3" fill="#8a6a3b"/></svg>';
+const svgStupa='<svg width="64" height="70" viewBox="0 0 64 70"><path d="M8 58 A24 30 0 0 1 56 58 Z" fill="#e8dcc4" stroke="#b89968" stroke-width="2"/><rect x="26" y="20" width="12" height="6" fill="#b89968"/><line x1="32" y1="6" x2="32" y2="20" stroke="#8a6a3b" stroke-width="3"/><rect x="4" y="58" width="56" height="6" fill="#b89968"/></svg>';
+const svgRock='<svg width="64" height="70" viewBox="0 0 64 70"><path d="M4 66 L14 14 L50 10 L60 66 Z" fill="#a8977a"/><path d="M20 66 V42 A8 8 0 0 1 36 42 V66 Z" fill="#3b2f1f"/><path d="M42 66 V48 A5 5 0 0 1 52 48 V66 Z" fill="#3b2f1f"/></svg>';
+W.arch=revealW('Buddhist-inspired architecture',[
+ {i:svgPillar,h:'Pillar',s:'stone marker on roads',c:C.orange,t:'<b>Pillars</b>: stone markers along roads, often topped by a <b>carved lion</b>, built to mark sites of events in the Buddha’s life. (Polished sandstone, up to 50 tons and 50 feet.)'},
+ {i:svgStupa,h:'Stupa',s:'mound with a spire',c:C.teal,t:'<b>Stupa</b>: a mound-like structure (built like a burial mound) that originally held a <b>relic of the Buddha</b> (such as a lock of hair); it became a place of devotion. Legend says Aśoka ordered <b>84,000</b> of them.'},
+ {i:svgRock,h:'Rock chamber',s:'rooms carved in cliffs',c:C.purple,t:'<b>Rock chamber</b>: rooms <b>carved out of rock cliffs</b> to house monks and to serve as a hall for religious ceremonies.'}
+],'The wish to spread the ideas of Gautama Buddha inspired these structures, beginning in Aśoka’s time.');
+
+/* ---- zero & numerals ---- */
+W.numerals=el=>{
+  const ST=[['India','Mathematicians introduce the <b>concept of zero</b> and the symbol <b>0</b>. Āryabhata (Gupta) uses algebra.'],['Arab scholars','After Arabs conquered parts of India in the <b>8th century A.D.</b>, Arab scholars <b>adopted</b> the Indian number system.'],['Europe','European traders borrowed it from the Arabs. It spread through Europe in the <b>1200s</b> — today’s <b>Indian-Arabic numerals</b>.']];
+  el.innerHTML=`<div class="wt">How the number system traveled</div><div class="g"></div>${slider('Journey (drag me)','st',0,2,0.01,0,'').replace('class="sl"','class="sl hidev"')}<div class="ctrls"><button class="btn small green" id="pl">▶ Play</button></div><div class="readout r"></div><div class="key"><b>Exam fact:</b> India’s most important mathematical contribution was the <b>concept of zero</b> and the number system that spread around the world.</div>`;
+  const draw=()=>{const s=val(el,'st'),idx=Math.min(2,Math.round(s)),x=80+s*160;
+    $('.g',el).innerHTML=`<svg viewBox="0 0 480 150" class="plot" style="max-width:520px"><rect x="2" y="2" width="476" height="146" rx="14" fill="#f8fbff" stroke="#dbe5f5"/><line x1="80" y1="70" x2="400" y2="70" stroke="#cbd5e1" stroke-width="4"/>
+    ${ST.map((t,i)=>`<circle cx="${80+i*160}" cy="70" r="${i===idx?24:18}" fill="${i===idx?[C.orange,C.teal,C.purple][i]:'#e2e8f0'}"/><text x="${80+i*160}" y="${i===idx?75:74}" text-anchor="middle" font-size="12" font-weight="800" fill="${i===idx?'#fff':'#475569'}">${['India','Arabs','Europe'][i]}</text>`).join('')}
+    <g transform="translate(${x},70)"><circle r="0"/></g><text x="${Math.max(125,Math.min(355,x))}" y="125" text-anchor="middle" font-size="20" font-weight="800" fill="${C.ink}">0 1 2 3 4 5 6 7 8 9</text><text x="${x}" y="30" text-anchor="middle" font-size="24">➜</text></svg>`;
+    $('.r',el).innerHTML=`<b>${ST[idx][0]}:</b> ${ST[idx][1]}`};
+  draw();bind(el,draw);
+  $('#pl',el).onclick=()=>{setVal(el,'st',0);draw();runAnim(el,5500,p=>{setVal(el,'st',p*2);draw()})}};
+
+/* ---- vocabulary flashcards ---- */
+W.vocab=revealW('Key words — tap to check yourself',[
+ {h:'varnas',c:C.purple,t:'The <b>four classes</b> the ancient Vedic Aryans saw as the ideal social order (class, not skin color).'},
+ {h:'caste system',c:C.red,t:'Rigid categories <b>based on birth</b> and occupation that fix a person’s station in society.'},
+ {h:'Hinduism',c:C.orange,t:'The major Indian religious system; origins in the beliefs of the Aryans who settled in India after 1500 B.C.'},
+ {h:'Brahman',c:C.indigo,t:'The <b>ultimate reality</b> / Great World Soul.'},
+ {h:'atman',c:C.blue,t:'The <b>individual self</b> / soul that seeks union with Brahman.'},
+ {h:'yoga',c:C.green,t:'“Union.” A method of training meant to lead to <b>oneness with Brahman</b>. Four paths: knowledge, love, work, meditation.'},
+ {h:'reincarnation',c:C.teal,t:'The <b>rebirth</b> of an individual’s soul in a different form after death.'},
+ {h:'karma',c:C.orange,t:'The <b>force generated by a person’s actions</b> that determines how the person will be reborn.'},
+ {h:'dharma',c:C.purple,t:'<b>Duty, law and right conduct</b> that establishes and sustains order.'},
+ {h:'Vedas',c:C.red,t:'The earliest surviving Indian literature: <b>hymns</b>, stories/charms, rituals and spiritual thought. Passed down <b>orally</b> by specialists.'},
+ {h:'conversion',c:C.blue,t:'A <b>change from one belief or form to another</b> (Aśoka’s conversion to Buddhism).'},
+ {h:'welfare',c:C.green,t:'Something that <b>aids or promotes well-being</b> (hospitals, rest shelters).'},
+ {h:'Silk Road',c:C.teal,t:'Trade routes from the <b>Mediterranean Sea to China</b> where silk was a major trade good.'},
+ {h:'pilgrim',c:C.purple,t:'A person who <b>travels to a shrine or holy place</b>.'}
+]);
+
+/* ---- hero ---- */
+function hero(el){
+  loop(el,6000,p=>{
+    const a=Math.floor(p*3),pulse=i=>i===a?1:.35;
+    el.innerHTML=`<svg viewBox="0 0 440 112" class="plot" style="max-width:460px"><rect x="6" y="6" width="428" height="100" rx="14" fill="#fff7ed" stroke="#fed7aa"/>
+    <g opacity="${pulse(0)}" transform="translate(52,24)"><rect x="18" y="14" width="10" height="44" fill="#c9a46c"/><ellipse cx="23" cy="10" rx="12" ry="8" fill="#b4883f"/><rect x="10" y="56" width="26" height="6" fill="#a3763a"/><text x="23" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">Mauryan</text></g>
+    <g opacity="${pulse(1)}" transform="translate(172,24)"><path d="M0 40 H92" stroke="#b45309" stroke-width="3"/><circle cx="${8+((p*3)%1)*76}" cy="40" r="6" fill="${C.teal}"/><rect x="26" y="20" width="40" height="22" rx="6" fill="${C.teal}" opacity=".25"/><text x="46" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">Kushān</text></g>
+    <g opacity="${pulse(2)}" transform="translate(320,22)"><circle cx="38" cy="30" r="24" fill="none" stroke="${C.purple}" stroke-width="6"/><text x="38" y="40" text-anchor="middle" font-size="30" font-weight="800" fill="${C.purple}">0</text><text x="38" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">Gupta</text></g>
+    <path d="M118 52 l18 0 m-6 -5 l6 5 -6 5 M262 52 l18 0 m-6 -5 l6 5 -6 5" stroke="#9a3412" stroke-width="2" fill="none"/></svg>`})}
+
+
+/* ============ STEPS REGISTRY ============ */
+const STEPS={};
+const LESSONS=['M1','M2','M3','M4','M5','M6'];
+const ORDER={};LESSONS.forEach(l=>ORDER[l]=[]);
+const LNAME={
+  M1:'1 · Early India: Society (Varnas &amp; Caste)',
+  M2:'2 · Hindu Beliefs &amp; Ideas',
+  M3:'3 · The Mauryan Empire',
+  M4:'4 · The Kushān &amp; Gupta Empires',
+  M5:'5 · Indian Achievements',
+  M6:'6 · Putting It All Together'
+};
+function learn(id,lesson,title,html,widget){STEPS[id]={id,type:'learn',lesson,title,html,widget};ORDER[lesson].push(id)}
+function Q(id,lesson,topic,gen,opts={}){STEPS[id]={id,type:'q',lesson,topic,gen,diff:!!opts.diff,isOpen:!!opts.open};ORDER[lesson].push(id)}
+const mc=(prompt,options,o={})=>Object.assign({kind:'mc',prompt,options,ans:o.ans??0},o);
+const num=(prompt,answer,unit,o={})=>Object.assign({kind:'num',prompt,answer,unit,tol:o.tol??0},o);
+const so=(prompt,items,cats,o={})=>Object.assign({kind:'sort',prompt,items,cats},o);
+const ord=(prompt,items,o={})=>Object.assign({kind:'order',prompt,items},o);
+const openQ=(prompt,rubric,o={})=>Object.assign({kind:'open',prompt,rubric},o);
+const V=(...fns)=>()=>pick(fns)();
+const subset=(arr,n)=>shuffle(arr).slice(0,n);
+
+/* ==================== MODULE 1: SOCIETY ==================== */
+learn('l1_1','M1','The big picture: Early India (1500–400 B.C.)',`
+<p>Between <b>1500 B.C. and 400 B.C.</b>, <b>Aryan</b> communities spread through India and interacted with the <b>Dravidian (Indus Valley) peoples</b>. The result was a <b>new Indian culture</b> with a unique <b>social class system</b> and the <b>Hindu religion</b>.</p>
+<div class="key"><b>Remember:</b> Aryas first appear in northwest India around <b>1500 B.C.</b> &nbsp;·&nbsp; <b>Family</b> was the basic unit of society &nbsp;·&nbsp; the Aryan idea of an ideal society produced social institutions and divisions that <i>emerged</i> and lasted (with some changes) to today.</div>
+<p class="mut" style="font-size:14px"><b>Academic words:</b> <i>emerge</i> = appear or rise · <i>process</i> = a series of actions that lead to an end. (B.C. and B.C.E. mean the same thing.)</p>
+<p>Use the timeline below to see where this fits in the whole story. You will keep coming back to it.</p>`,el=>W.timeline(el,{view:'all',start:-1500}));
+Q('q1_a','M1','Early India: the big picture',V(
+  ()=>mc('What helped a new Indian culture emerge between 1500 B.C. and 400 B.C.?',['Aryan communities interacted with Dravidian (Indus Valley) peoples','Greek armies settled across all of India','Chinese traders founded the first empire','The Silk Road was opened by the Kushāns'],{explain:'Aryan and Dravidian (Indus Valley) peoples interacted, creating a new culture with a social class system and the Hindu religion.'}),
+  ()=>mc('Which two things were features of the new culture that developed in India?',['A unique social class system and the Hindu religion','A single national army and Buddhism only','A written law code and Christianity','Silk production and the Greek alphabet'],{explain:'The Aryan–Dravidian mix produced a social class system (varnas and later the caste system) and Hinduism.'})));
+Q('q1_b','M1','Early India: the big picture',()=>mc('Around when do the <b>aryas</b> first appear in northwest India?',['Around 1500 B.C.','Around 1500 A.D.','Around 400 B.C.','Around A.D. 320'],{explain:'The aryas (“noble”) first appear in northwest India sometime around 1500 B.C.'}));
+Q('q1_c','M1','Early India: the big picture',()=>mc('What was the <b>basic unit</b> of society in ancient India?',['The family','The village council','The army','The temple'],{explain:'Life in ancient India centered on the family.'}));
+
+learn('l1_2','M1','The four varnas',`
+<p>The Aryans believed society was divided into four <b>varnas</b>. Here <i>varna</i> (“color”) means <b>class or classification — NOT skin color</b>. It was the ideal social order for the ancient Vedic Aryans.</p>
+<div class="trap"><b>Exam trap:</b> “Varna meant skin color” is <b>FALSE</b> in this lesson. Varna = class / classification.</div>
+<p>Tap each card and say the role out loud before you reveal it.</p>`,W.varna);
+Q('q1_d','M1','The four varnas',V(
+  ()=>mc('What does <b>varna</b> mean in this lesson?',['Class or classification','Skin color','A type of temple','A language'],{explain:'Varna (“color”) here means class or classification. It did NOT refer to skin color.'}),
+  ()=>mc('True or false: In the source, <i>varna</i> meant skin color.',['False — it meant class or classification','True'],{fixed:true,explain:'False. Varna means class/classification, not skin color.'})));
+Q('q1_e','M1','The four varnas',V(
+  ()=>mc('Which varna included the <b>priests</b>?',['Brahmins','Kshatriyas','Vaisyas','Sudras'],{explain:'Brahmins were the priests, first among the varnas, who performed religious rituals.'}),
+  ()=>mc('Which varna’s duty was to <b>serve the other three</b> classes?',['Sudras','Brahmins','Kshatriyas','Vaisyas'],{explain:'The Sudras served the other three classes and helped keep society stable.'}),
+  ()=>mc('Which varna was made up of <b>warrior-administrators</b> who governed and protected?',['Kshatriyas','Brahmins','Vaisyas','Sudras'],{explain:'Kshatriyas = warriors and administrators.'})));
+Q('q1_f','M1','The four varnas',()=>so('Match each role to its varna.',shuffle([['Performed religious rituals',0],['Governed and protected',1],['Artisans, farmers and herders',2],['Served the other three groups',3]]),['Brahmins','Kshatriyas','Vaisyas','Sudras'],{explain:'Brahmins = priests · Kshatriyas = warriors/administrators · Vaisyas = artisans, farmers, herders · Sudras = served the others.'}));
+Q('q1_g','M1','The four varnas',()=>mc('Which varna made up the <b>majority of the population</b>?',['Vaisyas (artisans, farmers, herders)','Brahmins','Kshatriyas','Sudras'],{explain:'The Vaisyas (“folk”) — artisans, farmers and herders — were the majority.'}),{diff:true});
+
+learn('l1_3','M1','The caste system',`
+<p>Over centuries a <b>rigid social structure</b> developed. It linked with the varna system but used <b>many fixed groups based on birth</b> (<i>jati</i>), family background, occupation and local traditions.</p>
+<div class="key">The caste system influenced <b>jobs</b>, <b>marriage</b> and <b>social contact</b> — almost every part of daily life.</div>
+<p><b>Historical inequality:</b> people called “Untouchables” were treated as being outside the caste system. Many now call themselves <b>Dalit</b>, “the oppressed.” This system caused unequal treatment. <span class="mut">(The word “caste” comes from <i>casta</i>, used by Portuguese newcomers to western India in the late 15th–early 16th century.)</span></p>`,W.caste);
+Q('q1_h','M1','The caste system',V(
+  ()=>mc('The caste system was based mainly on…',['Birth and occupation','Wealth and education','Religion only','Skin color'],{explain:'Caste = rigid categories based on birth (jati) and occupation.'}),
+  ()=>mc('Which of these best describes the <b>caste system</b>?',['Many rigid groups that people were born into','Four broad classes of priests, warriors, farmers and servants','A government with provinces and governors','A set of Buddhist rules'],{explain:'The caste system = many fixed birth groups. (The four broad classes are the varnas.)'})));
+Q('q1_i','M1','The caste system',()=>mc('Which three parts of daily life did the caste system affect?',['Jobs, marriage and social contact','Taxes, language and clothing','Education, travel and religion','Farming, trade and war'],{explain:'It determined what jobs people could have, whom they could marry, and with whom they could socialize.'}));
+Q('q1_j','M1','The caste system',()=>mc('Many people once called “Untouchables” now call themselves…',['Dalit — “the oppressed”','Brahmins — “the priests”','Kshatriyas — “the protectors”','Aryas — “the noble”'],{explain:'Dalit means “the oppressed.” They were treated as outside the caste system.'}));
+Q('q1_k','M1','The caste system',()=>mc('Why should we describe the caste system as a <b>historical system of inequality</b>?',['It restricted people by birth and caused unequal treatment','It gave everyone equal chances','It only affected priests','It was invented by the Greeks'],{explain:'People were placed in fixed groups by birth, which limited their jobs, marriages and contact with others and led to unequal treatment.'}),{diff:true});
+
+learn('l1_4','M1','Varna vs caste: the exam comparison',`
+<p>Students often confuse these two terms. Learn the difference, then use <b>both</b> in an exam answer.</p>
+<div class="key"><b>Strong exam sentence:</b> “The varna system described <b>four broad social classes</b>, while the caste system placed people in <b>many rigid groups based largely on birth</b>.”</div>`,tableW('Varna vs caste system',['','Varna','Caste system'],[
+ ['How many groups?','Four broad classes','Many local, fixed birth groups'],
+ ['Main idea','An ideal social classification','A rigid social structure tied to birth'],
+ ['Exam clue','Brahmins, Kshatriyas, Vaisyas, Sudras','Jobs, marriage, social contact']]));
+Q('q1_l','M1','Varna vs caste',()=>so('Does each description fit <b>varna</b> or the <b>caste system</b>?',subset([['Four broad classes',0],['Many local, fixed birth groups',1],['An ideal social classification',0],['Affected jobs, marriage and social contact',1],['Brahmins, Kshatriyas, Vaisyas, Sudras',0],['A rigid structure tied to birth',1]],6),['Varna','Caste system'],{explain:'Varna = 4 broad classes (ideal classification). Caste = many rigid birth groups affecting daily life.'}));
+Q('q1_m','M1','Varna vs caste',()=>openQ('Give <b>two differences</b> between the varna system and the caste system. Use both terms in your answer.',['<b>Varna:</b> four broad classes (Brahmins, Kshatriyas, Vaisyas, Sudras); an ideal social classification.','<b>Caste:</b> many rigid groups based on birth (jati) and occupation.','Caste affected <b>jobs, marriage and social contact</b>.','Model: “The varna system described four broad social classes, while the caste system placed people in many rigid groups based largely on birth.”'],{}),{open:true});
+learn('l1_5','M1','Key points: Society',`<ul><li>1500–400 B.C.: Aryans + Dravidian (Indus Valley) peoples → new Indian culture. Family = basic unit.</li><li><b>Varnas</b> (class, not skin color): Brahmins (priests) · Kshatriyas (warriors/administrators) · Vaisyas (artisans, farmers, herders — the majority) · Sudras (served the other three).</li><li><b>Caste system:</b> many rigid groups by birth; affected jobs, marriage, social contact.</li><li><b>Dalit</b> = “the oppressed” — people treated as outside the system. A historical system of inequality.</li></ul>`);
+
+/* ==================== MODULE 2: BELIEFS ==================== */
+learn('l2_1','M2','Where Hinduism came from: the Vedas',`
+<p>Hinduism and Buddhism both began in India. <b>Western scholars</b> believe Hindu teachings owe much to the religion of the <b>aryas</b> (“noble”), who first appear in northwest India c. 1500 B.C. <b>Many Indian scholars</b> disagree: they argue Hinduism came from tribes or cultures originating <b>inside the Indian subcontinent</b>.</p>
+<div class="key"><b>The Vedas</b> (“Wisdom”): collections of <b>hymns, rituals and spiritual thought</b>, passed down <b>orally for centuries</b> by learned priests. They were <b>not written down until modern times</b>.</div>
+<p class="mut" style="font-size:14px">Hinduism = the major Indian religious system, and it is still the religion of most Indians.</p>`);
+Q('q2_a','M2','The Vedas',V(
+  ()=>mc('What are the <b>Vedas</b>?',['Collections of hymns, rituals and spiritual thought','Two great Indian epics about wars','Buddhist temples','Stone pillars along roads'],{explain:'The Vedas are collections of hymns, rituals and spiritual thought (the earliest surviving Indian literature).'}),
+  ()=>mc('How were the Vedas preserved for centuries?',['Passed down orally by learned priests','Carved into stone pillars','Printed in books','Painted on temple walls'],{explain:'Specialists passed them on orally; they were only written down in modern times.'})));
+Q('q2_b','M2','Origins of Hinduism',()=>mc('Which statement about the <b>origins of Hinduism</b> is correct?',['Western scholars link it to the aryas; many Indian scholars say it began inside the subcontinent','All scholars agree it came from Greece','It began in China and spread west','It was founded by Aśoka'],{explain:'Scholars disagree: Western scholars point to the aryas; many Indian scholars point to peoples already in the subcontinent.'}),{diff:true});
+
+learn('l2_2','M2','Brahman and atman',`
+<p>Early Hindus believed in <b>one force in the universe</b>: the ultimate reality called <b>Brahman</b> (the “Great World Soul”). The <b>individual self</b> is the <b>atman</b>. It is the atman’s duty to seek Brahman, and by doing so the self merges with Brahman after death.</p>
+<div class="trap"><b>Exam trap:</b> <b>Brahman</b> (ultimate reality) ≠ <b>Brahma</b> (the creator god). Also ≠ <b>Brahmin</b> (a priest). Vocabulary questions love this!</div>`,W.brahman);
+Q('q2_c','M2','Brahman and atman',V(
+  ()=>mc('Which term means the <b>individual self</b> or soul?',['Atman','Brahman','Brahma','Dharma'],{explain:'The atman is the individual self; it seeks union with Brahman.'}),
+  ()=>mc('Which term means the <b>ultimate reality</b> (Great World Soul)?',['Brahman','Atman','Brahma','Karma'],{explain:'Brahman is the ultimate reality, the Great World Soul.'})));
+Q('q2_d','M2','Brahman and atman',()=>so('Which term fits each description?',shuffle([['The ultimate reality',0],['The Great World Soul',0],['The individual self or soul',1],['Seeks union with the ultimate reality',1],['The creator god',2],['One of three chief gods',2]]),['Brahman','Atman','Brahma'],{explain:'Brahman = ultimate reality · atman = individual self · Brahma = creator god.'}));
+Q('q2_e','M2','Brahman and atman',()=>mc('What is the <b>difference between Brahma and Brahman</b>?',['Brahma is the creator god; Brahman is the ultimate reality','Brahma is the individual soul; Brahman is a priest','They are two spellings of the same word','Brahma is a yoga path; Brahman is a temple'],{explain:'Brahma = creator god. Brahman = the ultimate reality (Great World Soul).'}),{diff:true});
+
+learn('l2_3','M2','Yoga: the search for union',`
+<p><b>Yoga</b> means <b>“union.”</b> It is a method of training meant to lead to <b>oneness with Brahman</b>. Because people are different, Hindus developed <b>four types</b> (paths) of yoga:</p>
+<div class="two"><div><b>Knowledge</b> — learning and understanding</div><div><b>Love</b> — devotion and love</div><div><b>Work</b> — right action and service</div><div><b>Meditation</b> — stilling the mind</div></div>
+<div class="key">The final goal of every path: <b>leave behind the cycle of earthly life</b> and unite the individual soul with the Great World Soul (Brahman).</div>`,W.yoga);
+Q('q2_f','M2','Yoga',()=>so('Match each path of yoga to what it focuses on.',shuffle([['Learning and understanding',0],['Devotion and love',1],['Right action and service',2],['Stilling the mind',3]]),['Knowledge','Love','Work','Meditation'],{explain:'Four paths: knowledge (learning), love (devotion), work (right action and service), meditation (stilling the mind).'}));
+Q('q2_g','M2','Yoga',V(
+  ()=>mc('What does the word <b>yoga</b> mean, and what is its goal?',['“Union” — oneness with Brahman','“Duty” — following your varna','“Rebirth” — a new life','“Wisdom” — learning the Vedas'],{explain:'Yoga means union. Its goal is oneness with Brahman and freedom from the cycle of earthly life.'}),
+  ()=>mc('Which path of yoga focuses on <b>stilling the mind</b>?',['Meditation','Knowledge','Love','Work'],{explain:'The path of meditation seeks to still the mind and achieve oneness with Brahman.'})));
+
+learn('l2_4','M2','Gods and devotion',`
+<p>Most Indians could not easily relate to the ideal of union with an abstract Brahman. They wanted a <b>more concrete form of salvation</b>. So Hinduism came to have many <b>humanlike gods and goddesses</b>. The three chief gods:</p>
+<div class="three"><div><b>Brahma</b><br>the <b>Creator</b></div><div><b>Vishnu</b><br>the <b>Preserver</b></div><div><b>Shiva</b><br>the <b>Destroyer</b></div></div>
+<p>Many Hindus thought of the gods as <b>different expressions of the one ultimate reality, Brahman</b>. Through devotion at a Hindu temple people sought salvation <i>and</i> everyday needs.</p>`,W.gods);
+Q('q2_h','M2','Gods and devotion',()=>so('Match each chief Hindu god to his role.',shuffle([['Creator',0],['Preserver',1],['Destroyer',2]]),['Brahma','Vishnu','Shiva'],{explain:'Brahma creates, Vishnu preserves, Shiva destroys.'}));
+Q('q2_i','M2','Gods and devotion',()=>mc('Why did Hinduism come to have many humanlike gods and goddesses?',['Most people needed a more concrete way to express devotion and seek salvation','The Greeks required it','Brahman was no longer important','Aśoka ordered new temples'],{explain:'Many Indians could not easily relate to the ideal of union with Brahman, so gods and goddesses gave them a way to express religious feelings.'}),{diff:true});
+
+learn('l2_5','M2','Reincarnation',`
+<p>By the <b>sixth century B.C.</b> the idea of <b>reincarnation</b> had appeared in Hinduism: the individual soul is <b>reborn in a different form</b> after death. After many existences, the soul reaches its final goal — <b>union with Brahman</b>.</p>
+<p class="mut" style="font-size:14px">The Bhagavad Gita (India’s great religious poem) gives the picture of a soul leaving a worn-out body the way a person changes old clothes. (The handout words it the other way round — remember the idea: <b>the soul continues, the body ends</b>.)</p>`,W.cycle);
+Q('q2_j','M2','Reincarnation',V(
+  ()=>mc('What is <b>reincarnation</b>?',['The rebirth of an individual’s soul in a different form after death','The union of the atman with Brahman','A duty linked to your varna','A kind of yoga'],{explain:'Reincarnation = rebirth of the soul in a different form after death.'}),
+  ()=>mc('By which century B.C. had the idea of reincarnation appeared in Hinduism?',['The sixth century B.C.','The first century B.C.','The tenth century B.C.','The third century A.D.'],{explain:'By the sixth century B.C. reincarnation had appeared.'})));
+Q('q2_k','M2','Reincarnation',()=>ord('Put the reincarnation cycle in order.',['A person lives (the atman experiences earthly life)','The body dies, but the atman continues','The soul is reborn in a new existence','Final goal: union with Brahman ends the cycle'],{explain:'Live → die → reborn → (final goal) union with Brahman ends the cycle of earthly life.'}));
+Q('q2_l','M2','Reincarnation',()=>mc('What is the <b>final spiritual goal</b> in the source?',['Union with Brahman, ending the cycle of earthly life','Becoming a Brahmin','Building a temple','Winning a battle'],{explain:'After many lives the soul reaches union with Brahman and leaves the cycle of earthly life.'}));
+
+learn('l2_6','M2','Karma and dharma',`
+<p><b>Karma</b> is the force generated by a person’s actions that determines <b>how they will be reborn</b>. Dharma is the <b>duty, law and right conduct</b> that establishes and sustains order. Everyone’s duties differ depending on their position in society.</p>
+<div class="key"><b>Memory clue:</b> Karma asks, “<i>What results from my actions?</i>” Dharma asks, “<i>What duty or right conduct should I follow?</i>”</div>
+<p class="mut" style="font-size:14px">Extra detail: Brahmins were classified as the most advanced souls and held to higher expectations (for example, not eating meat). The cow is respected as a sacred animal.</p>`,tableW('Karma vs dharma',['','Karma','Dharma'],[
+ ['Meaning','Force generated by your actions','Duty, law and right conduct'],
+ ['Question it answers','What results from my actions?','What duty should I follow?'],
+ ['Link to rebirth','Helps decide how you are reborn','Acting by your duty can improve a future life']]));
+Q('q2_m','M2','Karma and dharma',V(
+  ()=>mc('Which term means <b>duty, law and right conduct</b>?',['Dharma','Karma','Atman','Yoga'],{explain:'Dharma = duty, law, right conduct that sustains order.'}),
+  ()=>mc('Which term links a person’s <b>actions</b> to their <b>future rebirth</b>?',['Karma','Dharma','Brahman','Varna'],{explain:'Karma = the force of actions that decides how you are reborn.'})));
+Q('q2_n','M2','Karma and dharma',()=>so('Karma or dharma?',subset([['“What results from my actions?”',0],['“What duty should I follow?”',1],['Helps decide how you will be reborn',0],['Divine law that requires everyone to do their duty',1],['Duties differ depending on a person’s position in society',1],['A force created by what you do in this life',0]],6),['Karma','Dharma'],{explain:'Karma = result of actions (rebirth). Dharma = duty and right conduct.'}));
+Q('q2_o','M2','Karma and dharma',()=>mc('According to the source, how did <b>karma</b> explain a person’s current status?',['It was seen as the result of the person’s actions in a past existence','It was decided by the king','It was random chance','It was set by trade'],{explain:'Hinduism taught that nothing happened by accident: current status came from actions in a past life.'}),{diff:true});
+
+learn('l2_7','M2','Arjuna’s dilemma (Bhagavad Gita)',`
+<p>The <b>Bhagavad Gita</b> uses a story to show why dharma matters. <b>Arjuna</b>, a warrior, was in despair as he prepared for battle because many of his <b>friends and relatives</b> were in the opposing army. He asked the god <b>Krishna</b> what he should do. Krishna explained that it was his <b>duty as a warrior</b> to fight for what is right and <b>uphold dharma</b> — without worrying about the result.</p>
+<div class="key"><b>Meaning:</b> dharma can require a <b>difficult choice</b>; Arjuna must protect righteousness even when it causes personal pain.</div>`,W.arjuna);
+Q('q2_p','M2','Arjuna and dharma',V(
+  ()=>mc('Why did Krishna tell Arjuna to fight?',['It was Arjuna’s duty as a warrior to uphold dharma','Krishna wanted a bigger army','Arjuna’s relatives had asked for war','Aśoka ordered it'],{explain:'Krishna said Arjuna’s duty as a warrior was to protect righteousness (dharma).'}),
+  ()=>mc('Why was Arjuna in despair before the battle?',['Many of his friends and relatives were in the opposing army','He had lost his weapons','His army was much smaller','He wanted to become a priest'],{explain:'He would have to fight friends and relatives, so he asked Krishna what to do.'})));
+Q('q2_q','M2','Arjuna and dharma',()=>mc('How does Arjuna’s story show the meaning of <b>dharma</b>?',['Dharma can require a hard choice: doing your duty even when it is painful','Dharma means avoiding all conflict','Dharma means gaining wealth','Dharma means leaving your family'],{explain:'Arjuna must act as a warrior and uphold righteousness even though it causes personal pain.'}),{diff:true});
+Q('q2_r','M2','Arjuna and dharma',()=>ord('Put the story of Arjuna in order.',['Arjuna prepares to fight in a battle','He sees friends and relatives in the opposing army','He feels despair and asks Krishna what to do','Krishna tells him to do his duty as a warrior'],{explain:'Prepares → sees relatives → despair and asks Krishna → Krishna: do your duty.'}));
+
+learn('l2_8','M2','Belief and social structure',`
+<p>The source explains that <b>religious ideas and social structure became connected</b>. This chain is an important long-answer idea:</p>
+<ol><li><b>Karma</b> linked a person’s <b>past actions</b> to their <b>present condition</b>.</li><li>A person’s <b>social position</b> was explained through past karma.</li><li>A person had <b>duties (dharma)</b> connected to that position.</li><li>Following dharma was believed to <b>improve a future life</b> (reincarnation).</li></ol>`,W.chain);
+Q('q2_s','M2','Belief and society',()=>mc('Which sentence best links <b>karma, dharma and reincarnation</b> to social structure?',['People’s present position was explained by past karma, and following dharma was believed to improve a future life','Everyone had the same duties regardless of position','Karma was decided by the king and dharma by trade','Reincarnation meant leaving India'],{explain:'Karma explained present status, dharma set duties, and following dharma could improve a future life.'}),{diff:true});
+Q('q2_t','M2','Belief and society',()=>openQ('Use <b>karma, dharma and reincarnation</b> to explain how belief and social structure were connected in ancient India. Write at least four sentences.',['<b>Reincarnation:</b> the soul is reborn after death.','<b>Karma:</b> actions in past lives explained a person’s <b>present status</b> / position in society.','<b>Dharma:</b> a person had <b>duties</b> connected to their position (e.g., a warrior’s duty in the Gita).','Following dharma could <b>improve a future life</b>.','Historical thinking: explain, do not justify — the caste system <b>restricted people and caused unequal treatment</b>.'],{}),{open:true,diff:true});
+Q('q2_u','M2','Karma and dharma',()=>openQ('Explain the difference between <b>karma</b> and <b>dharma</b>. Use Arjuna as an example.',['<b>Karma</b> = force of a person’s actions that affects rebirth.','<b>Dharma</b> = duty, law and right conduct.','<b>Arjuna</b> faces a painful choice; Krishna says his dharma is to act as a warrior and uphold righteousness.','Strong answer defines each word first, then explains its importance with a fact.'],{}),{open:true});
+learn('l2_9','M2','Key points: Hindu beliefs',`<ul><li><b>Vedas:</b> hymns, rituals, spiritual thought; oral for centuries.</li><li><b>Brahman</b> = ultimate reality · <b>atman</b> = individual self · <b>Brahma</b> = creator god.</li><li><b>Yoga</b> = union; 4 paths (knowledge, love, work, meditation).</li><li><b>Brahma</b> creator · <b>Vishnu</b> preserver · <b>Shiva</b> destroyer.</li><li><b>Reincarnation</b> (by 6th century B.C.) → goal: union with Brahman.</li><li><b>Karma</b> = actions → rebirth · <b>dharma</b> = duty / right conduct.</li><li><b>Arjuna &amp; Krishna:</b> do your duty as a warrior.</li></ul>`);
+
+/* ==================== MODULE 3: MAURYAN ==================== */
+learn('l3_1','M3','From small kingdoms to the first empire',`
+<p>Between 1500 and 400 B.C., <b>small kingdoms often fought each other</b>, so lasting peace was difficult. Then came outsiders:</p>
+<ul><li><b>After 400 B.C.:</b> the <b>Persians</b> extended their empire into western India.</li><li><b>327 B.C.:</b> <b>Alexander the Great</b> entered northwest India, but his soldiers <b>refused to keep fighting</b>, so he left.</li><li><b>After Alexander:</b> the small kingdoms of northern India <b>worked together</b>. This opened the way for the first pan-Indian empire: the <b>Mauryan Empire</b> (founded <b>324 B.C.</b>).</li></ul>
+<div class="key"><b>Cause and effect:</b> foreign pressure weakened old kingdoms, while cooperation among northern kingdoms opened the way for the Mauryans.</div>`,el=>W.timeline(el,{view:'maur',start:-400}));
+Q('q3_a','M3','Background to the Mauryans',()=>mc('Why was <b>lasting peace</b> difficult in India between 1500 and 400 B.C.?',['Small kingdoms often fought each other','The Mauryans controlled everything','The Huns had invaded','The Silk Road was closed'],{explain:'India was divided into many small kingdoms that often fought each other.'}));
+Q('q3_b','M3','Background to the Mauryans',()=>ord('Put these events in order.',['Small kingdoms fight each other','Persians extend their empire into western India','Alexander the Great enters northwest India (327 B.C.)','Candragupta Maurya founds the Mauryan Empire (324 B.C.)'],{explain:'Small kingdoms → Persians (after 400 B.C.) → Alexander (327 B.C.) → Mauryan Empire (324 B.C.).'}),{diff:true});
+Q('q3_c','M3','Background to the Mauryans',()=>mc('What was the <b>first pan-Indian empire</b>?',['The Mauryan Empire','The Kushān Empire','The Gupta Empire','The Persian Empire'],{explain:'The Mauryan Empire — the first empire to unite most of India.'}));
+Q('q3_d','M3','Background to the Mauryans',()=>num('Alexander the Great entered northwest India in 327 B.C. The Mauryan Empire was founded in 324 B.C. How many <b>years</b> later was the Mauryan Empire founded?',3,'years',{explain:'327 − 324 = <b>3 years</b>. (Counting down: B.C. years get smaller as time moves forward.)'}));
+
+learn('l3_2','M3','Candragupta Maurya and central government',`
+<p><b>Candragupta Maurya</b> founded the new state and ruled <b>324–301 B.C.</b> He drove out foreign forces and made <b>Pataliputra</b> (modern Patna) in the <b>Ganges Valley</b> his capital.</p>
+<p>The first Indian empire was <b>highly centralized</b>: the king divided the empire into <b>provinces</b> ruled by <b>governors the king appointed</b>.</p>
+<p class="mut" style="font-size:14px">Extra detail: <b>Megasthenes</b>, the Greek ambassador to the court, reported that Candragupta feared assassination despite his large army and secret police (his food was tasted by someone else, and he never slept two nights in a row in the same bed).</p>`,W.govt);
+Q('q3_e','M3','Candragupta Maurya & government',V(
+  ()=>mc('Who founded the Mauryan Empire?',['Candragupta Maurya','Aśoka','Candra Gupta','Samudra Gupta'],{explain:'Candragupta Maurya founded it in 324 B.C.'}),
+  ()=>mc('What was the capital of the Mauryan Empire?',['Pataliputra','Bactria','Rome','Persia'],{explain:'Pataliputra, in the Ganges Valley (modern Patna).'})));
+Q('q3_f','M3','Candragupta Maurya & government',()=>num('Candragupta Maurya ruled from 324 B.C. to 301 B.C. For how many <b>years</b> did he rule?',23,'years',{explain:'324 − 301 = <b>23 years</b>.'}));
+Q('q3_g','M3','Candragupta Maurya & government',()=>mc('How was the Mauryan Empire governed?',['A strong central government: the king, provinces, and governors appointed by the king','Many independent kings who shared power','A council of priests only','Local villages with no central ruler'],{explain:'Highly centralized: king → provinces → governors the king appointed.'}));
+Q('q3_h','M3','Candragupta Maurya & government',()=>ord('Put the Mauryan chain of government in order from top to bottom.',['The king','The provinces of the empire','Governors appointed by the king'],{explain:'King → provinces → governors appointed by the king.'}));
+Q('q3_i','M3','Candragupta Maurya & government',()=>mc('Who was <b>Megasthenes</b>?',['A Greek ambassador to the Mauryan court','A Chinese monk who visited the Guptas','A Mauryan governor','A Hindu god'],{explain:'Megasthenes was the Greek ambassador who described Candragupta’s fear of assassination.'}),{diff:true});
+
+learn('l3_3','M3','Aśoka: Buddhism, welfare and trade',`
+<p><b>Aśoka</b>, the <b>grandson</b> of Candragupta Maurya, is considered by many the greatest ruler in India’s history. After his <b>conversion</b> (a change in belief) to <b>Buddhism</b>, he used Buddhist ideals to guide his rule:</p>
+<ul><li><b>Welfare</b> — hospitals for people and animals; trees and shelters along roads.</li><li><b>Spreading Buddhism</b> — missionaries across India and eventually to China.</li><li><b>Righteousness</b> — officials to teach people how to be good.</li></ul>
+<div class="key"><b>Aśoka in one sentence:</b> Aśoka used religion to shape government, welfare policies and the spread of Buddhism.</div>`,W.asoka);
+Q('q3_j','M3','Aśoka',()=>mc('Which action best shows <b>Aśoka’s Buddhist ideals</b>?',['Building rest shelters and hospitals','Appointing governors','Expanding the Silk Road','Defeating Alexander the Great'],{explain:'Hospitals and rest shelters show concern for the welfare of people and animals.'}));
+Q('q3_k','M3','Aśoka',()=>so('Which part of Aśoka’s rule is each action?',shuffle([['Built hospitals for people and animals',0],['Ordered shade trees and rest shelters along roads',0],['Sponsored missionaries who went to China',1],['Sent Buddhist missionaries through India',1],['Hired officials to teach people to be good',2]]),['Welfare (care for people &amp; animals)','Spreading Buddhism','Supporting righteousness'],{explain:'Welfare: hospitals, trees, shelters. Spreading Buddhism: missionaries. Righteousness: officials who taught people how to live rightly.'}));
+Q('q3_l','M3','Aśoka',V(
+  ()=>mc('How was Aśoka related to Candragupta Maurya?',['He was his grandson','He was his father','He was his enemy','They were not related'],{explain:'Aśoka was the grandson of Candragupta Maurya.'}),
+  ()=>mc('What does <b>conversion</b> mean in “Aśoka’s conversion to Buddhism”?',['A change from one belief to another','A war against another empire','A new tax law','A trip to China'],{explain:'Conversion = the change from one belief or form to another.'})));
+Q('q3_m','M3','Aśoka',()=>mc('What does the word <b>welfare</b> mean?',['Something that aids or promotes well-being','A kind of tax','A Buddhist holy book','A trade route'],{explain:'Welfare = something that aids or promotes well-being (hospitals and rest shelters supported it).'}));
+Q('q3_n','M3','Aśoka',()=>openQ('In 2–3 sentences, explain how <b>Aśoka’s conversion to Buddhism</b> shaped his rule. Use at least one vocabulary word.',['Accurate fact: he set up <b>hospitals</b> and rest shelters / sponsored <b>missionaries</b> / hired officials to teach righteousness.','Clear explanation: his Buddhist ideals guided his government.','Vocabulary: <b>conversion</b>, <b>welfare</b>.','Model: “Aśoka’s conversion to Buddhism shaped his rule because he supported welfare through hospitals and rest shelters, while missionaries spread Buddhism across India and beyond.”'],{}),{open:true,diff:true});
+
+learn('l3_4','M3','Decline of the Mauryan Empire',`
+<p>The empire did not stay united after Aśoka. <b>232 B.C.:</b> Aśoka died and the Mauryan Empire began to <b>decline</b>. <b>183 B.C.:</b> the <b>last Mauryan ruler was killed</b> by one of his military leaders, and India fell into <b>disunity</b> again.</p>
+<div class="key"><b>Mauryan Empire in one line:</b> strong central government → Aśoka’s Buddhist policies → expanding trade → decline after Aśoka’s death.</div>`,el=>W.timeline(el,{view:'maur',start:-232}));
+Q('q3_o','M3','Decline of the Mauryans',()=>mc('How did the Mauryan Empire end?',['It declined after Aśoka died, and the last ruler was killed by a military leader in 183 B.C.','Alexander the Great conquered it','The Huns destroyed it','It joined the Gupta Empire'],{explain:'After Aśoka’s death (232 B.C.) the empire declined; in 183 B.C. its last ruler was killed.'}));
+Q('q3_p','M3','Decline of the Mauryans',()=>num('Aśoka died in 232 B.C. The last Mauryan ruler was killed in 183 B.C. How many <b>years</b> later was that?',49,'years',{explain:'232 − 183 = <b>49 years</b>.'}));
+learn('l3_5','M3','Key points: Mauryan Empire',`<ul><li>Founded <b>324 B.C.</b> by <b>Candragupta Maurya</b>; capital <b>Pataliputra</b> (Ganges Valley).</li><li><b>Centralized</b>: king → provinces → governors appointed by the king.</li><li><b>Aśoka</b> (grandson): Buddhism, hospitals, rest shelters, missionaries; trade grew.</li><li>Declined after Aśoka died (<b>232 B.C.</b>); last ruler killed <b>183 B.C.</b></li></ul>`);
+
+/* ==================== MODULE 4: KUSHAN & GUPTA ==================== */
+learn('l4_1','M4','The Kushāns: location = power',`
+<p>After the Mauryans fell, new kingdoms arose along the edges of India in <b>Bactria</b> (present-day Afghanistan). In the <b>first century A.D.</b> nomadic warriors seized power and set up the <b>Kushān</b> kingdom. For about <b>two centuries</b> it spread across northern India, Pakistan, Afghanistan and Central Asia.</p>
+<div class="key"><b>Why rich?</b> Trade between the <b>Roman Empire and China</b> passed through the Kushān Empire along the <b>Silk Road</b> (named for China’s most valuable product, silk). Sailors also learned to use <b>ocean currents and monsoon winds</b> to reach India’s west coast by sea.</div>`,W.silk);
+Q('q4_a','M4','The Kushāns',V(
+  ()=>mc('Where did the Kushāns begin?',['In Bactria (present-day Afghanistan)','In the Ganges Valley','In Rome','On the coast of China'],{explain:'The Kushāns began in Bactria and spread across northern India, Pakistan, Afghanistan and Central Asia.'}),
+  ()=>mc('Why did the Kushān Empire <b>prosper</b>?',['Trade between the Roman Empire and China passed through it along the Silk Road','It had the largest army in the world','It controlled all of the gold mines','It built the first stupas'],{explain:'Their location on the Silk Road made them rich.'})));
+Q('q4_b','M4','The Kushāns',()=>mc('Why is it called the <b>Silk Road</b>?',['It is named after China’s most valuable product, silk','It was paved with silk','It was built by the Silk Emperor','Silk was banned there'],{explain:'The Silk Road got its name from China’s most valuable product — silk.'}));
+Q('q4_c','M4','The Kushāns',()=>mc('What does <b>Silk Road</b> mean as a vocabulary word?',['Trade routes from the Mediterranean Sea to China where silk was a major trade good','A road built by Aśoka','A river route along the Ganges','A pilgrim’s path to a temple'],{explain:'The Silk Road = trade routes from the Mediterranean to China where silk was a major good.'}));
+Q('q4_d','M4','The Kushāns',()=>{const t=pick(['Bactria','Pataliputra']);return mc(t==='Bactria'?'Which place is marked with a red “?” on this schematic map? <i>Hint: it is where the Kushāns began (present-day Afghanistan).</i>':'Which place is marked with a red “?” on this schematic map? <i>Hint: it was the capital of both the Mauryans and the Guptas.</i>',t==='Bactria'?['Bactria','Pataliputra','Rome','China']:['Pataliputra','Bactria','Rome','China'],{fig:silkSVG(t,false),explain:t==='Bactria'?'Bactria (present-day Afghanistan) lies northwest of India, between Persia and China on the Silk Road.':'Pataliputra (modern Patna) is in the Ganges Valley.'})},{diff:true});
+
+learn('l4_2','M4','The Kushāns: a bridge between cultures',`
+<p>Because it lay between influential cultures — <b>China, Persia and the Roman Empire</b> — the Kushān Empire was shaped by its neighbors, yet it kept a <b>distinctly Indian culture</b>.</p>
+<div class="key"><b>Think:</b> trade moves more than goods. It also spreads ideas, languages, religions and inventions.</div>
+<p><b>The end:</b> the Kushān kingdom ended in the <b>third century A.D.</b> when <b>invaders from Persia</b> overran it.</p>`,W.kushanCulture);
+Q('q4_e','M4','Kushān culture',()=>mc('Which religion from <b>Persia</b> did the Kushāns practice, along with Hinduism and Buddhism?',['Zoroastrianism','Christianity','Islam','Judaism'],{explain:'The Kushāns also practiced Zoroastrianism from Persia.'}));
+Q('q4_f','M4','Kushān culture',()=>so('Which Kushān cultural feature is each?',shuffle([['Adapted the Greek alphabet for their language',0],['Calendar based on both the sun and the moon',1],['Practiced Hinduism, Buddhism and Zoroastrianism',2]]),['Language','Calendar','Religion'],{explain:'Language: Greek alphabet adapted. Calendar: sun + moon (basis of today’s Indian calendar). Religion: three religions.'}));
+Q('q4_g','M4','Kushān culture',()=>mc('What does Kushān history show about trade?',['Trade spreads ideas, languages, religions and inventions as well as goods','Trade only moves goods','Trade makes empires weaker','Trade ended when Aśoka died'],{explain:'The Kushāns borrowed and adapted ideas from the cultures their trade reached.'}),{diff:true});
+Q('q4_h','M4','Kushān culture',()=>mc('How did the Kushān kingdom <b>end</b>?',['Invaders from Persia overran it in the third century A.D.','The Huns defeated it in the 400s','Aśoka conquered it','It was peacefully merged into the Mauryan Empire'],{explain:'Persian invaders overran the Kushāns in the third century A.D.'}));
+
+learn('l4_3','M4','The Guptas: rise and rulers',`
+<p>In <b>A.D. 320</b>, a local prince named <b>Candra Gupta</b> created a new state in the <b>central Ganges Valley</b>. He made <b>alliances</b> with other powerful families and put his capital at <b>Pataliputra</b>, the site of the decaying Mauryan palace. His son <b>Samudra Gupta</b> expanded the empire. The Guptas became the most influential force in <b>northern India</b>, with loose control over <b>central India</b> — the greatest Indian state since the Mauryans.</p>
+<div class="trap"><b>Exam trap:</b> Candra Gupta (Gupta founder) was <b>not related</b> to Candragupta Maurya!</div>`,W.guptaNames);
+Q('q4_i','M4','The Guptas',V(
+  ()=>mc('Who founded the Gupta state, and when?',['Candra Gupta, in A.D. 320','Candragupta Maurya, in 324 B.C.','Samudra Gupta, in A.D. 415','Aśoka, in 232 B.C.'],{explain:'Candra Gupta created the Gupta state in A.D. 320 in the central Ganges Valley.'}),
+  ()=>mc('Which statement about the two rulers with similar names is correct?',['Candra Gupta (Gupta) was not related to Candragupta Maurya','Candra Gupta was Candragupta Maurya’s son','They were the same person','Candragupta Maurya founded the Gupta Empire'],{explain:'The founder of the Gupta Empire was not related to the earlier Candragupta Maurya.'})));
+Q('q4_j','M4','The Guptas',()=>mc('Which Gupta ruler <b>expanded the empire</b> into surrounding areas?',['Samudra Gupta','Aśoka','Candragupta Maurya','Faxian'],{explain:'Samudra Gupta, son of Candra Gupta, expanded the empire.'}));
+Q('q4_k','M4','The Guptas',()=>num('Candra Gupta II reigned from A.D. 380 to A.D. 415. For how many <b>years</b> did he reign?',35,'years',{explain:'415 − 380 = <b>35 years</b>.'}));
+
+learn('l4_4','M4','Gupta golden age, pilgrims and decline',`
+<p>During Candra Gupta II’s reign (<b>A.D. 380–415</b>) the Guptas created a <b>golden age</b> of Indian culture. The empire became a <b>classical civilization</b>: a society that was a model of excellence with lasting value.</p>
+<p><b>Decline:</b> <b>Nomadic Huns</b> invaded from the northwest in the <b>late fifth century A.D.</b> and gradually weakened the empire. A military commander briefly revived it in the <b>mid-seventh century</b>, but after his death it <b>collapsed</b>. North India would not be reunited for hundreds of years.</p>`,W.golden);
+Q('q4_l','M4','Gupta golden age',()=>mc('Why do historians call the Gupta era a <b>golden age</b>?',['Hindu and Buddhist arts flourished, trade and cities grew, and the rulers were prosperous','It had no wars at all','It was the first pan-Indian empire','Silk was invented there'],{explain:'Arts, trade, science and prosperity flourished; the Guptas created a classical civilization.'}));
+Q('q4_m','M4','Gupta golden age',()=>mc('Much of Gupta wealth came from… (choose the best answer)',['Trade, gold and silver mines, land, and religious trade from pilgrims','Only taxes on farmers','Conquering Rome','Selling Buddhist relics'],{explain:'Rulers owned gold and silver mines and vast lands, and profited from trade, including religious trade.'}));
+Q('q4_n','M4','Gupta golden age',V(
+  ()=>mc('What is a <b>pilgrim</b>?',['A person who travels to a shrine or other holy place','A Buddhist missionary','A trade ship','A Gupta ruler'],{explain:'A pilgrim travels to a holy place. Pilgrims supported Gupta religious trade.'}),
+  ()=>mc('Who was <b>Faxian</b>?',['A Chinese Buddhist monk who visited India and described Gupta prosperity','A Gupta king','A Greek ambassador','A Mauryan governor'],{explain:'Faxian, a Chinese Buddhist monk, wrote about the Gupta rulers’ respect for Buddhism and the empire’s prosperity.'})));
+Q('q4_o','M4','Gupta decline',()=>mc('What weakened the Gupta Empire?',['Invasions by the nomadic Huns in the late fifth century A.D.','Alexander the Great','Persian invaders in the third century','Aśoka’s death'],{explain:'Hun invasions gradually reduced Gupta power; after a short revival the empire collapsed.'}));
+Q('q4_p','M4','Gupta decline',()=>mc('What was the <b>result</b> of the Gupta collapse?',['North India was not reunited for hundreds of years','The Mauryan Empire returned','The Kushāns took over all of India','The Silk Road closed forever'],{explain:'After the Gupta collapse, North India stayed divided for hundreds of years.'}),{diff:true});
+
+learn('l4_5','M4','Compare the three empires',`<p>The most useful study table in the lesson. Cover the answers and test yourself.</p><div class="key"><b>Memory trick:</b> Mauryan = <b>FIRST</b> big empire · Kushān = <b>TRADE</b> routes · Gupta = <b>GOLDEN AGE</b>.</div>`,W.cmp);
+Q('q4_q','M4','Compare the empires',()=>{const pool=[['Founded in 324 B.C. at Pataliputra',0],['Aśoka was its greatest ruler',0],['Its last ruler was killed in 183 B.C.',0],['Wealthy from Silk Road trade',1],['Overrun by Persian invaders',1],['Adapted the Greek alphabet; practiced Zoroastrianism',1],['A golden age of Hindu and Buddhist arts',2],['Faxian praised its prosperity',2],['Weakened by Hun invasions',2],['Candra Gupta II ruled A.D. 380–415',2]];return so('Which empire does each clue describe?',subset(pool,7),['Mauryan','Kushān','Gupta'],{explain:'Mauryan = first big empire (Aśoka). Kushān = Silk Road, mixed cultures. Gupta = golden age, Huns.'})});
+Q('q4_r','M4','Compare the empires',V(
+  ()=>mc('Which empire is remembered for <b>Silk Road trade</b>?',['Kushān','Mauryan','Gupta','Persian'],{explain:'Kushān = trade routes (Silk Road).'}),
+  ()=>mc('Which empire is remembered as the <b>first big pan-Indian empire</b>?',['Mauryan','Kushān','Gupta','Hun'],{explain:'Mauryan = first big empire.'}),
+  ()=>mc('Which empire is remembered for a <b>golden age</b> of culture, science and math?',['Gupta','Mauryan','Kushān','Persian'],{explain:'Gupta = golden age.'})));
+Q('q4_s','M4','Compare the empires',()=>ord('Put these events in order (earliest first).',['Aśoka dies (232 B.C.)','The Kushān kingdom is set up (1st century A.D.)','Candra Gupta creates the Gupta state (A.D. 320)','Huns begin invading (late 400s A.D.)'],{explain:'232 B.C. → 1st century A.D. → A.D. 320 → late 400s A.D.'}),{diff:true});
+Q('q4_t','M4','Compare the empires',()=>mc('What did <b>all three empires</b> have in common?',['Each increased India’s political, economic or cultural influence, but each eventually faced decline or invasion','Each was founded by the same family','Each was ruled by Buddhists only','Each lasted over a thousand years'],{explain:'Synthesize: all three expanded India’s influence, but all eventually declined or were invaded.'}),{diff:true});
+Q('q4_u','M4','Compare the empires',()=>openQ('Explain how <b>trade</b> helped shape <b>one empire</b> (Kushān or Gupta). Use at least one vocabulary word.',['Kushān: Roman–China <b>Silk Road</b> trade passed through, so the Kushāns prospered; trade also brought ideas (Greek alphabet, Zoroastrianism).','OR Gupta: trade with China, Southeast Asia and the Mediterranean; cities grew; rulers profited; <b>pilgrims</b> brought religious trade.','Vocabulary: <b>Silk Road</b> or <b>pilgrim</b>.','Strong answer = accurate fact + clear explanation + correct vocabulary.'],{}),{open:true,diff:true});
+learn('l4_6','M4','Key points: Kushān &amp; Gupta empires',`<ul><li><b>Kushān:</b> began in Bactria; 1st century A.D.; about 2 centuries; <b>Silk Road</b> (Rome ↔ China); Hinduism, Buddhism, Zoroastrianism; Greek alphabet adapted; sun-moon calendar; ended by Persian invaders (3rd century A.D.).</li><li><b>Gupta:</b> A.D. 320, Candra Gupta (not related to Candragupta Maurya); Samudra Gupta; Candra Gupta II (380–415) = golden age; pilgrims; Faxian; Huns (late 400s); collapse after short revival.</li></ul>`);
+
+/* ==================== MODULE 5: ACHIEVEMENTS ==================== */
+learn('l5_1','M5','Literature: sacred texts and epic stories',`
+<p>Religion strongly influenced India’s most important early literature. Tap each work and check yourself.</p>`,W.lit);
+Q('q5_a','M5','Indian literature',()=>so('Which work fits each description?',shuffle([['Earliest surviving Indian literature: hymns, stories, charms',0],['An epic about a war between cousins',1],['Includes the Bhagavad Gita',1],['Rama rescues his wife Sita from a demon-king',2],['Gupta poet who wrote The Cloud Messenger',3],['Passed down orally by specialists',0]]),['Vedas','Mahabharata','Ramayana','Kālidāsa'],{explain:'Vedas = oldest literature (oral). Mahabharata = war of cousins + Bhagavad Gita. Ramayana = Rama and Sita. Kālidāsa = Gupta poet.'}));
+Q('q5_b','M5','Indian literature',V(
+  ()=>mc('What is the <b>Mahabharata</b> about?',['A war between cousins for control of a kingdom','A king who lost his wife to a demon','The life of the Buddha','The founding of the Gupta Empire'],{explain:'The Mahabharata describes a war between cousins; it contains the Bhagavad Gita.'}),
+  ()=>mc('What is the <b>Ramayana</b> about?',['Rama, a ruler forced into exile, who rescues his wife Sita from a demon-king','A war between cousins','The spread of Buddhism to China','The invention of zero'],{explain:'The Ramayana tells of Rama’s exile and his rescue of Sita.'})));
+Q('q5_c','M5','Indian literature',()=>mc('What is the <b>Bhagavad Gita’s</b> teaching about taking action?',['Focus on the moral rightness of the act, not on success or failure','Always avoid fighting','Seek wealth first','Copy the Greeks'],{explain:'In the Gita, Krishna tells Arjuna not to worry about success or failure but only about the moral rightness of the act.'}),{diff:true});
+Q('q5_d','M5','Indian literature',()=>mc('What is the Gupta-era poet <b>Kālidāsa</b> remembered for?',['The Cloud Messenger, a very popular Sanskrit poem','The Mahabharata','Discovering zero','Building the first stupa'],{explain:'Kālidāsa wrote The Cloud Messenger.'}));
+Q('q5_e','M5','Indian literature',()=>mc('What do the epics <b>preserve</b>, besides stories of heroes?',['Religious and moral lessons and information about early Indian culture','Maps of the Silk Road','Laws of the Mauryan government','Records of Hun invasions'],{explain:'The epics are filled with religious and moral lessons and preserve information about early Indian culture.'}));
+
+learn('l5_2','M5','Architecture: faith built in stone',`
+<p>The spread of Buddhism inspired great architecture, starting in <b>Aśoka’s</b> time, when Buddhism became the state religion. Three structures served religious purposes:</p>`,W.arch);
+Q('q5_f','M5','Architecture',()=>so('Which structure does each description fit?',shuffle([['Stone marker along roads, topped by a carved lion',0],['Mound-like structure that held a relic of the Buddha',1],['Rooms carved from a cliff for monks',2],['Became a place of devotion, topped by a spire',1],['Hall for religious ceremonies carved out of rock',2],['Marked sites of events in the Buddha’s life',0]]),['Pillar','Stupa','Rock chamber'],{explain:'Pillar = marker with lion. Stupa = relic mound. Rock chamber = rooms carved in cliffs.'}));
+Q('q5_g','M5','Architecture',()=>mc('What <b>inspired</b> the great architecture of the Mauryan period and after?',['The desire to spread the ideas of the Buddha (Buddhism)','Roman engineers','The Silk Road','The Huns'],{explain:'Buddhism inspired pillars, stupas and rock chambers.'}));
+Q('q5_h','M5','Architecture',()=>mc('A stupa was originally built to…',['House a relic of the Buddha, such as a lock of hair','Protect a trade route','Train soldiers','Store grain'],{explain:'A stupa was originally meant to house a relic of the Buddha and became a place of devotion.'}));
+Q('q5_i','M5','Architecture',()=>mc('According to legend, how many stupas did Aśoka order to be built?',['84,000','840','8,400,000','84'],{explain:'Legend says Aśoka ordered 84,000 stupas throughout India.'}),{diff:true});
+
+learn('l5_3','M5','Science and mathematics',`
+<p><b>Astronomy:</b> ancient Indians charted the stars and recognized that <b>Earth is a sphere</b> that <b>rotates on its axis</b> and <b>revolves around the sun</b>.</p>
+<p><b>Mathematics</b> was their most important contribution. <b>Āryabhata</b>, the most famous Gupta mathematician, was one of the first scientists known to use <b>algebra</b>. Indian mathematicians introduced the <b>concept of zero</b> and the symbol <b>0</b>.</p>
+<p>After Arabs conquered parts of India in the 8th century A.D., Arab scholars adopted the Indian number system; European traders borrowed it from the Arabs, and it spread through Europe in the <b>1200s</b>. Today it is called the <b>Indian-Arabic numerical system</b>.</p>`,W.numerals);
+Q('q5_j','M5','Science & mathematics',V(
+  ()=>mc('What was India’s <b>most important mathematical contribution</b>?',['The concept of zero and the number system that spread around the world','The first calendar','The Silk Road','The pillar'],{explain:'Exam fact: the concept of zero and the number system.'}),
+  ()=>mc('Who was <b>Āryabhata</b>?',['A Gupta mathematician who used algebra','A Mauryan king','A Chinese pilgrim','A Kushān trader'],{explain:'Āryabhata was the most famous mathematician of the Gupta Empire.'})));
+Q('q5_k','M5','Science & mathematics',()=>ord('Put the journey of the Indian number system in order.',['Indian mathematicians introduce zero and the 0 symbol','Arab scholars adopt the Indian number system','European traders borrow it from the Arabs (spread in the 1200s)'],{explain:'India → Arab scholars → Europe. Today: Indian-Arabic numerals.'}));
+Q('q5_l','M5','Science & mathematics',()=>mc('What did Indian astronomers recognize about Earth?',['It is a sphere that rotates on its axis and revolves around the sun','It is flat and still','It is at the center of the universe','It is shaped like a cube'],{explain:'They knew Earth is a sphere, spins on its axis, and goes around the sun.'}));
+Q('q5_m','M5','Science & mathematics',()=>num('In which century did Indian numbers spread through Europe? Type the year at the start of that century (for example, 1900 for the 1900s).',1200,'(the 1200s)',{explain:'It spread through Europe in the <b>1200s</b>.'}));
+Q('q5_n','M5','Achievements',()=>openQ('How did <b>religion</b> influence India’s cultural achievements? Give <b>three examples</b>.',['<b>Literature:</b> the Vedas, Mahabharata (with the Bhagavad Gita) and Ramayana are full of religious and moral lessons.','<b>Architecture:</b> Buddhism inspired pillars, stupas and rock chambers; temples and shrines served religious purposes.','<b>Other:</b> the Gupta golden age of Hindu and Buddhist arts; pilgrims; missionaries.','Strong answer names the achievement, then connects it to religion.'],{}),{open:true,diff:true});
+learn('l5_4','M5','Key points: Achievements',`<ul><li><b>Literature:</b> Vedas · Mahabharata (war of cousins; Bhagavad Gita) · Ramayana (Rama &amp; Sita) · Kālidāsa (The Cloud Messenger).</li><li><b>Architecture:</b> pillar (lion), stupa (Buddha relic), rock chamber (monks).</li><li><b>Math &amp; science:</b> zero · Āryabhata · algebra · India → Arabs → Europe (1200s) · Earth is a sphere that rotates and orbits the sun.</li></ul>`);
+
+/* ==================== MODULE 6: SYNTHESIS ==================== */
+learn('l6_1','M6','The whole story',`<p>Before the final questions, replay the story. Press play and name each event <b>before</b> you read it.</p><div class="key"><b>Two lessons, one story:</b> Lesson 1 explains the <i>ideas</i> (varna, caste, Hinduism). Lesson 3 explains the <i>empires and achievements</i> that grew out of those ideas and out of Buddhism and trade.</div>`,el=>W.timeline(el,{view:'all',start:-1500}));
+Q('q6_a','M6','Timeline',()=>ord('Put these events in order (earliest first).',['Aryas appear in northwest India (c. 1500 B.C.)','Alexander the Great enters northwest India (327 B.C.)','Aśoka dies (232 B.C.)','Candra Gupta creates the Gupta state (A.D. 320)'],{explain:'1500 B.C. → 327 B.C. → 232 B.C. → A.D. 320.'}),{diff:true});
+Q('q6_b','M6','Who’s who',()=>so('Match each person to the right group.',subset([['Candragupta Maurya',0],['Aśoka',0],['Megasthenes',0],['Samudra Gupta',1],['Candra Gupta II',1],['Āryabhata',1],['Faxian',1],['Arjuna',2],['Krishna',2],['Rama',2]],8),['Mauryan era','Gupta era','Hindu epics'],{explain:'Mauryan: Candragupta Maurya, Aśoka, Megasthenes. Gupta: Samudra Gupta, Candra Gupta II, Āryabhata, Faxian. Epics: Arjuna, Krishna (Mahabharata/Gita), Rama (Ramayana).'}),{diff:true});
+Q('q6_c','M6','Vedas — an exam trap',()=>mc('Different handouts describe the <b>Vedas</b> a little differently. Which answer is safe for an exam?',['The earliest surviving Indian literature: hymns, stories/charms, rituals and spiritual thought, passed down orally by priests','A set of Buddhist temples built by Aśoka','A war between cousins for a kingdom','The Gupta number system'],{explain:'Lesson 1 says “hymns, rituals and spiritual thought”; Lesson 3 says “hymns, stories and charms.” Combine them: earliest literature, hymns, passed down orally.'}),{diff:true});
+Q('q6_d','M6','Linking the lessons',()=>mc('How do <b>Lesson 1 and Lesson 3</b> connect through the Bhagavad Gita?',['Arjuna’s dilemma (dharma) comes from the Bhagavad Gita, a section of the Mahabharata epic','The Gita was written by Aśoka','The Gita describes the Silk Road','The Gita is a Buddhist law code'],{explain:'The Bhagavad Gita is the most famous section of the Mahabharata and teaches dharma through Arjuna and Krishna.'}),{diff:true});
+Q('q6_e','M6','Linking the lessons',()=>mc('Which religions began in India and shaped its history?',['Hinduism and Buddhism','Christianity and Islam','Zoroastrianism and Judaism','Hinduism and Zoroastrianism'],{explain:'Hinduism and Buddhism both began in India (Zoroastrianism came from Persia).'}));
+Q('q6_f','M6','Linking the lessons',()=>mc('Which empire’s ruler used <b>religion in government</b>?',['Mauryan — Aśoka, who followed Buddhist ideals','Kushān — who banned all religions','Gupta — who rejected Buddhism','None of them'],{explain:'Aśoka used Buddhist ideals to guide his rule (hospitals, shelters, missionaries, righteousness).'}));
+Q('q6_g','M6','Exit ticket',()=>openQ('<b>Exit ticket:</b> In 2–3 sentences, explain how <b>religion or trade</b> helped shape <b>one empire or one cultural achievement</b> in ancient India. Use at least one vocabulary word.',['1 point: accurate fact.','1 point: clear explanation of the link.','1 point: correct vocabulary (e.g., conversion, welfare, Silk Road, pilgrim, Vedas).','Model: “Aśoka’s conversion to Buddhism shaped his rule because he supported welfare through hospitals and rest shelters, while missionaries spread Buddhism across India and beyond.”'],{}),{open:true});
+Q('q6_h','M6','Big essay',()=>openQ('<b>Long answer:</b> How did <b>religion and social structure</b> influence early Indian culture, and how did <b>the Mauryan, Kushān and Gupta empires</b> affect India’s development? (These are the essential questions of both lessons.)',['<b>Social structure:</b> varnas (four classes) and the caste system (many birth groups) shaped jobs, marriage, social contact.','<b>Religion:</b> Hinduism (Brahman/atman, reincarnation, karma, dharma) tied belief to social position; Buddhism guided Aśoka.','<b>Mauryan:</b> first pan-Indian empire; central government; Aśoka’s welfare policies and spread of Buddhism.','<b>Kushān:</b> Silk Road trade and cultural exchange (religions, Greek alphabet, calendar).','<b>Gupta:</b> golden age of arts, science and math (zero); pilgrims and trade; then Huns and collapse.','<b>Achievements:</b> epics, stupas/pillars/rock chambers, zero and the number system.'],{}),{open:true,diff:true});
+learn('l6_2','M6','Key words',`<p>The 10 vocabulary words from Lesson 1 plus the 4 from Lesson 3. Can you define each without notes?</p>`,W.vocab);
+
+
+const CHEAT=`<div class="card cheat"><span class="chip mix">Master Cheat Sheet</span><h2>India’s First Empires — Lessons 1 &amp; 3</h2>
+<h3>Key dates (B.C. counts down, A.D. counts up)</h3>
+<table class="cmp"><tr><th>Date</th><th>Event</th></tr>
+<tr><td>c. 1500 B.C.</td><td>Aryas appear in northwest India</td></tr>
+<tr><td>1500–400 B.C.</td><td>Aryans + Dravidian (Indus Valley) peoples → new Indian culture; small kingdoms fight</td></tr>
+<tr><td>6th century B.C.</td><td>Reincarnation appears in Hinduism</td></tr>
+<tr><td>after 400 B.C.</td><td>Persians extend their empire into western India</td></tr>
+<tr><td>327 B.C.</td><td>Alexander the Great enters NW India; soldiers refuse to go on</td></tr>
+<tr><td>324–301 B.C.</td><td>Candragupta Maurya rules; Mauryan Empire founded 324 B.C.; capital Pataliputra</td></tr>
+<tr><td>232 B.C.</td><td>Aśoka dies → Mauryan decline</td></tr>
+<tr><td>183 B.C.</td><td>Last Mauryan ruler killed</td></tr>
+<tr><td>1st century A.D.</td><td>Kushāns seize power (Bactria → N. India); about 2 centuries</td></tr>
+<tr><td>3rd century A.D.</td><td>Persian invaders overrun the Kushāns</td></tr>
+<tr><td>A.D. 320</td><td>Candra Gupta creates the Gupta state (central Ganges Valley, capital Pataliputra)</td></tr>
+<tr><td>A.D. 380–415</td><td>Candra Gupta II — golden age</td></tr>
+<tr><td>late 400s A.D.</td><td>Huns invade → Gupta power weakens</td></tr>
+<tr><td>mid-600s A.D.</td><td>Short revival, then collapse</td></tr>
+<tr><td>8th century A.D. → 1200s</td><td>Arabs adopt Indian numbers → Europe borrows them</td></tr></table>
+<h3>Easily confused pairs</h3>
+<table class="cmp"><tr><th>Pair</th><th>Difference</th></tr>
+<tr><td>Varna vs caste</td><td>Varna = 4 broad classes (class, NOT skin color). Caste = many rigid birth groups affecting jobs, marriage, social contact.</td></tr>
+<tr><td>Brahman vs Brahma vs Brahmin</td><td>Brahman = ultimate reality · Brahma = creator god · Brahmin = priest (top varna)</td></tr>
+<tr><td>Atman vs Brahman</td><td>Atman = individual self · Brahman = ultimate reality (Great World Soul)</td></tr>
+<tr><td>Karma vs dharma</td><td>Karma = force of actions → rebirth · Dharma = duty, law, right conduct</td></tr>
+<tr><td>Candragupta Maurya vs Candra Gupta</td><td>Different men, NOT related: Mauryan founder (324 B.C.) vs Gupta founder (A.D. 320)</td></tr>
+<tr><td>Vedas vs epics</td><td>Vedas = earliest literature (hymns…), oral · Epics = Mahabharata (with Gita) and Ramayana</td></tr></table>
+<h3>Hinduism at a glance</h3>
+<ul><li><b>Vedas:</b> hymns, rituals, spiritual thought; oral for centuries.</li><li><b>Brahman</b> (ultimate reality) · <b>atman</b> (individual self) → the atman seeks union with Brahman.</li><li><b>Yoga</b> = union. Four paths: knowledge · love · work · meditation.</li><li><b>Brahma</b> creator · <b>Vishnu</b> preserver · <b>Shiva</b> destroyer.</li><li><b>Reincarnation</b> → <b>karma</b> decides rebirth → <b>dharma</b> = duty → final goal: union with Brahman.</li><li><b>Arjuna &amp; Krishna</b> (Bhagavad Gita): do your duty as a warrior.</li></ul>
+<h3>The three empires</h3>
+<table class="cmp"><tr><th></th><th>Mauryan</th><th>Kushān</th><th>Gupta</th></tr>
+<tr><th>Trick</th><td>FIRST big empire</td><td>TRADE</td><td>GOLDEN AGE</td></tr>
+<tr><th>Start</th><td>324 B.C.</td><td>1st century A.D.</td><td>A.D. 320</td></tr>
+<tr><th>Place</th><td>Ganges Valley (Pataliputra)</td><td>Bactria → N. India, Central Asia</td><td>Central Ganges Valley (Pataliputra)</td></tr>
+<tr><th>Key</th><td>Central government; Aśoka (Buddhism, hospitals, shelters, missionaries)</td><td>Silk Road; Zoroastrianism, Greek alphabet, sun-moon calendar</td><td>Arts, science, math; pilgrims; Faxian</td></tr>
+<tr><th>End</th><td>After Aśoka (232 B.C.); last ruler killed 183 B.C.</td><td>Persian invaders (3rd century A.D.)</td><td>Huns (late 400s); collapse</td></tr></table>
+<h3>Achievements</h3>
+<ul><li><b>Literature:</b> Vedas · Mahabharata (war of cousins; contains Bhagavad Gita) · Ramayana (Rama rescues Sita) · Kālidāsa, <i>The Cloud Messenger</i> (Gupta).</li><li><b>Architecture:</b> pillar (carved lion on top) · stupa (Buddha relic mound) · rock chamber (rooms in cliffs for monks).</li><li><b>Math &amp; science:</b> zero (0) · Āryabhata (algebra) · Earth is a sphere that rotates and circles the sun · India → Arabs → Europe (1200s) = Indian-Arabic numerals.</li></ul>
+<div class="nav"><button class="btn" id="bk">Back home</button></div></div>`;
+
+const KEY='indiaPrep.v1';let MEM={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return MEM}}
+function save(d){MEM=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+let G=load();G.runs=G.runs||0;G.missed=G.missed||{};G.best=G.best??null;G.topics=G.topics||{};G.qstat=G.qstat||{};
+let S=G.cur||null;
+if(S&&S.first){Object.entries(S.first).forEach(([id,ok])=>{if(G.qstat[id]===undefined)G.qstat[id]=ok})}
+function persist(){G.cur=S;save(G)}
+
+const app=$('#app');
+const QIDS=l=>ORDER[l].filter(id=>STEPS[id].type==='q');
+
+function startRun(mode,lesson,customIds){
+  let ids;
+  if(customIds)ids=customIds;
+  else if(mode==='full')ids=LESSONS.flatMap(l=>ORDER[l]);
+  else if(mode==='lesson')ids=ORDER[lesson].slice();
+  else if(mode==='mistakes'){ids=shuffle(Object.keys(G.missed).filter(id=>STEPS[id]));if(!ids.length){home();return}}
+  if(!ids||!ids.length){home();return}
+  S={mode,lesson,queue:ids.map(id=>({id})),pos:0,first:{},fixed:{},start:Date.now()};persist();renderStep();
+}
+
+/* Topic-filtered Exam Launcher (Standard Exam OR Difficult Paragraph-Only Exam) */
+function openExamSetup(hardMode){
+  window.scrollTo(0,0);
+  const sel=new Set(LESSONS);
+  let diffFilter=hardMode?'hardOnly':'all';
+  let typeFilter=hardMode?'openOnly':'objective';
+  let countPref=hardMode?'all':'30';
+
+  function getPool(){
+    return LESSONS.filter(l=>sel.has(l)).flatMap(l=>QIDS(l)).filter(id=>{
+      const st=STEPS[id];
+      if(hardMode)return st.diff&&st.isOpen;
+      if(diffFilter==='hardOnly'&&!st.diff)return false;
+      if(diffFilter==='stdOnly'&&st.diff)return false;
+      if(typeFilter==='objective'&&st.isOpen)return false;
+      if(typeFilter==='openOnly'&&!st.isOpen)return false;
+      return true;
+    });
+  }
+
+  function renderSetup(){
+    const pool=getPool();
+    app.innerHTML=`<div class="card">
+      <span class="chip ${hardMode?'diff':'mix'}">${hardMode?'🔥 Exam Mode (Difficult · Paragraph Only)':'📝 Standard Exam Mode'}</span>
+      <h2>${hardMode?'Difficult Open-Response Exam Setup':'Custom Exam Setup &amp; Topic Filter'}</h2>
+      <p class="mut">${hardMode
+        ?'Only <b>🔥 Difficult Open / Paragraph questions</b> are included. After writing your answer, reveal the model rubric and mark yourself <b>Correct</b> or <b>Needs Review</b>.'
+        :'Pick which modules to include (or filter out topics you already mastered), difficulty level, and question types.'}</p>
+      <h3>1 · Select Topics (${sel.size} / ${LESSONS.length})</h3>
+      <div class="ctrls">
+        <button class="btn small ghost" id="allT">Select All</button>
+        <button class="btn small ghost" id="noneT">Clear All</button>
+      </div>
+      <div class="tfilter">
+        ${LESSONS.map(l=>{
+          const n=QIDS(l).filter(id=>hardMode?(STEPS[id].diff&&STEPS[id].isOpen):true).length;
+          return `<label class="tcheck ${sel.has(l)?'on':''}"><input type="checkbox" data-t="${l}" ${sel.has(l)?'checked':''}><span><b>${LNAME[l]}</b></span><span class="cnt">${n} ${hardMode?'difficult open Qs':'questions'}</span></label>`;
+        }).join('')}
+      </div>
+      ${hardMode?'':`
+      <h3>2 · Difficulty &amp; Format</h3>
+      <div class="ctrls">
+        <button class="btn small ghost ${diffFilter==='all'?'on':''}" data-df="all">All difficulties</button>
+        <button class="btn small ghost ${diffFilter==='stdOnly'?'on':''}" data-df="stdOnly">Standard only</button>
+        <button class="btn small ghost ${diffFilter==='hardOnly'?'on':''}" data-df="hardOnly">🔥 Difficult only</button>
+      </div>
+      <div class="ctrls">
+        <button class="btn small ghost ${typeFilter==='objective'?'on':''}" data-tf="objective">Auto-graded (multiple choice, numbers, sorting, ordering)</button>
+        <button class="btn small ghost ${typeFilter==='both'?'on':''}" data-tf="both">Include Open Paragraph</button>
+        <button class="btn small ghost ${typeFilter==='openOnly'?'on':''}" data-tf="openOnly">✍ Open Paragraph only</button>
+      </div>`}
+      <h3>${hardMode?'2':'3'} · Number of Questions</h3>
+      <div class="ctrls">
+        ${(hardMode?['5','10','all']:['15','30','50','all']).map(c=>`<button class="btn small ghost ${countPref===c?'on':''}" data-cnt="${c}">${c==='all'?'All matching ('+pool.length+')':c+' questions'}</button>`).join('')}
+      </div>
+      <div class="readout">Matching questions available: <b>${pool.length}</b>${pool.length===0?' — <span class="bad-t">select at least one topic!</span>':''}</div>
+      <div class="nav">
+        <button class="btn ghost" id="bkHome">Cancel</button>
+        <button class="btn ${hardMode?'red':''}" id="goExam" ${pool.length===0?'disabled':''}>Start Exam (${countPref==='all'?pool.length:Math.min(+countPref,pool.length)} Qs) →</button>
+      </div>
+    </div>`;
+
+    $$('[data-t]',app).forEach(cb=>cb.onchange=()=>{if(cb.checked)sel.add(cb.dataset.t);else sel.delete(cb.dataset.t);renderSetup()});
+    $('#allT').onclick=()=>{LESSONS.forEach(l=>sel.add(l));renderSetup()};
+    $('#noneT').onclick=()=>{sel.clear();renderSetup()};
+    $$('[data-df]',app).forEach(b=>b.onclick=()=>{diffFilter=b.dataset.df;renderSetup()});
+    $$('[data-tf]',app).forEach(b=>b.onclick=()=>{typeFilter=b.dataset.tf;renderSetup()});
+    $$('[data-cnt]',app).forEach(b=>b.onclick=()=>{countPref=b.dataset.cnt;renderSetup()});
+    $('#bkHome').onclick=home;
+    $('#goExam').onclick=()=>{
+      const chosen=shuffle(pool).slice(0,countPref==='all'?pool.length:+countPref);
+      startRun(hardMode?'hardexam':'exam',null,chosen);
+    };
+  }
+  renderSetup();
+}
+
+let curQ=null,answered=false;
+function header(){const h=$('#hstat'),b=$('#barFill');if(!S){h.textContent=G.runs?`Runs completed: ${G.runs}`:'';b.style.width='0';return}
+  const done=S.pos,tot=S.queue.length;b.style.width=(100*done/tot)+'%';const m=Math.floor((Date.now()-S.start)/60000);
+  const qs=Object.keys(S.first).length,ok=Object.values(S.first).filter(Boolean).length;
+  h.innerHTML=`${S.streak>=3?`<b style="color:#ea580c">🔥 ${S.streak} in a row</b> · `:''}Step ${Math.min(done+1,tot)} / ${tot} · ${qs?`${ok}/${qs} first try · `:''}${m} min`}
+
+function renderStep(){if(!S){home();return}if(S.pos>=S.queue.length){finish();return}
+  const it=S.queue[S.pos],st=STEPS[it.id];if(!st){S.pos++;renderStep();return}header();window.scrollTo(0,0);
+  const chip=`<div class="chips"><span class="chip ${st.lesson}">${LNAME[st.lesson]}</span>${st.diff?'<span class="chip diff">🔥 Difficult</span>':''}${st.isOpen?'<span class="chip open">✍ Open Paragraph</span>':''}${it.retry?'<span class="chip retry">🔁 Second chance</span>':''}</div>`;
+  if(st.type==='learn'){app.innerHTML=`<div class="card">${chip}<h2>${st.title}</h2>${st.html}<div class="wbox"></div><div class="nav"><button class="btn" id="nextBtn">Continue →</button></div></div>`;
+    if(st.widget){const w=document.createElement('div');w.className='widget';$('.wbox',app).appendChild(w);st.widget(w)}
+    $('#nextBtn').onclick=next;return}
+  curQ=st.gen();answered=false;
+  let h=`<div class="card">${chip}<div class="qnum" style="margin-top:8px">Question · ${st.topic}</div><div class="prompt">${curQ.prompt}</div>${curQ.fig?`<div>${curQ.fig}</div>`:''}${curQ.anim?'<div class="qanim"></div>':''}`;
+  if(curQ.kind==='mc'){const n=curQ.options.length;let order=[...Array(n).keys()];if(!curQ.fixed)order=shuffle(order);
+    const oh=order.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="L">${'ABCD'[k]}</span><span>${curQ.options[oi]}</span></button>`).join('');h+=curQ.grid?`<div class="gopts">${oh}</div>`:oh}
+  else if(curQ.kind==='sort'){h+=`<div class="mut" style="font-size:14px">Tap a category for every item, then press Check.</div>`+curQ.items.map((x,i)=>`<div class="srow" data-i="${i}"><span class="st">${x[0]}</span><div class="seg">${curQ.cats.map((c,ci)=>`<button data-c="${ci}">${c}</button>`).join('')}</div></div>`).join('')+`<div class="nav" style="justify-content:flex-start"><button class="btn" id="chk" disabled>Check</button></div>`}
+  else if(curQ.kind==='order'){h+=orderHTML()}
+  else if(curQ.kind==='open'){h+=`<div class="openbox"><textarea id="openIn" placeholder="Write your answer here first, then reveal the model answer..."></textarea><div class="ctrls"><button class="btn purple" id="revBtn">Reveal Model Answer &amp; Checkpoints</button></div><div id="rubBox"></div></div>`}
+  else h+=`<div class="numrow"><input id="numIn" inputmode="decimal" autocomplete="off" placeholder="your answer"><span class="unit">${curQ.unit}</span><button class="btn" id="chk">Check</button></div><div class="kbd">Type a number, then press Enter.</div>`;
+  h+=`<div class="fbx"></div></div>`;app.innerHTML=h;
+  if(curQ.anim)curQ.anim($('.qanim',app));
+  if(curQ.kind==='mc')$$('.opt',app).forEach(b=>b.onclick=()=>answerMC(b));
+  else if(curQ.kind==='sort')wireSort();
+  else if(curQ.kind==='order')wireOrder();
+  else if(curQ.kind==='open')wireOpen();
+  else{const inp=$('#numIn');inp.focus({preventScroll:true});$('#chk').onclick=answerNum;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!answered)answerNum();else next()}})}}
+
+function wireOpen(){
+  $('#revBtn').onclick=()=>{
+    $('#revBtn').disabled=true;
+    $('#openIn').readOnly=true;
+    const pts=curQ.rubric.map(r=>`<li>${r}</li>`).join('');
+    $('#rubBox').innerHTML=`<div class="rubric"><div class="h">📋 Model Answer &amp; Key Grading Points</div><ul>${pts}</ul><p class="mut" style="font-size:14px;margin-top:8px">Self-assess your written answer honestly:</p><div class="ctrls"><button class="btn green" id="selfOk">✅ Got it right</button><button class="btn red" id="selfBad">🔁 Missed / Needs Review</button></div></div>`;
+    $('#selfOk').onclick=()=>{if(answered)return;answered=true;$('#selfOk').disabled=true;$('#selfBad').disabled=true;grade(true)};
+    $('#selfBad').onclick=()=>{if(answered)return;answered=true;$('#selfOk').disabled=true;$('#selfBad').disabled=true;grade(false)};
+  };
+}
+
+function wireSort(){const pickd={};$$('.srow',app).forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||answered)return;pickd[r.dataset.i]=+b.dataset.c;$$('[data-c]',r).forEach(x=>x.classList.toggle('on',x===b));$('#chk').disabled=Object.keys(pickd).length<curQ.items.length}));
+  $('#chk').onclick=()=>{if(answered)return;answered=true;let all=true;curQ.items.forEach((x,i)=>{const r=$(`.srow[data-i="${i}"]`,app),ok=pickd[i]===x[1];if(!ok)all=false;r.classList.add(ok?'ok':'bad');$$('[data-c]',r).forEach(b=>{b.disabled=true;if(+b.dataset.c===x[1])b.classList.add('right')});if(!ok)$('.st',r).insertAdjacentHTML('beforeend',` <span class="bad-t">→ ${curQ.cats[x[1]]}</span>`)});
+    $('#chk').disabled=true;grade(all,'',all?null:'see the corrected rows above')}}
+function answerMC(b){if(answered)return;answered=true;const oi=+b.dataset.oi,ok=oi===curQ.ans;
+  $$('.opt',app).forEach(x=>{x.disabled=true;if(+x.dataset.oi===curQ.ans)x.classList.add('ok')});if(!ok)b.classList.add('bad');grade(ok)}
+function parseNum(s){s=String(s).trim().replace(/[−–—]/g,'-').replace(',','.').replace(/\s+/g,'');if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function answerNum(){if(answered)return;const v=parseNum($('#numIn').value);if(isNaN(v)){$('.fbx',app).innerHTML='<div class="fb bad">Please type a number (for example 12 or 37.5).</div>';return}
+  answered=true;const ok=Math.abs(v-curQ.answer)<=curQ.tol+1e-9;
+  $('#numIn').disabled=true;$('#chk').disabled=true;grade(ok,'',`${+curQ.answer.toFixed(2)} ${curQ.unit}`)}
+function grade(ok,hint='',ansTxt){const it=S.queue[S.pos],id=it.id;
+  if(S.first[id]===undefined)S.first[id]=ok;
+  G.qstat[id]=ok;
+  S.streak=ok?(S.streak||0)+1:0;
+  if(!ok){G.missed[id]=(G.missed[id]||0)+1;const at=Math.min(S.queue.length,S.pos+4);S.queue.splice(at,0,{id,retry:true})}
+  else if(it.retry)S.fixed[id]=true;
+  if(ok&&(S.first[id]===true||S.mode==='mistakes'))delete G.missed[id];
+  persist();header();
+  const fb=ok?`<div class="fb ok"><div class="h">✅ Marked Correct!</div>${curQ.explain||''}</div>`
+    :`<div class="fb bad"><div class="h">❌ Marked for Review.</div>${hint}${ansTxt?`Correct answer: <b>${ansTxt}</b><br>`:''}${curQ.explain||''}<div class="mut" style="margin-top:6px">🔁 This question will come back in a few steps.</div></div>`;
+  $('.fbx',app).innerHTML=fb+`<div class="nav"><button class="btn" id="nextBtn">Next →</button></div>`;$('#nextBtn').onclick=next;$('#nextBtn').focus({preventScroll:true});if(ok)burst($('.fb.ok',app))}
+function next(){S.pos++;persist();renderStep()}
+function finish(){const ids=Object.keys(S.first),ok=ids.filter(i=>S.first[i]).length,pct=ids.length?Math.round(100*ok/ids.length):100;const mins=Math.round((Date.now()-S.start)/60000);
+  const missed=ids.filter(i=>!S.first[i]);
+  if(S.mode==='full'||S.mode==='exam'||S.mode==='hardexam'||S.mode==='lesson'){G.runs++;if(G.best==null||pct>G.best)G.best=pct}
+  if(S.mode==='lesson'&&S.lesson){
+    const t=G.topics[S.lesson]=G.topics[S.lesson]||{runs:0,last:null,best:null};
+    t.runs++;t.last=pct;if(t.best==null||pct>t.best)t.best=pct;
+  }else if(S.mode==='full'){
+    LESSONS.forEach(l=>{
+      const qids=QIDS(l),ans=qids.filter(i=>S.first[i]!==undefined);
+      if(!ans.length)return;
+      const lp=Math.round(100*ans.filter(i=>S.first[i]).length/ans.length);
+      const t=G.topics[l]=G.topics[l]||{runs:0,last:null,best:null};
+      t.runs++;t.last=lp;if(t.best==null||lp>t.best)t.best=lp;
+    });
+  }
+  S=null;persist();header();$('#barFill').style.width='100%';
+  const byTopic={};missed.forEach(i=>{const t=STEPS[i].topic;byTopic[t]=(byTopic[t]||0)+1});
+  const msg=pct>=90?'Excellent — exam ready! 🎉':pct>=75?'Good work! Do one more round to lock it in.':pct>=50?'Getting there. Drill your missed topics next.':'Keep going — review the lessons and retry.';
+  app.innerHTML=`<div class="card"><span class="chip mix">Finished</span><h2>${msg}</h2><div class="score">${pct}%</div><p class="mut">${ok} of ${ids.length} questions correct on the first try · ${mins} min</p>
+   ${missed.length?`<h3>Topics to review</h3><ul>${Object.entries(byTopic).map(([t,n])=>`<li>${t} <span class="mut">(${n} missed)</span></li>`).join('')}</ul><p class="mut">Saved to <b>Practice my mistakes</b> for targeted review.</p>`:'<p class="ok-t">No mistakes on the first try!</p>'}
+   <div class="tiles"><button class="tile main" data-go="full"><b>↻ Full Course</b><span>All 6 modules + questions</span></button><button class="tile" data-go="exam"><b>📝 Exam Mode</b><span>Topic filter · MC, numeric &amp; sort</span></button><button class="tile hard" data-go="hardexam"><b>🔥 Exam Mode (Written)</b><span>Paragraph questions only</span></button>${Object.keys(G.missed).length?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${Object.keys(G.missed).length} saved questions</span></button>`:''}<button class="tile" data-go="cheat"><b>📄 Cheat Sheet</b><span>Dates, terms &amp; comparisons</span></button></div></div>`;
+  wireTiles()}
+function wireTiles(){$$('[data-go]',app).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='cheat'){S&&persist();app.innerHTML=CHEAT;window.scrollTo(0,0);$('#bk',app).onclick=home;return}if(g==='resume'){renderStep();return}if(g==='lab'){openLab();return}if(g==='exam'){openExamSetup(false);return}if(g==='hardexam'){openExamSetup(true);return}if(g.startsWith('L:'))startRun('lesson',g.slice(2));else startRun(g)})}
+function topicInfo(l){
+  const t=G.topics[l]||{runs:0,last:null,best:null};
+  const qids=QIDS(l);
+  const ans=qids.filter(id=>(S&&S.first&&S.first[id]!==undefined)||G.qstat[id]!==undefined);
+  const cor=qids.filter(id=>(S&&S.first&&S.first[id]!==undefined)?S.first[id]:G.qstat[id]);
+  const mastery=qids.length?Math.round(100*cor.length/qids.length):0;
+  const pct=t.last!=null?t.last:mastery;
+  return {runs:t.runs||0,pct,best:t.best,answered:ans.length,correct:cor.length,total:qids.length};
+}
+function topicTile(l,title,desc){
+  const st=topicInfo(l);
+  const right=st.runs>0
+    ?`<span>${st.runs} ${st.runs===1?'run':'runs'}${st.best!=null&&st.best!==st.pct?` · Best ${st.best}%`:''}</span>`
+    :`<span>${st.answered?`${st.correct}/${st.total} Qs · `:''}0 runs</span>`;
+  return `<button class="tile topic" data-go="L:${l}"><b>${title}</b><span>${desc}</span><div class="tmeta"><b class="${st.pct>=80?'hi':''}">${st.pct}%</b>${right}</div><div class="tbar"><i style="width:${st.pct}%"></i></div></button>`;
+}
+
+function orderHTML(){
+  const n=curQ.items.length;curQ._seq=[];
+  return `<div class="mut" style="font-size:14px">Tap the items in the correct order (tap again to undo), then press Check.</div>`+shuffle([...Array(n).keys()]).map(i=>`<button class="opt" data-oi="${i}"><span class="L">·</span><span>${curQ.items[i]}</span></button>`).join('')+`<div class="nav" style="justify-content:flex-start"><button class="btn" id="chk" disabled>Check</button></div>`}
+function wireOrder(){
+  const seq=curQ._seq;
+  const paint=()=>{$$('.opt',app).forEach(b=>{const i=+b.dataset.oi,p=seq.indexOf(i);b.classList.toggle('sel',p>=0);$('.L',b).textContent=p>=0?p+1:'·'});$('#chk').disabled=seq.length<curQ.items.length};
+  $$('.opt',app).forEach(b=>b.onclick=()=>{if(answered)return;const i=+b.dataset.oi,p=seq.indexOf(i);if(p>=0)seq.splice(p,1);else seq.push(i);paint()});
+  $('#chk').onclick=()=>{if(answered)return;answered=true;let all=true;$$('.opt',app).forEach(b=>{const i=+b.dataset.oi,ok=seq.indexOf(i)===i;if(!ok)all=false;b.disabled=true;b.classList.add(ok?'ok':'bad');$('.L',b).textContent=i+1});$('#chk').disabled=true;grade(all,'',all?null:curQ.items.map((t,k)=>`${k+1}. ${t}`).join('<br>'))}}
+
+function openLab(){
+  const LABS=[['timeline','Timeline',W.timeline],['silk','Silk Road',W.silk],['numerals','Zero &amp; numbers',W.numerals],['cmp','Compare empires',W.cmp],['varna','Four varnas',W.varna],['cycle','Rebirth cycle',W.cycle],['vocab','Key words',W.vocab]];
+  app.innerHTML=`<div class="card"><span class="chip mix">Free-play Lab</span><h2>Timeline &amp; Concept Lab</h2><p class="mut">Pick any interactive tool to explore freely.</p><div class="ctrls">${LABS.map(([k,n])=>`<button class="btn small ghost" data-lab="${k}">${n}</button>`).join('')}</div><div class="w widget"></div><div class="nav"><button class="btn" id="bk">Back home</button></div></div>`;
+  const showL=k=>{$$('[data-lab]',app).forEach(b=>b.classList.toggle('on',b.dataset.lab===k));const old=$('.w',app),w=document.createElement('div');w.className='w widget';old.replaceWith(w);LABS.find(l=>l[0]===k)[2](w)};
+  $$('[data-lab]',app).forEach(b=>b.onclick=()=>showL(b.dataset.lab));
+  showL('timeline');$('#bk').onclick=home;window.scrollTo(0,0)}
+
+function home(){header();window.scrollTo(0,0);const nm=Object.keys(G.missed).filter(i=>STEPS[i]).length;
+  const allQ=Object.values(STEPS).filter(s=>s.type==='q'),nDiff=allQ.filter(s=>s.diff).length,nOpen=allQ.filter(s=>s.isOpen).length;
+  app.innerHTML=`<div class="card"><div class="heroBox1"></div><span class="chip">Grade 9 Social Studies</span><h1>India’s First Empires — Exam Prep</h1>
+  <p>Lesson 1 (Origins of Hindu India) and Lesson 3 (The Mauryas and the Guptas) in one place: learn each idea with an animation, answer questions right away, and keep going until every one is right.</p>
+  <div class="stats"><div class="stat">Cards: <b>${Object.values(STEPS).filter(s=>s.type==='learn').length}</b></div><div class="stat">Questions: <b>${allQ.length}</b> (${nDiff} 🔥 harder · ${nOpen} ✍ written)</div><div class="stat">Runs: <b>${G.runs}</b></div>${G.best!=null?`<div class="stat">Best: <b>${G.best}%</b></div>`:''}</div>
+  <div class="tiles">${S?`<button class="tile main" data-go="resume"><b>▶ Continue where you left off</b><span>Step ${S.pos+1} of ${S.queue.length}</span></button>`:''}
+  <button class="tile ${S?'':'main'}" data-go="full"><b>${S?'↻ New Full Run':'▶ Start the Full Run'}</b><span>All 6 modules · learn cards + every question (about 40 min)</span></button>
+  <button class="tile" data-go="exam"><b>📝 Exam Mode</b><span>Choose topics, difficulty &amp; question types</span></button>
+  <button class="tile hard" data-go="hardexam"><b>🔥 Exam Mode (Written)</b><span>Paragraph questions only · reveal the model answer and mark yourself</span></button>
+  ${topicTile('M1','1 · Early India: Society','Varnas, caste system, Dalits · varna vs caste')}
+  ${topicTile('M2','2 · Hindu Beliefs &amp; Ideas','Vedas, Brahman &amp; atman, yoga, gods, reincarnation, karma, dharma, Arjuna')}
+  ${topicTile('M3','3 · The Mauryan Empire','Candragupta Maurya, central government, Aśoka, decline')}
+  ${topicTile('M4','4 · Kushān &amp; Gupta Empires','Silk Road, cultural exchange, Candra Gupta, golden age, Huns')}
+  ${topicTile('M5','5 · Indian Achievements','Vedas &amp; epics, pillars, stupas, rock chambers, zero')}
+  ${topicTile('M6','6 · Putting It All Together','Timeline, who’s who, links between lessons, long answers')}
+  <button class="tile" data-go="lab"><b>🧪 Timeline &amp; Concept Lab</b><span>Free-play: timeline, Silk Road map, numbers, comparison table</span></button>
+  ${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved questions</span></button>`:''}
+  <button class="tile" data-go="cheat"><b>📄 Cheat Sheet</b><span>Dates, key terms, easily-confused pairs, empire table</span></button></div>
+  <div class="resetbar"><span class="mut" style="font-size:13.5px">Progress is saved automatically in this browser.</span><span id="rstWrap"><button class="btn ghost small" id="rstBtn">🗑 Reset all progress</button></span></div></div>`;
+  wireTiles();
+  const rw=$('#rstWrap',app);
+  const bindRst=()=>{$('#rstBtn',rw).onclick=()=>{
+    rw.innerHTML=`<span class="bad-t" style="font-size:13.5px;margin-right:6px">Reset runs, topic % &amp; mistakes to 0?</span><button class="btn red small" id="rstYes">Yes, reset all</button> <button class="btn ghost small" id="rstNo">Cancel</button>`;
+    $('#rstNo',rw).onclick=()=>{rw.innerHTML=`<button class="btn ghost small" id="rstBtn">🗑 Reset all progress</button>`;bindRst()};
+    $('#rstYes',rw).onclick=()=>{G={runs:0,missed:{},best:null,topics:{},qstat:{},cur:null};S=null;try{localStorage.removeItem(KEY)}catch(e){}save(G);home()};
+  }};
+  bindRst();
+  hero($('.heroBox1',app))}
+
+$('#homeBtn').onclick=home;$('#brand').onclick=home;
+setInterval(()=>{if(S)header()},30000);
+home();
+</script>
+</body>
+</html>
