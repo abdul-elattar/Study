@@ -63,9 +63,9 @@ export function smoke() {
   const lat = Array.from({ length: 5 }, (_, o) => { const n = 4 << o; return { n, v: Float32Array.from({ length: n * n }, rnd) }; });
   const vn = (l, a, b) => { const n = l.n, i = Math.floor(a), j = Math.floor(b), f = a - i, h = b - j, F = f * f * (3 - 2 * f), H = h * h * (3 - 2 * h), g = (p, q) => l.v[(q % n) * n + p % n]; return lerp(lerp(g(i, j), g(i + 1, j), F), lerp(g(i, j + 1), g(i + 1, j + 1), F), H); };
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let s = 0; lat.forEach((l, o) => s += vn(l, i / N * l.n, j / N * l.n) * .5 ** (o + 1)); const r = Math.hypot(i / N - .5, j / N - .5) * 2, a = clamp((s - .3) * 2.1) * smooth(1, .15, r); im.data.set([255, 255, 255, a * 255], (j * N + i) * 4); }
-  x.putImageData(im, 0, 0); const tex = new THREE.CanvasTexture(c), puffs = [], n = small ? 60 : 110;
+  x.putImageData(im, 0, 0); const tex = new THREE.CanvasTexture(c), puffs = [], n = small ? 50 : 72;
   for (let i = 0; i < n; i++) { const r = Math.cbrt(rnd()) * 2.9, z = rnd() * 2 - 1, a = rnd() * 6.283, w = Math.sqrt(1 - z * z), hot = 1 - r / 3.1;
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, rotation: rnd() * 6, color: new THREE.Color().lerpColors(new THREE.Color('#5a77b8'), new THREE.Color('#f0a050'), clamp(hot * 1.35)), opacity: .3 })); s.position.set(w * Math.cos(a) * r, z * r * .8, w * Math.sin(a) * r); s.userData = { b: s.position.clone(), k: .1 + rnd() * .25, o: .16 + rnd() * .2 }; s.scale.setScalar(1.5 + rnd() * 1.9); puffs.push(s); pivot.add(s); }
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, rotation: rnd() * 6, color: new THREE.Color().lerpColors(new THREE.Color('#5a77b8'), new THREE.Color('#f0a050'), clamp(hot * 1.35)), opacity: .3 })); s.position.set(w * Math.cos(a) * r, z * r * .8, w * Math.sin(a) * r); s.userData = { b: s.position.clone(), k: .1 + rnd() * .25, o: .22 + rnd() * .24 }; s.scale.setScalar(1.5 + rnd() * 1.9); puffs.push(s); pivot.add(s); }
   const heart = glow('#ff9a3c', 4.6, .5); heart.renderOrder = -1; pivot.add(heart);
   const m = small ? 2500 : 5000, D = new Float32Array(m * 3), S = new Float32Array(m); for (let i = 0; i < m; i++) { const z = rnd() * 2 - 1, a = rnd() * 6.283, r = Math.sqrt(1 - z * z); D.set([r * Math.cos(a), z, r * Math.sin(a)], i * 3); S[i] = rnd(); }
   const u = { uC: { value: 0 } }; pivot.add(points(m, { aD: [D, 3], aS: [S, 1] }, `float f=fract(aS+uT*.06);pos=aD*(.4+f*7.);size=.022+.03*fract(aS*31.);vColor=mix(vec3(1.,.72,.36),vec3(1.,.94,.84),f);vA=uC*smoothstep(0.,.1,f)*(1.-f);`, u)); let k = 0;
@@ -73,7 +73,7 @@ export function smoke() {
 }
 
 export function galaxy() {
-  const { scene, pivot } = base(), n = small ? 26000 : 60000, A = new Float32Array(n * 4), B = new Float32Array(n * 3), sky = realSky(60, .9); scene.add(sky);
+  const { scene, pivot } = base(), n = small ? 24000 : 42000, A = new Float32Array(n * 4), B = new Float32Array(n * 3), sky = realSky(60, .9); scene.add(sky);
   const g = () => (rnd() + rnd() + rnd() + rnd() - 2) * .7;
   for (let i = 0; i < n; i++) { const bulge = rnd() < .2, r = bulge ? Math.abs(g()) * .75 : .25 + Math.pow(rnd(), .62) * 3.25, arm = Math.floor(rnd() * 4) * Math.PI / 2, on = rnd() < .72; const th = bulge ? rnd() * 6.283 : on ? arm + Math.log(r + .25) * 2.35 + g() * .42 / (.5 + r * .3) : rnd() * 6.283;
     A.set([r, th, bulge ? g() * .42 * Math.exp(-r) : g() * .085, rnd()], i * 4); const c = new THREE.Color(); bulge ? c.set('#ffcf8a') : rnd() < .035 && on ? c.set('#ff6d8f') : c.lerpColors(new THREE.Color('#ffd9a0'), new THREE.Color(on ? '#8fb4ff' : '#b9b4c9'), clamp(r / 2.1)); c.multiplyScalar(bulge ? .42 : on ? .62 : .32).toArray(B, i * 3); }

@@ -26,7 +26,7 @@ for (const s of secs) if (s.dataset.nav) { const a = document.createElement('a')
 
 // ---------- recitation
 let player, playing;
-const setBtn = (b, s) => { b.textContent = s; b.classList.toggle('on', s === 'Stop'); };
+const setBtn = (b, s) => { b.textContent = s; b.classList.toggle('on', s === 'Stop'); b._l ??= b.getAttribute('aria-label'); b.setAttribute('aria-label', s === 'Listen' ? b._l : s); };
 document.addEventListener('click', e => {
   const b = e.target.closest('.listen'); if (!b) return;
   if (player) { player.pause(); player = null; if (playing) setBtn(playing, 'Listen'); if (playing === b) { playing = null; return; } }
@@ -42,10 +42,11 @@ if (gl) start();
 
 function start() {
   gl.toneMapping = THREE.NoToneMapping; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
-  let ratio = Math.min(devicePixelRatio, small ? 1.5 : 1.75);
+  let ratio = Math.min(devicePixelRatio, 1.5);
   const cam = new THREE.PerspectiveCamera(42, 1, .01, 200), pm = new THREE.PMREMGenerator(gl), envT = pm.fromScene(new RoomEnvironment(), .04).texture;
-  const comp = new EffectComposer(gl, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: small ? 2 : 4 }));
+  const comp = new EffectComposer(gl, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: small || devicePixelRatio > 1.2 ? 2 : 4 }));
   const rp = new RenderPass(new THREE.Scene(), cam), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .4, .6, .8);
+  const bs = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => bs(Math.ceil(w / 2), Math.ceil(h / 2)); // glow is blurry anyway: half size
   const fin = new ShaderPass(new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: null }, uF: { value: 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uR: { value: 1 }, uE: { value: 0 }, uX: { value: 0 } },
     vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
     // everything is "printed" onto indigo: the page colour is the darkest the picture can get
@@ -100,7 +101,7 @@ float edge=uX<0.?smoothstep(0.,.16,v.y):1.;c*=edge;vec2 q=(v-uC)*vec2(uR,1.);vec
   }
   function tick(now) {
     const raw = (now - last) / 1000; last = now; const did = !document.hidden && draw(Math.min(.05, raw));
-    if (did && raw < .5) { frames++; slow = slow * .94 + raw * .06; if (frames > 70 && slow > .03) { frames = 0; if (ratio > 1) { ratio = Math.max(1, ratio * .75); size(); } else if (bloom.strength) { bloom.enabled = false; for (const k in make) if (made[k]) made[k].bloom = 0; } } }
+    if (did && raw < .5) { frames++; slow = slow * .94 + raw * .06; if (frames > 45 && slow > .025) { frames = 0; if (ratio > .8) { ratio = Math.max(.8, ratio * .78); size(); } else if (bloom.strength) { bloom.enabled = false; for (const k in make) if (made[k]) made[k].bloom = 0; } } }
   }
 
   // drag to turn; a vertical swipe still scrolls the page
