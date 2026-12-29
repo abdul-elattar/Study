@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Physics">
+<title>Acceleration and Force: Physics Exam Prep</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#1b2333;--mut:#5b6478;--line:#e2e7f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--orange:#ea580c;--purple:#7c3aed;--teal:#0e9488}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+.hin{max-width:880px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{font-weight:800;letter-spacing:-.01em;cursor:pointer}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.sp{flex:1}
+.hstat{font-size:13px;color:var(--mut);text-align:right}
+.bar{height:6px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .35s}
+main{max-width:880px;margin:auto;padding:18px 14px 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+h1{font-size:1.7rem;margin:.2em 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.4rem;margin:.35em 0 .5em;letter-spacing:-.01em}
+h3{font-size:1.08rem;margin:1.1em 0 .4em}
+h4{margin:.2em 0 .4em;font-size:.95rem}
+p{margin:.5em 0}
+ul,ol{padding-left:1.3em;margin:.4em 0}
+li{margin:.2em 0}
+.mut{color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#e6eeff;color:var(--blue);letter-spacing:.02em}
+.chip.L4{background:#fff0e5;color:var(--orange)}
+.chip.A{background:#f1ebff;color:var(--purple)}
+.chip.retry{background:#fde8e8;color:var(--red)}
+.chip.mix{background:#e3f6f3;color:var(--teal)}
+.key{background:#eef4ff;border-left:4px solid var(--blue);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap{background:#fff4e8;border-left:4px solid var(--orange);padding:10px 14px;border-radius:10px;margin:12px 0}
+.trap b:first-child{color:var(--orange)}
+.f{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.1em;white-space:nowrap}
+.bigf{font-family:"Cambria Math","Cambria",Georgia,serif;font-size:1.5rem;text-align:center;margin:10px 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.btn{appearance:none;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:650;padding:11px 18px;border-radius:11px;cursor:pointer;transition:transform .05s,filter .15s}
+.btn:hover{filter:brightness(1.07)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:#eef1f6;color:var(--ink)}
+.btn.small{padding:6px 11px;font-size:14px;border-radius:9px}
+.btn.on{background:var(--ink);color:#fff}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.nav{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:#9db7f5}
+.opt .L{flex:none;width:30px;height:30px;border-radius:50%;background:#eef1f6;display:grid;place-items:center;font-weight:800;font-size:14px}
+.opt.ok{border-color:var(--green);background:#ecfdf3}.opt.ok .L{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:#fef2f2}.opt.bad .L{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.numrow input{font:inherit;font-size:1.15rem;padding:10px 12px;border:2px solid var(--line);border-radius:11px;width:170px}
+.numrow input:focus{outline:none;border-color:var(--blue)}
+.unit{font-weight:650;color:var(--mut)}
+.fb{border-radius:12px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:#ecfdf3;border:1px solid #bbe7cc}
+.fb.bad{background:#fef2f2;border:1px solid #f5c2c2}
+.fb .h{font-weight:800;margin-bottom:4px}
+.plot{width:100%;max-width:540px;height:auto;display:block;margin:6px auto}
+.plot .grid{stroke:#e1e6ef;stroke-width:1}
+.plot .axis{stroke:#1b2333;stroke-width:1.7}
+.plot .tick{font-size:11px;fill:#5b6478}
+.plot .alabel{font-size:12.5px;font-weight:700;fill:#1b2333}
+.plot .ptitle{font-size:13.5px;font-weight:800;fill:#1e5aa8}
+.plot .lab{font-size:13px;font-weight:800}
+.widget{background:#f9fbff;border:1.5px dashed #c6d3ea;border-radius:14px;padding:14px;margin-top:16px}
+.widget .wt{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.03em;margin-bottom:4px}
+.sl{display:block;margin:8px 0}
+.sl span{font-size:14.5px}
+.sl input{width:100%;accent-color:var(--blue)}
+.readout{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.wgrid{display:grid;grid-template-columns:minmax(150px,200px) 1fr;gap:14px;align-items:center}
+@media (max-width:600px){.wgrid{grid-template-columns:1fr}.card{padding:16px}h1{font-size:1.4rem}.brand small{display:none}.hstat{font-size:11.5px}.f{white-space:normal}.bigf{font-size:1.2rem}main{padding:12px 8px 80px}}
+table.dt{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+table.dt th,table.dt td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+table.dt th{background:#f1f4fa}
+table.dt tr.hl td{background:#e6eeff;font-weight:700}
+.reps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.reps{grid-template-columns:1fr}}
+.rep{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media (max-width:600px){.three{grid-template-columns:1fr}}
+.four{grid-template-columns:repeat(4,1fr)}@media (max-width:600px){.four{grid-template-columns:1fr 1fr}}
+.three>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14.5px}
+.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.cmp th{background:#f1f4fa}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.tile:hover{border-color:#9db7f5;box-shadow:0 4px 14px rgba(37,99,235,.08)}
+.tile b{display:block;font-size:1.05rem;margin-bottom:3px}
+.tile span{color:var(--mut);font-size:14px}
+.tile.main{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:0}
+.tile.main span{color:#e3e8ff}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.stat{background:#f1f4fa;border-radius:10px;padding:8px 12px;font-size:14px}
+.stat b{font-size:1.1rem}
+.score{font-size:3rem;font-weight:900;letter-spacing:-.03em;margin:.1em 0}
+.card{animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.opt{transition:transform .12s,border-color .15s,background .15s,box-shadow .15s}
+.opt:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 16px rgba(37,99,235,.10)}
+.opt.ok{animation:pop .45s}.opt.bad{animation:shake .4s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.fb{animation:rise .3s both}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.gopts .opt{flex-direction:column;align-items:stretch;margin:0;padding:8px}
+.gopts .opt .L{align-self:flex-start}
+.gopts .opt svg{margin:0 auto}
+.confetti{position:fixed;pointer-events:none;z-index:60;width:8px;height:12px;border-radius:2px;animation:fall .95s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(560deg);opacity:0}}
+input[type=range]{height:34px;cursor:pointer}
+.tapfig svg{cursor:crosshair;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tapfig{border:2px dashed #c6d3ea;border-radius:12px;padding:4px;background:#fff}
+.qanim{background:#f9fbff;border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.scenerow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.scenerow>div:first-child{flex:1 1 330px}.scenerow>div:last-child{flex:0 0 180px}
+.heroBox{margin:-6px 0 6px;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;align-items:center}
+@media (max-width:600px){.heroBox{grid-template-columns:1fr}.gopts{grid-template-columns:1fr 1fr}}
+.pl{min-height:0}
+@media (prefers-reduced-motion:reduce){.card,.opt,.fb,.confetti{animation:none!important}}
+.tag{display:inline-block;background:#fff4e8;color:var(--orange);font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+.ok-t{color:var(--green);font-weight:700}.bad-t{color:var(--red);font-weight:700}
+.vocab dt{font-weight:800}.vocab dd{margin:0 0 8px 0}
+.qnum{font-size:13px;color:var(--mut);font-weight:600}
+.prompt{font-size:1.08rem;font-weight:600;margin:8px 0 4px}
+.hidden{display:none}
+.kbd{font-size:12px;color:var(--mut)}
+.toc{columns:2;font-size:14px}
+@media (max-width:600px){.toc{columns:1}}
+.sy{font-weight:700;font-family:inherit;white-space:nowrap}.sy sub{font-size:.68em;font-style:normal;line-height:0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 3px}.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 5px 1px}.frac>span:last-child{padding:1px 5px 0}
+.bigf{font-family:inherit;font-weight:700;font-size:1.6rem}
+.key,.trap{border-left:0;border-radius:12px}
+.film{background:#f7faff;border:1px solid #d5e0f2;border-radius:16px;padding:10px 12px 12px;margin:10px 0 14px}.film .plot{max-width:640px}
+.fcap{min-height:4.4em;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;font-size:1.1rem;line-height:1.45;padding:4px 8px;animation:capin .35s both}.fcap{display:block;padding-top:.6em}
+@keyframes capin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fctl{display:flex;gap:10px;align-items:center}.fctl input{flex:1;min-width:60px;accent-color:#1467c8}.fctl .btn{min-height:44px;min-width:98px}
+.btn{min-height:44px}.btn.small{min-height:42px;padding:6px 13px}
+.flist{display:grid;gap:8px;margin:10px 0}.flist>div{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 14px;font-size:1.25rem;font-weight:700;transition:.2s}.flist b{background:#0f6e37;color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none;font-size:1rem}.flist span{flex:1}.flist small{font-size:.85rem;font-weight:500;color:var(--mut)}.flist .hit{border-color:#0f6e37;background:#eaf6ee;transform:scale(1.015)}.flist .dim{opacity:.38}
+.bskel{font-size:1.7rem;font-weight:700;text-align:center;padding:16px 4px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}.slot{min-width:84px;height:58px;border:2.5px dashed #9fb2d2;border-radius:12px;background:#f7faff;font:inherit;color:#9aa7bf;cursor:pointer}.slot.full{border-style:solid;background:#fff;color:var(--ink)}.slot.ok{border-color:var(--green);background:#ecfdf3}.slot.bad{border-color:var(--red);background:#fef2f2}.bskel .frac>span{padding:6px}
+.bpcs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 14px}.pc{font:inherit;font-size:1.35rem;font-weight:700;min-width:76px;height:56px;padding:0 14px;border-radius:12px;border:2px solid #c6d3ea;background:#fff;cursor:pointer;box-shadow:0 2px 0 #c6d3ea}.pc:disabled{opacity:.25;box-shadow:none}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}.srow>div{display:flex;gap:6px;flex:none}.srow.ok{border-color:var(--green);background:#ecfdf3}.srow.bad{border-color:var(--red);background:#fef2f2}.srow .btn:disabled{opacity:1}.srow .btn.ghost:disabled{opacity:.45}
+.lsn h2{color:var(--lc);margin:0 0 8px}.lsn h2 small{display:block;font-size:.85rem;color:var(--mut);font-weight:600}
+.trow{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:56px}.trow:hover{background:#f7f9fc}.tn{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--lc);color:var(--lc);display:grid;place-items:center;font-weight:800;flex:none}.tn.dn{background:var(--lc);color:#fff}.tt{flex:1;font-weight:650;font-size:1.05rem}.ts{color:var(--mut);font-size:.9rem;white-space:nowrap}
+.prog{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:#0f6e37;border-radius:9px;transition:width .5s}
+.tile.main{background:#1467c8}.bar i{background:#1467c8}.tile{min-height:64px}
+.trirow{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:8px 0}.trirow>div{flex:1;min-width:190px;line-height:1.75}.trirow ul{flex:1;min-width:220px}
+.prompt{font-size:1.18rem}.opt{min-height:54px}.hero{margin-bottom:4px}
+button:focus-visible,input:focus-visible{outline:3px solid #7fb2ee;outline-offset:2px}
+@media (max-width:600px){.bigf{font-size:1.3rem}.srow{flex-wrap:wrap}.flist small{display:none}.fcap{font-size:1.02rem;min-height:6em}.fctl .btn{min-width:84px}.slot{min-width:70px}}
+.tile.main{grid-column:1/-1}
+.bskel{display:block;line-height:2.4}.bskel .slot{vertical-align:middle;margin:0 8px}
+@media (max-width:600px){.cmp{font-size:12.5px}.cmp th,.cmp td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<header><div class="hin"><div class="brand" id="brand">Acceleration and Force<small>Physics exam prep</small></div><div class="sp"></div><div class="hstat" id="hstat"></div><button class="btn ghost small" id="homeBtn">Home</button></div><div class="bar"><i id="barFill"></i></div></header>
+<main id="app"></main>
+<script>
+"use strict";
+/* ============ helpers ============ */
+const C={blue:'#2563eb',green:'#16a34a',red:'#dc2626',orange:'#ea580c',purple:'#7c3aed',teal:'#0e9488',ink:'#1b2333',gray:'#8a93a6'};
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>Array.from(el.querySelectorAll(s));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fx=(v,d)=>{if(Math.abs(v)<1e-9)v=0;return v.toFixed(d)};
+const dec=s=>s>=1?0:(s>=0.1?1:2);
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+let _cid=0;
+
+/* ---- generic SVG graph ---- */
+function plot(o){
+  const W=o.w||460,H=o.h||310,ml=o.ml||56,mr=16,mt=o.title?30:14,mb=46;
+  const [x0,x1,dx]=o.x,[y0,y1,dy]=o.y;
+  const pw=W-ml-mr,ph=H-mt-mb;
+  const X=v=>ml+(v-x0)/(x1-x0)*pw, Y=v=>mt+(y1-v)/(y1-y0)*ph;
+  const id='clip'+(++_cid);
+  const xd=o.xdp??dec(dx), yd=o.ydp??dec(dy), xe=o.xe||1, ye=o.ye||1;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="plot" xmlns="http://www.w3.org/2000/svg" data-map="${W},${H},${ml},${mt},${pw},${ph},${x0},${x1},${y0},${y1}"><defs><clipPath id="${id}"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  if(o.title)s+=`<text x="${ml+pw/2}" y="19" class="ptitle" text-anchor="middle">${o.title}</text>`;
+  for(let i=0;;i++){const v=x0+i*dx;if(v>x1+1e-9)break;s+=`<line x1="${X(v)}" y1="${mt}" x2="${X(v)}" y2="${mt+ph}" class="grid"/>`;if(!o.noXnum&&i%xe===0)s+=`<text x="${X(v)}" y="${mt+ph+16}" class="tick" text-anchor="middle">${fx(v,xd)}</text>`}
+  for(let i=0;;i++){const v=y0+i*dy;if(v>y1+1e-9)break;s+=`<line x1="${ml}" y1="${Y(v)}" x2="${ml+pw}" y2="${Y(v)}" class="grid"/>`;if(!o.noYnum&&i%ye===0)s+=`<text x="${ml-6}" y="${Y(v)+4}" class="tick" text-anchor="end">${fx(v,yd)}</text>`}
+  const ya=(y0<=0&&y1>=0)?Y(0):mt+ph;
+  s+=`<line x1="${ml}" y1="${ya}" x2="${ml+pw}" y2="${ya}" class="axis"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${mt+ph}" class="axis"/>`;
+  if(o.noYnum&&y0<0)s+=`<text x="${ml-6}" y="${ya+4}" class="tick" text-anchor="end">0</text>`;
+  s+=`<text x="${ml+pw/2}" y="${H-9}" class="alabel" text-anchor="middle">${o.xl||''}</text>`;
+  s+=`<text transform="translate(15 ${mt+ph/2}) rotate(-90)" class="alabel" text-anchor="middle">${o.yl||''}</text>`;
+  s+=`<g clip-path="url(#${id})">`;
+  (o.fns||[]).forEach(f=>{const a=f.from??x0,b=f.to??x1,n=f.n||160;const p=[];for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;p.push(X(t).toFixed(1)+','+Y(f.f(t)).toFixed(1))}
+    s+=`<polyline points="${p.join(' ')}" fill="none" stroke="${f.c||C.blue}" stroke-width="${f.w||3}" stroke-linecap="round" ${f.dash?'stroke-dasharray="7 5"':''} ${f.op?`opacity="${f.op}"`:''}/>`});
+  (o.lines||[]).forEach(l=>{s+=`<polyline points="${l.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${l.c||C.blue}" stroke-width="${l.w||3}" stroke-linecap="round" ${l.dash?'stroke-dasharray="7 5"':''} ${l.op?`opacity="${l.op}"`:''}/>`});
+  (o.guides||[]).forEach(g=>{const c=g.c||C.red;s+=`<polyline points="${X(g.x)},${ya} ${X(g.x)},${Y(g.y)} ${ml},${Y(g.y)}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="6 4"/>`});
+  if(o.tri){const t=o.tri,c=t.c||C.purple;const[a,b]=[t.a,t.b];
+    s+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(a[1])}" stroke="${c}" stroke-width="2.4" stroke-dasharray="5 4"/><line x1="${X(b[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${c}" stroke-width="2.4" stroke-dasharray="5 4"/>`;
+    s+=`<text x="${(X(a[0])+X(b[0]))/2}" y="${Y(a[1])+(b[1]>=a[1]?16:-7)}" class="lab" fill="${c}" text-anchor="middle">${t.run||'Δt'}</text><text x="${X(b[0])+6}" y="${(Y(a[1])+Y(b[1]))/2+4}" class="lab" fill="${c}">${t.rise||'Δx'}</text>`}
+  s+='</g>';
+  (o.points||[]).forEach(p=>{if(p.ring){s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||8}" fill="none" stroke="${p.c}" stroke-width="2.6"/>`;return}s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.r||5}" fill="${p.c||C.ink}" stroke="#fff" stroke-width="1.5"/>`;if(p.l)s+=`<text x="${X(p.x)+(p.dx??8)}" y="${Y(p.y)+(p.dy??-8)}" class="lab" fill="${p.lc||p.c||C.ink}" text-anchor="${p.anc||'start'}">${p.l}</text>`});
+  (o.labels||[]).forEach(l=>{s+=`<text x="${X(l.x)}" y="${Y(l.y)}" class="lab" fill="${l.c||C.ink}" text-anchor="${l.anc||'middle'}" ${l.rot?`transform="rotate(${l.rot} ${X(l.x)} ${Y(l.y)})"`:''}>${l.t}</text>`});
+  return s+'</svg>';
+}
+function arrow(x1,y1,x2,y2,c,w=3){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return'';const h=Math.min(10,L*.55);const bx=x2-h*Math.cos(a),by=y2-h*Math.sin(a);const px=Math.sin(a)*h*.55,py=-Math.cos(a)*h*.55;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${bx+px},${by+py} ${bx-px},${by-py}" fill="${c}"/>`}
+function car(cx,cy,dir,color,sc=1){return `<g transform="translate(${cx} ${cy}) scale(${dir*sc} ${sc})"><rect x="-19" y="-12" width="38" height="11" rx="4" fill="${color}"/><path d="M-11 -12 L-6 -20 L7 -20 L13 -12 Z" fill="${color}"/><path d="M1 -18.5 L6.5 -18.5 L10 -12.5 L1 -12.5 Z" fill="#d7ecff"/><circle cx="-10" cy="-1" r="4.6" fill="#222"/><circle cx="10" cy="-1" r="4.6" fill="#222"/><circle cx="-10" cy="-1" r="1.8" fill="#bbb"/><circle cx="10" cy="-1" r="1.8" fill="#bbb"/></g>`}
+function slider(label,k,min,max,step,v,unit){return `<label class="sl"><span>${label}: <b data-o="${k}">${fx(+v,dec(step))}</b> ${unit||''}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`}
+function bind(el,draw){$$('input[type=range]',el).forEach(i=>i.addEventListener('input',()=>{const o=$(`[data-o="${i.dataset.k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step));draw()}))}
+const val=(el,k)=>parseFloat($(`[data-k="${k}"]`,el).value);
+function setVal(el,k,v){const i=$(`[data-k="${k}"]`,el);i.value=v;const o=$(`[data-o="${k}"]`,el);if(o)o.textContent=fx(+i.value,dec(+i.step))}
+function animate(el,dur,onFrame,onDone){const t0=performance.now();function f(now){if(!document.body.contains(el))return;const p=Math.min(1,(now-t0)/dur);onFrame(p);if(p<1)requestAnimationFrame(f);else onDone&&onDone()}requestAnimationFrame(f)}
+
+function loop(el,period,frame){const t0=performance.now();function f(now){if(!document.body.contains(el))return;frame(((now-t0)%period)/period);requestAnimationFrame(f)}requestAnimationFrame(f)}
+function player(el,key,dur,draw,host){const inp=$(`[data-k="${key}"]`,el);const st=inp.step;const b=document.createElement('button');b.className='btn small';b.textContent='▶ Play';
+  let run=false,last=0;
+  function stop(lbl){run=false;inp.step=st;b.textContent=lbl}
+  function step(now){if(!run||!document.body.contains(el))return;const mn=+inp.min,mx=+inp.max;let v=+inp.value+(mx-mn)*(now-last)/dur;last=now;
+    if(v>=mx){v=mx;inp.value=v;stop('↺ Replay')}else inp.value=v;const o=$(`[data-o="${key}"]`,el);if(o)o.textContent=fx(v,dec(+st));draw();if(run)requestAnimationFrame(step)}
+  b.onclick=()=>{if(run){stop('▶ Play');return}run=true;inp.step='any';if(+inp.value>=+inp.max-1e-9)inp.value=inp.min;b.textContent='❚❚ Pause';last=performance.now();requestAnimationFrame(step)};
+  inp.addEventListener('pointerdown',()=>{if(run)stop('▶ Play')});
+  (host||inp.closest('label')).appendChild(b);return b}
+function road(o){const W=520,LH=38,top=8,n=o.objs.length,H=top+n*LH+30;const X=q=>30+(q-o.min)/(o.max-o.min)*(W-60);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="plot" style="max-width:640px"><rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="#eaf2ff"/>`;
+  o.objs.forEach((b,i)=>{const y=top+i*LH,mid=y+(LH-6)/2;s+=`<rect x="8" y="${y}" width="${W-16}" height="${LH-6}" rx="7" fill="#3d4556"/><line x1="14" y1="${mid}" x2="${W-14}" y2="${mid}" stroke="#fff" stroke-dasharray="10 9" opacity=".35"/>`;
+    (b.trail||[]).forEach(q=>{if(q>=o.min&&q<=o.max)s+=`<circle cx="${X(q)}" cy="${mid}" r="4.2" fill="#ffd166" stroke="#3d4556" stroke-width="1"/>`});
+    if(b.x!=null&&b.x>=o.min-1e-9&&b.x<=o.max+1e-9){s+=car(X(b.x),y+LH-11,b.dir||1,b.c||C.blue,.92);if(b.v)s+=arrow(X(b.x),y+5,X(b.x)+b.v*(o.vk||8),y+5,'#ffd166',3)}
+    if(b.label)s+=`<text x="14" y="${y+13}" font-size="11" font-weight="800" fill="#fff">${b.label}</text>`});
+  const ay=top+n*LH+2;s+=`<line x1="${X(o.min)}" y1="${ay}" x2="${X(o.max)}" y2="${ay}" stroke="#94a3b8"/>`;
+  for(let q=o.min;q<=o.max+1e-9;q+=o.step){s+=`<line x1="${X(q)}" y1="${ay}" x2="${X(q)}" y2="${ay+5}" stroke="#94a3b8"/><text x="${X(q)}" y="${ay+18}" class="tick" text-anchor="middle">${fx(q,dec(o.step))}${Math.abs(q-o.max)<1e-9?' '+(o.unit||'m'):''}</text>`}
+  return s+'</svg>'}
+function gauge(v,max,unit){const cx=90,cy=86,R=66;let s=`<svg viewBox="0 0 180 122" class="plot" style="max-width:200px"><path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="#e2e7f0" stroke-width="13" stroke-linecap="round"/>`;
+  const f=Math.max(-1,Math.min(1,v/max)),ang=Math.PI*(1-(f+1)/2),a0=Math.PI/2;
+  if(Math.abs(f)>0.004)s+=`<path d="M${cx} ${cy-R} A${R} ${R} 0 0 ${f>0?1:0} ${cx+R*Math.cos(ang)} ${cy-R*Math.sin(ang)}" fill="none" stroke="${f>0?C.green:C.red}" stroke-width="13" stroke-linecap="round"/>`;
+  [-1,-.5,0,.5,1].forEach(k=>{const a=Math.PI*(1-(k+1)/2);s+=`<text x="${cx+(R-26)*Math.cos(a)}" y="${cy-(R-26)*Math.sin(a)+4}" class="tick" text-anchor="middle">${fx(k*max,0)}</text>`});
+  s+=`<line x1="${cx}" y1="${cy}" x2="${cx+(R-8)*Math.cos(ang)}" y2="${cy-(R-8)*Math.sin(ang)}" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="${C.ink}"/>`;
+  s+=`<text x="${cx}" y="114" text-anchor="middle" font-size="15" font-weight="800" fill="${C.ink}">v = ${fx(v,1)} ${unit}</text><text x="8" y="14" class="tick">← −</text><text x="172" y="14" class="tick" text-anchor="end">+ →</text>`;
+  return s+'</svg>'}
+function burst(el){if(!el)return;const r=el.getBoundingClientRect();const cs=['#2563eb','#16a34a','#f59e0b','#ec4899','#7c3aed'];for(let i=0;i<18;i++){const d=document.createElement('i');d.className='confetti';d.style.left=(r.left+40+Math.random()*60)+'px';d.style.top=(r.top+16)+'px';d.style.background=cs[i%5];const a=Math.random()*Math.PI*2,R=50+Math.random()*90;d.style.setProperty('--dx',Math.cos(a)*R+'px');d.style.setProperty('--dy',(Math.sin(a)*R-50)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+/* ============ colours & symbols ============ */
+const K={v:'#1467c8',a:'#d42a3c',x:'#12803f',F:'#7a35d6',ink:'#1b2333',mut:'#5b6478',car:'#f39325'};
+const sy=(s,sub,c)=>`<i class="sy" style="color:${c||K.ink}">${s}${sub?`<sub>${sub}</sub>`:''}</i>`;
+const Vi=sy('v','i',K.v),Vf=sy('v','f',K.v),V_=sy('v','',K.v),A_=sy('a','',K.a),DX=sy('Δx','',K.x),DV=sy('Δv','',K.v),T_=sy('t'),FN=sy('F','net',K.F),F_=sy('F','',K.F),M_=sy('m');
+const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const seg=(p,a,b)=>clamp((p-a)/(b-a)),es=(p,a,b)=>ease(seg(p,a,b));
+const sv=(w,h,b,mx=640)=>`<svg viewBox="0 0 ${w} ${h}" class="plot" style="max-width:${mx}px" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||16}" font-weight="${o.w||700}" fill="${o.c||K.ink}" text-anchor="${o.a||'middle'}" opacity="${o.o??1}" ${o.i?'font-style="italic"':''}>${s}</text>`;
+const ss=(s,sub)=>`<tspan font-style="italic">${s}</tspan><tspan font-size="70%" dy="5">${sub}</tspan><tspan dy="-5" font-size="100%">&#8202;</tspan>`;
+const it=s=>`<tspan font-style="italic">${s}</tspan>`;
+const sup2='²';
+const rct=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="${o.r??0}" fill="${f}" opacity="${o.o??1}" ${o.st?`stroke="${o.st}" stroke-width="${o.sw||2}"`:''} ${o.d?`stroke-dasharray="${o.d}"`:''}/>`;
+const ln=(x1,y1,x2,y2,c=K.ink,w=2,d='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const dot=(x,y,r=5,c=K.ink,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}"/>`;
+const G_=(o,s)=>`<g opacity="${o}">${s}</g>`;
+const ar=(x1,y1,x2,y2,c,w=4)=>Math.abs(x2-x1)+Math.abs(y2-y1)<3?'':arrow(x1,y1,x2,y2,c,w);
+function acar(x,y,d=1,c=K.car,s=1,rot=0){return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${d*s} ${s})"><path d="M-34 6 Q-36 -6 -27 -8 L-17 -20 Q-14 -23 -9 -23 L6 -23 Q11 -23 14 -19 L21 -9 L31 -6 Q36 -4 35 6 Z" fill="${c}"/><path d="M-21 -9 L-14 -18 Q-13 -19.5 -10 -19.5 L-4 -19.5 L-4 -9 Z M-1 -9 L-1 -19.5 L5 -19.5 Q9 -19.5 11 -17 L16 -9 Z" fill="#d9f0f7"/><circle cx="-19" cy="6" r="7" fill="#2b3140"/><circle cx="-19" cy="6" r="3" fill="#c9ced8"/><circle cx="20" cy="6" r="7" fill="#2b3140"/><circle cx="20" cy="6" r="3" fill="#c9ced8"/></g>`}
+const topcar=(x,y,ang,c)=>`<g transform="translate(${x} ${y}) rotate(${ang})"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="${c}"/><rect x="0" y="-6" width="7" height="12" rx="2" fill="#d9f0f7"/></g>`;
+const street=(y,w=520)=>rct(0,y,w,16,'#c9d0dd')+ln(6,y+8,w-6,y+8,'#fff',2,'12 10');
+const book=(x,y,o=1)=>`<g opacity="${o}" transform="translate(${x} ${y})"><rect x="-34" y="-24" width="68" height="24" rx="4" fill="#a3243b"/><rect x="-27" y="-19" width="61" height="14" fill="#fff8dc"/><path d="M-27 -15 H34 M-27 -11 H34" stroke="#d9cfa6" stroke-width="1.2"/></g>`;
+const hand=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-70" y="-10" width="46" height="20" rx="5" fill="#3f7fc4"/><rect x="-30" y="-9" width="26" height="18" rx="8" fill="#eab38c"/><rect x="-10" y="-13" width="10" height="26" rx="5" fill="#eab38c"/></g>`;
+const palm=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-44 6 Q0 34 44 6 L38 24 Q0 48 -38 24 Z" fill="#c98a5e"/><rect x="-92" y="6" width="56" height="20" rx="8" fill="#3f7fc4"/></g>`;
+const ball=(x,y,r=30,o=1)=>`<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}" fill="#4db2ef"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" opacity=".55"/></g>`;
+function person(x,y,d,c){return `<g transform="translate(${x} ${y}) scale(${d} 1)" stroke-linecap="round" fill="none"><path d="M-4 -46 L-26 -4 M-4 -46 L2 -20 L-10 0" stroke="#33415c" stroke-width="9"/><path d="M-4 -48 L12 -82" stroke="${c}" stroke-width="15"/><path d="M12 -80 L42 -68" stroke="#eab38c" stroke-width="7"/><circle cx="18" cy="-101" r="12" fill="#eab38c" stroke="none"/><path d="M7 -106 Q16 -120 29 -108 Q18 -108 7 -100 Z" fill="#2b3140" stroke="none"/></g>`}
+const cart=(x,y,n,c)=>{let s='';for(let i=0;i<n;i++)s+=rct(x-26,y-26-i*18,52,16,c,{r:3,st:'#fff',sw:1.5});return s+rct(x-32,y-9,64,8,'#4b5563',{r:3})+dot(x-20,y+2,6,'#2b3140')+dot(x+20,y+2,6,'#2b3140')};
+/* small graph for films: returns helpers */
+function gx(o){const X=v=>o.x+v/o.xm*o.w,Y=v=>o.y+o.h-(v-(o.y0||0))/(o.ym-(o.y0||0))*o.h;let b='';
+  (o.xt||[]).forEach(v=>b+=ln(X(v),o.y,X(v),o.y+o.h,'#e1e6ef',1)+tx(X(v),o.y+o.h+18,v,{s:14,c:K.mut,w:500}));
+  (o.yt||[]).forEach(v=>b+=ln(o.x,Y(v),o.x+o.w,Y(v),'#e1e6ef',1)+tx(o.x-7,Y(v)+5,v,{s:14,c:K.mut,w:500,a:'end'}));
+  b+=ln(o.x,o.y,o.x,o.y+o.h)+ln(o.x,Y(0),o.x+o.w,Y(0))+tx(o.x+o.w/2,o.y+o.h+36,o.xl||'Time (s)',{s:14})+`<text transform="translate(${o.x-34} ${o.y+o.h/2}) rotate(-90)" font-size="14" font-weight="700" text-anchor="middle" fill="${o.yc||K.ink}">${o.yl}</text>`;
+  const ply=(f,a,c,col,w=4,d='')=>{const n=60;let q=[];if(c<=a)return'';for(let i=0;i<=n;i++){const t=a+(c-a)*i/n;q.push(X(t).toFixed(1)+','+Y(f(t)).toFixed(1))}return `<polyline points="${q.join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${d?`stroke-dasharray="${d}"`:''}/>`};
+  const pg=(pts,c,op)=>`<polygon points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}" fill="${c}" opacity="${op}"/>`;
+  return{X,Y,b,ply,pg}}
+
+/* ============ FILM PLAYER ============ */
+function film(el,f){el.classList.add('film');
+  el.innerHTML=`<div class="fs"></div><div class="fcap" aria-live="off"></div><div class="fctl"><button class="btn small" data-f="p">❚❚ Pause</button><input type="range" min="0" max="1000" value="0" aria-label="Move through the animation"><button class="btn small ghost" data-f="r">↺ Again</button></div>`;
+  const sc=$('.fs',el),cap=$('.fcap',el),b=$('[data-f=p]',el),rg=$('input',el);let p=0,run=true,last=performance.now(),ci=-1;
+  function show(){sc.innerHTML=f.draw(p);let i=0;f.caps.forEach((c,k)=>{if(p>=c[0]-1e-9)i=k});if(i!==ci){ci=i;cap.innerHTML=f.caps[i][1];cap.style.animation='none';void cap.offsetWidth;cap.style.animation=''}rg.value=Math.round(p*1000)}
+  function set(r){run=r;last=performance.now();b.textContent=r?'❚❚ Pause':p>=1?'↺ Again':'▶ Play';if(r)requestAnimationFrame(tick)}
+  function tick(now){if(!run||!document.body.contains(el))return;p=clamp(p+Math.max(0,now-last)/f.dur);last=now;show();if(p>=1)set(false);else requestAnimationFrame(tick)}
+  b.onclick=()=>{if(run)set(false);else{if(p>=1)p=0;set(true)}};$('[data-f=r]',el).onclick=()=>{p=0;const w=run;set(true);if(w){}};
+  rg.addEventListener('input',()=>{if(run)set(false);p=rg.value/1000;show();b.textContent='▶ Play'});show();set(true)}
+
+/* ============ FILMS ============ */
+const FM={};
+FM.uniform={dur:13000,caps:[[0,'Two cars start together. Each car drops a <b>dot every second</b>.'],[.5,'Top car: the gaps are <b>equal</b>. Velocity does not change. This is <b>uniform motion</b>, and '+A_+' = 0.'],[.75,'Bottom car: the gaps <b>grow</b>. Velocity is changing. This is <b>nonuniform motion</b>, so it <b>has acceleration</b>.']],
+ draw(p){const T=5*seg(p,0,.48),f=t=>55+82*t,g=t=>55+30*t+10.4*t*t;let s=street(76)+street(196);
+  [[f,76,K.v,'82'],[g,196,K.car]].forEach(([h,y,c],k)=>{for(let i=0;i<=Math.floor(T+1e-6);i++)s+=dot(h(i),y+30,6);
+   const on=k?seg(p,.75,.82):seg(p,.5,.57);if(on)for(let i=0;i<5;i++)s+=G_(on,ar(h(i)+8,y+48,h(i+1)-4,y+48,K.v,4));s+=acar(h(T),y+1,1,c)});
+  s+=tx(8,26,'Uniform',{a:'start',c:K.v})+tx(8,146,'Nonuniform',{a:'start',c:'#b45f06'})+tx(512,26,`t = ${fx(T,1)} s`,{a:'end'});return sv(540,262,s)}};
+FM.rate={dur:12000,caps:[[0,'A car starts from rest.'],[.08,'Every second, the car gains <b>5 m/s</b>. Watch the blue velocity arrow grow.'],[.72,'It gains 5 m/s <b>every second</b>. We write this as '+A_+' = <b>5 m/s²</b>.'],[.86,A_+' = '+frac('change in velocity','time')+' = '+frac('20 m/s','4 s')+' = <b>5 m/s²</b>']],
+ draw(p){const T=4*seg(p,.08,.7),x=50+24*T*T,v=5*T;let s=street(120);for(let i=0;i<=Math.floor(T+1e-6);i++){const xi=50+24*i*i;s+=dot(xi,150,6)+tx(xi,174,i+' s',{s:14,c:K.mut})+(i?tx(xi,198,5*i+' m/s',{s:15,c:K.v}):'')}
+  s+=acar(x,121)+ar(x,82,x+Math.min(v*4.4,520-x+0),82,K.v,5);const k=Math.floor(T),fr_=T-k;if(k>=1&&fr_<.5&&T<4)s+=tx(x,64-20*fr_,'+5 m/s',{c:K.a,s:20,o:1-fr_*2});
+  s+=tx(10,28,`t = ${fx(T,1)} s`,{a:'start',s:18})+tx(130,28,`velocity = ${fx(v,0)} m/s`,{a:'start',s:18,c:K.v});return sv(540,210,s)}};
+FM.three={dur:14000,caps:[[0,'Velocity has a <b>size</b> (speed) and a <b>direction</b>. So it can change in three ways.'],[.12,'<b>1.</b> The <b>speed</b> changes: the arrow gets longer or shorter.'],[.42,'<b>2.</b> The <b>direction</b> changes: the arrow turns. Same speed, but there is still acceleration!'],[.72,'<b>3. Both</b> change: the arrow turns <b>and</b> changes length.']],
+ draw(p){let s='';const lab=['speed','direction','both'];[0,1,2].forEach(i=>{const a=.12+.3*i,on=p>=a,x=i*178+6;s+=rct(x,8,168,180,on?'#eef4ff':'#f4f6fa',{r:12,st:on&&p<a+.3?K.v:'#dfe5ef'})+tx(x+84,176,lab[i],{c:on?K.ink:'#a5adbd'})});
+  const q=(p*14/3.2)%1;{const x=20+95*q*q,y=90;s+=G_(p>=.12?1:.25,ln(16,106,166,106,'#c9d0dd',5)+topcar(x+8,y,0,K.car)+ar(x+8,60,x+18+42*q,60,K.v,4))}
+  {const a=q*2*Math.PI,cx=268,cy=84,R=44;s+=G_(p>=.42?1:.25,`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#c9d0dd" stroke-width="10"/>`+topcar(cx+R*Math.cos(a),cy+R*Math.sin(a),a*180/Math.PI+90,K.car)+ar(cx+R*Math.cos(a),cy+R*Math.sin(a),cx+R*Math.cos(a)-30*Math.sin(a),cy+R*Math.sin(a)+30*Math.cos(a),K.v,4))}
+  {const u=q*q,a=-Math.PI+u*Math.PI*.95,cx=446,cy=126,R=54;s+=G_(p>=.72?1:.25,`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="#c9d0dd" stroke-width="10"/>`+topcar(cx+R*Math.cos(a),cy+R*Math.sin(a),a*180/Math.PI+90,K.car)+ar(cx+R*Math.cos(a),cy+R*Math.sin(a),cx+R*Math.cos(a)-(14+30*q)*Math.sin(a),cy+R*Math.sin(a)+(14+30*q)*Math.cos(a),K.v,4))}
+  return sv(540,196,s)}};
+FM.four={dur:20000,caps:[[0,'<b>A.</b> Both arrows point <b>right</b>. Same direction: the car <b>speeds up</b>.'],[.25,'<b>B.</b> Both arrows point <b>left</b>. Same direction: the car <b>speeds up</b>, even though '+A_+' is negative!'],[.5,'<b>C.</b> Moving left, acceleration right. Opposite: the car <b>slows down</b>.'],[.75,'<b>D.</b> Moving right, acceleration left. Opposite: the car <b>slows down</b>.'],[.985,'<b>Same direction = speeds up. Opposite = slows down.</b>']],
+ draw(p){const k=Math.min(3,Math.floor(p*4)),q=clamp((p*4-k)/.85),d=[1,-1,-1,1][k],a=[1,-1,1,-1][k],up=d===a;const f=t=>up?.12*t+.88*t*t:1.88*t-.88*t*t,vel=up?.12+1.76*q:1.88-1.76*q;
+  const X=t=>d>0?70+390*f(t):470-390*f(t);let s=street(150);for(let i=0;i<=Math.floor(q*5+1e-6);i++)s+=dot(X(i/5),182,6);const x=X(q);
+  s+=acar(x,151,d)+ar(x,106,x+d*(8+vel*34),106,K.v,5)+tx(x-d*12,111,'v',{c:K.v,i:1,s:20})+ar(x,84,x+a*40,84,K.a,5)+tx(x-a*12,89,'a',{c:K.a,i:1,s:20});
+  'ABCD'.split('').forEach((L,i)=>s+=rct(14+i*44,12,36,30,i===k?K.ink:'#eef1f6',{r:8})+tx(32+i*44,33,L,{c:i===k?'#fff':K.mut}));
+  s+=rct(330,10,196,36,up?'#dff5e6':'#fde8e8',{r:10})+tx(428,34,up?'speeds up':'slows down',{c:up?'#0f6e37':'#b81f31',s:18});return sv(540,200,s)}};
+FM.dv={dur:12000,caps:[[0,'This is the car’s <b>final</b> velocity, '+Vf+'.'],[.2,'Subtract the <b>initial</b> velocity: draw '+Vi+' <b>backward</b> from the tip.'],[.5,'What is left over is the change, '+DV+' = '+Vf+' − '+Vi+'.'],[.75,'Divide '+DV+' by the time and you get '+A_+'. The acceleration points the <b>same way</b> as '+DV+'.']],
+ draw(p){let s=tx(24,46,ss('v','f'),{c:K.v,s:22})+ar(60,40,60+400*es(p,0,.15),40,K.v,7);const b=es(p,.2,.42);if(b)s+=ar(460,84,460-270*b,84,'#7fb2ee',7)+tx(496,90,'−'+ss('v','i'),{c:'#4f8fd8',s:22});
+  const c=es(p,.5,.65);if(c)s+=ar(60,84,60+128*c,84,K.a,7)+tx(24,90,it('Δv'),{c:K.a,s:22});const d=es(p,.75,.9);if(d)s+=G_(d,ar(60,134,124,134,K.a,7)+tx(24,140,it('a'),{c:K.a,s:24})+tx(146,140,'= Δv ÷ Δt',{a:'start',s:18}));return sv(540,160,s)}};
+FM.vt={dur:15000,caps:[[0,'The car speeds up. The graph draws its <b>velocity</b> at every moment.'],[.45,'Pick two points on the line. From 2 s to 4 s is a <b>run of 2 s</b>.'],[.6,'The velocity goes from 10 to 20 m/s: a <b>rise of 10 m/s</b>.'],[.76,'Slope = '+frac('rise','run')+' = '+frac('10 m/s','2 s')+' = <b>5 m/s²</b>. The slope of a velocity–time graph is the <b>acceleration</b>.']],
+ draw(p){const T=Math.max(.001,5*seg(p,0,.42)),g=gx({x:70,y:78,w:420,h:200,xm:5,ym:25,xt:[1,2,3,4,5],yt:[5,10,15,20,25],yl:'Velocity (m/s)',yc:K.v});let s=street(40)+acar(40+17.5*T*T,41)+ar(40+17.5*T*T,10,40+17.5*T*T+Math.min(T*14,60),10,K.v,4)+g.b+g.ply(t=>5*t,0,T,K.v,5)+dot(g.X(T),g.Y(5*T),7,K.v);
+  if(p>=.45){const r=es(p,.45,.56);s+=ln(g.X(2),g.Y(10),lerp(g.X(2),g.X(4),r),g.Y(10),K.a,4,'8 6')+dot(g.X(2),g.Y(10),7)+tx(g.X(3),g.Y(10)+22,'run 2 s',{c:K.a})}
+  if(p>=.6){const r=es(p,.6,.72);s+=ln(g.X(4),g.Y(10),g.X(4),lerp(g.Y(10),g.Y(20),r),K.a,4,'8 6')+dot(g.X(4),g.Y(20),7)+tx(g.X(4)+8,g.Y(15)+5,'rise 10',{c:K.a,a:'start'})}return sv(540,320,s)}};
+FM.lines={dur:16000,caps:[[0,'Runners A and E: the line is <b>flat</b>. Velocity does not change, so '+A_+' = <b>0</b>.'],[.28,'Runners B and D: the line goes <b>up</b>. <b>Positive</b> acceleration.'],[.52,'Runner C: the line goes <b>down</b>. <b>Negative</b> acceleration.'],[.74,'Look again at D: below zero means running <b>west</b>. At zero the runner stops for a moment, then runs <b>east</b>.']],
+ draw(p){const g=gx({x:60,y:14,w:420,h:230,xm:5,ym:7,y0:-6,yl:'Velocity (m/s)',yc:K.v,xl:'Time'});const L={A:[t=>6,5],E:[t=>-4.6,5],B:[t=>.9*t,5],D:[t=>-2.3+.98*t,5],C:[t=>4.4-3*t,1.55]};const on=p<.28?'AE':p<.52?'BD':p<.74?'C':'D';let s=g.b;
+  Object.entries(L).forEach(([k,[f,e]])=>{const h=on.includes(k);s+=g.ply(f,0,e,h?(k==='C'?K.a:'AE'.includes(k)?K.v:K.x):'#c5ccd9',h?5.5:3)+tx(k==='C'?g.X(.75):g.X(5)+16,k==='C'?g.Y(3.2):g.Y(f(e))+6,k,{s:19,c:h?K.ink:'#a5adbd'})});
+  if(p>=.74){const t=5*seg(p,.76,.98),v=L.D[0](t);s+=dot(g.X(t),g.Y(v),9,K.x)+tx(g.X(2.4),g.Y(-3.2),v<-.12?'← running west':v>.12?'running east →':'stopped',{c:K.x,s:18})}
+  return sv(540,290,s+tx(52,28,'east +',{s:13,a:'end',c:K.mut})+tx(52,240,'west −',{s:13,a:'end',c:K.mut}))}};
+FM.inst={dur:17000,caps:[[0,'This velocity graph is a <b>curve</b>, so the acceleration keeps changing.'],[.14,'<b>Average</b> acceleration: join two points. From 2 s to 4 s the slope is '+frac('16 − 4','4 − 2')+' = <b>6 m/s²</b>.'],[.44,'Now slide the second point closer and closer to the first…'],[.8,'The line just touches the curve. It is a <b>tangent</b>. Its slope is the <b>instantaneous</b> acceleration at 2 s: <b>4 m/s²</b>.']],
+ draw(p){const g=gx({x:70,y:12,w:420,h:240,xm:5,ym:20,xt:[1,2,3,4,5],yt:[4,8,12,16,20],yl:'Velocity (m/s)',yc:K.v});const f=t=>t*t;let s=g.b+g.ply(f,0,Math.max(.01,4.47*es(p,0,.12)),K.v,5);
+  if(p>=.14){const t2=lerp(4,2.0001,es(p,.46,.8)),m=(f(t2)-4)/(t2-2),a=Math.max(0,2-4/m*.98),b=Math.min(5,2+16/m*.99),c=p>=.8?K.a:'#e07a12';s+=g.ply(t=>4+m*(t-2),Math.max(a,.9),Math.min(b,4.6),c,4)+dot(g.X(2),g.Y(4),8)+(p<.8?dot(g.X(t2),g.Y(f(t2)),8,'#e07a12'):'');s+=rct(86,20,190,38,'#fff',{r:9,st:c})+tx(181,45,`slope = ${fx(m,1)} m/s²`,{c,s:18})}return sv(540,296,s)}};
+FM.xt={dur:15000,caps:[[0,'The car gains 5 m/s every second. The dots spread out.'],[.4,'So the position graph <b>curves upward</b>. This shape is called a <b>parabola</b>.'],[.55,'Slide along the curve: the slope gets <b>steeper</b>. On a position graph, <b>slope = velocity</b>.'],[.9,'Constant acceleration: position–time is a <b>parabola</b>, velocity–time is a <b>straight line</b>.']],
+ draw(p){const T=Math.max(.001,5*seg(p,0,.4)),f=t=>2.5*t*t,X=t=>40+f(t)*6.9;let s=street(40);for(let i=0;i<=Math.floor(T+1e-6);i++)s+=dot(X(i),68,5);s+=acar(X(T),41);
+  const g=gx({x:70,y:88,w:420,h:200,xm:5,ym:70,xt:[1,2,3,4,5],yt:[10,20,30,40,50,60,70],yl:'Position (m)',yc:K.x});s+=g.b+g.ply(f,0,T,K.x,5)+dot(g.X(T),g.Y(f(T)),7,K.x);
+  if(p>=.55){const t=lerp(1,4,es(p,.57,.88)),m=5*t,h=.75;s+=g.ply(z=>f(t)+m*(z-t),Math.max(t-h,t-f(t)/m),Math.min(t+h,5),K.v,4)+dot(g.X(t),g.Y(f(t)),7,K.v)+rct(86,96,208,38,'#fff',{r:9,st:K.v})+tx(190,121,`slope = ${fx(m,0)} m/s`,{c:K.v,s:18})}return sv(540,330,s)}};
+FM.area={dur:16000,caps:[[0,'<b>Constant velocity:</b> 2 m/s for 5 s. Watch the area fill up as the car moves.'],[.36,'The area is a rectangle: 2 × 5 = <b>10</b>. The car moved <b>10 m</b>. Area = displacement!'],[.52,'<b>Speeding up:</b> now the area is a triangle.'],[.84,'Triangle = ½ × base × height = ½ × 5 × 25 = <b>62.5 m</b>. It works again.']],
+ draw(p){const one=p<.52,t=5*(one?seg(p,.02,.34):seg(p,.54,.82));const g=one?gx({x:70,y:70,w:420,h:180,xm:5,ym:3,xt:[1,2,3,4,5],yt:[1,2,3],yl:'Velocity (m/s)',yc:K.v}):gx({x:70,y:70,w:420,h:180,xm:5,ym:25,xt:[1,2,3,4,5],yt:[5,10,15,20,25],yl:'Velocity (m/s)',yc:K.v});
+  const f=one?()=>2:z=>5*z,d=one?2*t:2.5*t*t;let s=street(34)+(one?acar(40+d*44,35,1,K.v):acar(40+d*7,35))+g.b+(t>0?g.pg([[0,0],[0,f(0)],[t,f(t)],[t,0]],K.x,.35):'')+g.ply(f,0,5,K.v,4.5);
+  if(t>.6)s+=tx(g.X(one?t/2:t*.66),g.Y(f(t)*(one?.5:.3))+5,fx(d,1)+' m',{c:K.x,s:20});return sv(540,292,s)}};
+const FEQ=(x,y,parts,sz=30)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="700" text-anchor="middle">${parts.map(q=>`<tspan fill="${q[1]||K.ink}" opacity="${q[2]??1}">${q[0]}</tspan>`).join('')}</text>`;
+FM.f1={dur:15000,caps:[[0,'Start velocity: <b>2 m/s</b>. That is the blue block, '+Vi+'.'],[.12,'The acceleration is 3 m/s². Every second, <b>3 more</b> is added.'],[.66,'After 4 s you gained 3 × 4 = <b>12 m/s</b>. That is '+A_+' × '+T_+'.'],[.82,'<b>End = start + what you gained.</b><br>14 = 2 + 12']],
+ draw(p){const u=8.6,y0=196;let s=ln(20,y0,330,y0);const T=4*seg(p,.12,.64);for(let i=0;i<=4;i++){const x=34+i*60;if(i>0&&T<i-.95)continue;const h=2*u;s+=rct(x,y0-h,46,h,'#7fb2ee',{r:3});for(let k=1;k<=i;k++){const last=k===i,q=last?ease(clamp((T-(i-1))*1.6)):1,yy=y0-h-k*3*u-(1-q)*60;s+=rct(x,yy+1,46,3*u-2,'#ee8a95',{r:3,o:q})+tx(x+23,yy+18,'+3',{c:'#fff',s:15,o:q})}s+=tx(x+23,y0+20,i+' s',{s:15,c:K.mut});if(T>=i)s+=tx(x+23,y0-h-i*3*u-8,2+3*i,{c:K.v,s:18})}
+  const o=es(p,.66,.74);s+=G_(o,tx(440,60,'gained',{c:K.a,s:16})+tx(440,86,'3 × 4 = 12',{c:K.a,s:22})+tx(440,130,'start',{c:K.v,s:16})+tx(440,156,'2',{c:K.v,s:22}));
+  const e=es(p,.82,.9);s+=rct(120,232,300,52,'#fff',{r:12,st:K.x,o:.25+.75*e})+G_(e,FEQ(270,268,[[ss('v','f'),K.v],[' = '],[ss('v','i'),K.v],[' + '],[it('a'),K.a],[it('t')]]));return sv(540,296,s)}};
+FM.f2={dur:15000,caps:[[0,'We want the displacement. It is the <b>area</b> under this line.'],[.15,'Cut the area into two pieces: a <b>rectangle</b> and a <b>triangle</b>.'],[.4,'<b>Steady part:</b> the distance at the start velocity, '+Vi+' × '+T_+'.'],[.6,'<b>Extra part:</b> more distance because you speed up, ½'+A_+T_+'².'],[.8,'<b>Displacement = steady part + extra part.</b>']],
+ draw(p){const m=es(p,.17,.36),x=60,y=196;let s='';const w=230;s+=`<g transform="translate(${-14*m} ${10*m})">`+rct(x,y-60,w,60,'#a9c9f5')+(p>=.4?tx(x+w/2,y-24,ss('v','i')+it('t'),{c:K.v,s:24}):'')+`</g><g transform="translate(${26*m} ${-16*m})"><path d="M${x} ${y-60} L${x+w} ${y-60} V${y-160} Z" fill="#f3b3ba"/>`+(p>=.6?tx(x+w*.68,y-76,'½'+it('at')+'²',{c:K.a,s:24}):'')+`<path d="M${x} ${y-60} L${x+w} ${y-160}" stroke="${K.v}" stroke-width="4.5"/></g>`;
+  s+=G_(1-m,ln(x,20,x,y)+ln(x,y,x+w+20,y)+tx(x-22,y-54,ss('v','i'),{c:K.v,s:20})+tx(x-22,y-150,ss('v','f'),{c:K.v,s:20})+tx(x+w/2,y+22,'time',{s:15}));
+  s+=G_(es(p,.4,.48),tx(440,70,'steady part',{c:K.v,s:18}))+G_(es(p,.6,.68),tx(440,120,'+ extra part',{c:K.a,s:18}));
+  const e=es(p,.8,.88);s+=rct(100,232,340,52,'#fff',{r:12,st:K.x,o:.25+.75*e})+G_(e,FEQ(270,268,[[it('Δx'),K.x],[' = '],[ss('v','i'),K.v],[it('t')],[' + ½'],[it('a'),K.a],[it('t')+'²']]));return sv(540,296,s)}};
+FM.f3={dur:14000,caps:[[0,'You already know <b>formula 1</b>.'],[.15,'But sometimes the question gives <b>no time</b>. Throw the clock away!'],[.4,'<b>Step 1:</b> square both velocities.'],[.62,'<b>Step 2:</b> change '+T_+' to <b>2'+DX+'</b>.'],[.82,'<b>The no-time formula.</b> It has two squares and no clock.']],
+ draw(p){const sq=es(p,.42,.55),sw=es(p,.64,.78),cl=es(p,.18,.32);let s=`<circle cx="270" cy="56" r="38" fill="#fff" stroke="${K.ink}" stroke-width="4"/>`+ln(270,56,270+22*Math.sin(p*40),56-22*Math.cos(p*40),K.ink,4)+ln(270,56,270,34,K.ink,3);if(cl)s+=ln(232,94,lerp(232,308,cl),lerp(94,18,cl),K.a,8);
+  const sz=40,y=176,t=(x,q,c,o=1,z=sz)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="700" fill="${c}" text-anchor="middle" opacity="${o}">${q}</text>`;
+  s+=t(110,ss('v','f'),K.v)+t(178,'=',K.ink)+t(240,ss('v','i'),K.v)+t(312,'+',K.ink);
+  const S=x=>`<text x="${x}" y="${y-16}" font-size="${26+22*(1-sq)}" font-weight="800" fill="${K.x}" text-anchor="middle" opacity="${sq}">2</text>`;s+=S(138)+S(268);
+  s+=t(362-24*0,it('a'),K.a)+t(388,it('t'),K.ink,1-sw)+G_(sw,`<text x="378" y="${y}" font-size="${sz}" font-weight="700"><tspan fill="${K.ink}">·2</tspan><tspan fill="${K.x}" font-style="italic">Δx</tspan></text>`);
+  const e=es(p,.82,.9);s+=rct(110,214,320,54,'#fff',{r:12,st:K.x,o:.2+.8*e})+G_(e,FEQ(270,251,[[ss('v','f'),K.v],['² = '],[ss('v','i'),K.v],['² + 2'],[it('a'),K.a],[it('Δx'),K.x]]));return sv(540,280,s)}};
+const CASES=[{q:['A bike starts at 2 m/s.','It accelerates at 1.5 m/s² for 4 s.','How fast is it going?'],have:['vi','a','t','vf'],miss:'dx',n:1},{q:['A car starts from rest.','It accelerates at 4 m/s² for 3 s.','How far does it go?'],have:['vi','a','t','dx'],miss:'vf',n:2},{q:['A sled starts from rest.','It accelerates at 2 m/s² for 9 m.','How fast is it going?'],have:['vi','a','dx','vf'],miss:'t',n:3}];
+FM.choose={dur:24000,caps:[[0,'Read the question and tick each letter you find. Which letter is <b>missing</b>?'],[.2,DX+' is missing → <b>formula 1</b>.'],[.3333,'Next one. How <b>far</b>? Tick the letters again.'],[.533,'Nobody asks for the end velocity. '+Vf+' is missing → <b>formula 2</b>.'],[.6666,'Last one. Look carefully: is there a time?'],[.866,'No time! '+T_+' is missing → <b>formula 3</b>.']],
+ draw(p){const k=Math.min(2,Math.floor(p*3)),q=p*3-k,c=CASES[k];let s=rct(10,8,520,92,'#fffdf5',{r:12,st:'#ead9a6'});c.q.forEach((l,i)=>s+=tx(28,36+i*25,l,{a:'start',w:600,s:17}));
+  const L=[['vi',ss('v','i'),K.v],['vf',ss('v','f'),K.v],['a',it('a'),K.a],['t',it('t'),K.ink],['dx',it('Δx'),K.x]];L.forEach(([id,l,col],i)=>{const x=60+i*105,ix=c.have.indexOf(id),on=ix>=0&&q>.1+ix*.11,ms=id===c.miss&&q>.58;s+=`<circle cx="${x}" cy="146" r="28" fill="${on?'#eaf6ee':ms?'#fde8e8':'#f4f6fa'}" stroke="${on?K.x:ms?K.a:'#dfe5ef'}" stroke-width="3"/>`+tx(x,153,l,{c:on||ms?col:'#a5adbd',s:23});if(on)s+=tx(x+25,128,'✓',{c:K.x,s:22});if(ms)s+=ln(x-24,170,x+24,122,K.a,6)});
+  const FL=[[[ss('v','f'),K.v],[' = '],[ss('v','i'),K.v],[' + '],[it('at'),K.a]],[[it('Δx'),K.x],[' = '],[ss('v','i')+it('t'),K.v],[' + '],['½'+it('at')+'²',K.a]],[[ss('v','f'),K.v],['² = '],[ss('v','i'),K.v],['² + 2'],[it('a'),K.a],[it('Δx'),K.x]]];
+  const on=q>.7;s+=rct(130,192,280,54,on?'#eaf6ee':'#f4f6fa',{r:12,st:on?K.x:'#dfe5ef'})+(on?tx(108,226,c.n,{c:K.x,s:32})+FEQ(270,229,FL[k],28):tx(270,226,'which formula?',{c:'#a5adbd',s:18}));return sv(540,256,s)}};
+FM.push={dur:14000,caps:[[0,'A <b>force</b> is a push or a pull. Here a hand pushes a book with a <b>steady</b> force.'],[.3,'The '+V_+' arrow keeps <b>growing</b>. The '+A_+' arrow stays the <b>same</b>.'],[.55,'Push <b>harder</b> and the book accelerates more.'],[.88,'A force that is not balanced causes acceleration, in the <b>same direction</b> as the force.']],
+ draw(p){const r=p<.55,q=r?seg(p,.02,.5):seg(p,.57,.88),k=r?.62:1,x=90+370*k*q*q;let s=rct(0,150,540,12,'#d9b06a',{r:3})+book(x,150)+hand(x-34,138)+ar(x-30,104,x-30+(r?36:66),104,K.F,7)+tx(x-46,111,it('F'),{c:K.F,s:22});
+  s+=ar(x,190,x+10+k*66*q,190,K.v,6)+tx(x-14,197,it('v'),{c:K.v,s:20})+ar(x,218,x+(r?30:54),218,K.a,6)+tx(x-14,225,it('a'),{c:K.a,s:20});return sv(560,236,s+tx(14,30,r?'normal push':'harder push',{a:'start',c:K.F,s:19}))}};
+FM.system={dur:16000,caps:[[0,'We want to study the <b>book</b>. Draw a dashed line around it. The book is the <b>system</b>.'],[.2,'Everything outside that pushes or pulls it is the <b>external world</b>.'],[.32,'The <b>table</b> pushes up. The table is the <b>agent</b> of this force.'],[.5,'The <b>hand</b> pushes to the right. Agent: the hand.'],[.68,'<b>Earth</b> pulls down. Agent: Earth’s mass.'],[.86,'No agent, no force. Every force has a cause you can name.']],
+ draw(p){const x=250,y=130;let s=rct(90,y,330,14,'#d9b06a',{r:3})+rct(120,y+14,16,66,'#c39a55')+rct(374,y+14,16,66,'#c39a55')+book(x,y)+hand(x-34,y-12);const c=es(p,.03,.18);
+  s+=`<ellipse cx="${x}" cy="${y-12}" rx="56" ry="32" fill="none" stroke="${K.ink}" stroke-width="3.5" stroke-dasharray="9 8" opacity="${c}"/>`+G_(c,tx(x+62,y-34,'system',{a:'start'}));
+  const f=(a,x2,y2,l,lx,ly,an)=>{const e=es(p,a,a+.08);return e?ar(x,y-12,lerp(x,x2,e),lerp(y-12,y2,e),K.F,7)+G_(e,tx(lx,ly,l,{c:K.F,a:an})):''};
+  s+=f(.32,x,24,'table on book',x+12,34,'start')+f(.5,x+122,y-12,'hand on book',x+128,y-7,'start')+f(.68,x,y+82,'Earth on book',x+14,y+76,'start')+dot(x,y-12,6);return sv(540,220,s)}};
+FM.contact={dur:13000,caps:[[0,'A string holds the book. The string <b>touches</b> it, so this is a <b>contact force</b>.'],[.3,'Earth pulls the book down <b>without touching</b> it. This is a <b>field force</b>.'],[.52,'Cut the string! The contact force is gone…'],[.66,'…but gravity still pulls. Only the <b>field force</b> is left, so the book falls.']],
+ draw(p){const cut=p>=.52,q=seg(p,.55,.95),y=110+(cut?110*q*q:0),x=180;let s=rct(40,6,280,10,'#8a93a6',{r:3});if(!cut)s+=ln(x,16,x,86,'#6b4f34',5);else s+=ln(x,16,x+6*Math.sin(p*60)*(1-q),44,'#6b4f34',5);s+=rct(20,292,340,10,'#8fbf7a',{r:3})+book(x,y);
+  s+=(!cut?ar(x+80,96,x+80,34,'#0e7490',7)+tx(x+94,60,'string on book',{a:'start',c:'#0e7490'})+tx(x+94,80,'contact force',{a:'start',c:'#0e7490',w:500,s:15}):'');const e=es(p,.3,.38);
+  if(e)s+=ar(x+80,y-12,x+80,y-12+62*e,K.F,7)+G_(e,tx(x+94,y+28,'Earth on book',{a:'start',c:K.F})+tx(x+94,y+48,'field force',{a:'start',c:K.F,w:500,s:15}));if(cut&&p<.6)s+=tx(x-34,64,'✂',{s:34});return sv(500,308,s,520)}};
+FM.fbd={dur:15000,caps:[[0,'A ball rests in a hand. Let’s draw its <b>free-body diagram</b>.'],[.14,'<b>1.</b> Draw a dashed line around the system.'],[.32,'<b>2.</b> Replace the ball with a <b>dot</b>.'],[.5,'<b>3.</b> Draw each force as an arrow <b>from the dot</b>. The hand pushes up.'],[.68,'Earth pulls down. The arrows are <b>equal</b>, because the ball stays still.'],[.86,'<b>4.</b> Label every arrow: “agent on object”. Done!']],
+ draw(p){let s='';const x=140,y=110;s+=palm(x,y+26)+ball(x,y,36);const c=es(p,.14,.28);if(c)s+=`<circle cx="${x}" cy="${y}" r="50" fill="none" stroke="${K.ink}" stroke-width="3.5" stroke-dasharray="9 8" opacity="${c}"/>`;
+  const m=es(p,.32,.46);if(m)s+=ball(lerp(x,390,m),y,lerp(36,7,m),1-m*.999)+dot(lerp(x,390,m),y,7,K.ink,m);const u=es(p,.5,.6),d=es(p,.68,.78);
+  if(u)s+=ar(390,y,390,y-76*u,K.F,7);if(d)s+=ar(390,y,390,y+76*d,K.F,7);if(u)s+=dot(390,y,7);const l=es(p,.86,.92);s+=G_(l,tx(404,y-50,'hand on ball',{a:'start',c:K.F})+tx(404,y+60,'Earth on ball',{a:'start',c:K.F}));s+=ln(270,14,270,206,'#dfe5ef',2);return sv(540,216,s)}};
+FM.net={dur:18000,caps:[[0,'<b>Equal forces, opposite directions.</b> They cancel. Net force = 0, so the table does not start to move.'],[.33,'<b>Same direction:</b> add them. 100 + 100 = <b>200 N</b> to the right.'],[.66,'<b>Opposite, not equal:</b> subtract. 200 − 100 = <b>100 N</b>, pointing left, like the bigger push.']],
+ draw(p){const k=Math.min(2,Math.floor(p*3)),q=p*3-k,mv=k===0?0:(k===1?46:-26)*Math.pow(seg(q,.35,1),2),x=270+mv,y=170;let s=rct(0,y,540,10,'#c9d0dd');s+=rct(x-60,y-72,120,9,'#d9b06a',{r:3})+rct(x-52,y-63,9,63,'#b98d48')+rct(x+43,y-63,9,63,'#b98d48');
+  if(k===1)s+=person(x-104,y,1,'#d42a3c')+person(x-140,y,1,'#1467c8');else s+=person(x-104,y,1,'#d42a3c')+person(x+104,y,-1,'#1467c8');
+  const o=es(q,.05,.2),a=.42;const cy=212;if(k===1)s+=ar(180,cy,180+100*.8*o,cy,K.F,6)+ar(262,cy,262+80*o,cy,K.F,6)+tx(220,cy-10,'100 N',{c:K.F})+tx(302,cy-10,'100 N',{c:K.F});else{const L=k===0?80:160;s+=ar(270,cy,270-L*o,cy,K.F,6)+ar(270,cy,270+80*o,cy,K.F,6)+dot(270,cy,5)+tx(270-L/2,cy-10,k===0?'100 N':'200 N',{c:K.F})+tx(312,cy-10,'100 N',{c:K.F})}
+  const n=es(q,.4,.55),N=[0,160,-80][k];s+=G_(n,(N?ar(270-N/2,246,270+N/2,246,'#3b1580',9):'')+tx(270,N?276:252,['net force = 0 N','net force = 200 N','net force = 100 N'][k],{s:18,c:'#3b1580'}));return sv(540,288,s)}};
+FM.second={dur:16000,caps:[[0,'Same force on three carts. One has <b>1 block</b>, one has <b>2</b>, one has <b>3</b>.'],[.12,'Go! The light cart speeds away. <b>More mass, less acceleration.</b>'],[.5,'Now the same cart, two different forces.'],[.6,'Double the force, double the acceleration. <b>More force, more acceleration.</b>'],[.9,A_+' = '+frac(FN,M_)]],
+ draw(p){let s='';if(p<.5){const q=seg(p,.12,.36);[1,2,3].forEach((n,i)=>{const y=72+i*80,x=70+400*q*q/n;s+=ln(10,y+9,530,y+9,'#c9d0dd',4)+cart(x,y,n,['#f39325','#c2410c','#0e7490'][i])+ar(x+32,y-14,x+72,y-14,K.F,6);if(q>=1)s+=tx(Math.min(x+110,470),y-8,['a = 6','a = 3','a = 2'][i],{c:K.a,s:18,a:i?'start':'end'}).replace('x="470"',i?'x="470"':'x="400"')})}
+  else{const q=seg(p,.6,.86);[1,2].forEach((n,i)=>{const y=90+i*110,x=70+155*q*q*n;s+=ln(10,y+9,530,y+9,'#c9d0dd',4)+cart(x,y,1,'#f39325')+ar(x+32,y-14,x+32+36*n,y-14,K.F,6)+tx(16,y-46,n===1?'force F':'force 2F',{a:'start',c:K.F,s:18});if(q>=1)s+=tx(x+32+36*n+10,y-8,n===1?'a':'2a',{c:K.a,s:22,a:'start',i:1})})}return sv(540,252,s)}};
+FM.first={dur:20000,caps:[[0,'<b>At rest:</b> no net force on the puck, so it stays at rest.'],[.16,'One hit… and the force is over.'],[.26,'On smooth ice nothing stops it. It keeps going <b>straight</b> at <b>constant speed</b>. No net force, no change.'],[.52,'<b>Inertia</b> means resisting changes in velocity. The car and driver move together…'],[.7,'The car brakes. The driver’s body <b>keeps moving forward</b>. That is inertia!'],[.88,'<b>Equilibrium:</b> net force = 0. The object can be at rest <b>or</b> moving at constant velocity.']],
+ draw(p){let s='';if(p<.52){s=rct(0,120,540,60,'#dff1fb')+ln(0,120,540,120,'#9ccbe6',3);const h=.21,t=p<h?0:(p-h)*20,x=110+((t*75)%470);const xx=x>560?x-560:x;s+=`<ellipse cx="${xx}" cy="140" rx="24" ry="9" fill="#2b3140"/>`+rct(xx-24,130,48,10,'#2b3140')+`<ellipse cx="${xx}" cy="130" rx="24" ry="8" fill="#566076"/>`;if(p>.15&&p<.24){const q=p<h?seg(p,.15,h):1-seg(p,h,.24);s+=`<g transform="translate(${lerp(40,84,q)} 134) rotate(-24)"><rect x="-6" y="-90" width="10" height="92" rx="3" fill="#b98d48"/><rect x="-6" y="-6" width="34" height="10" rx="4" fill="#b98d48"/></g>`}if(p>h)s+=ar(xx,100,Math.min(xx+56,538),100,K.v,5)+tx(xx-14,106,it('v'),{c:K.v,s:20});for(let i=1;i<=Math.floor(t/1.0)&&i<8;i++){const d=110+((i*75)%470);if(d<xx)s+=dot(d,166,5,'#7fa9c4')}s+=tx(14,34,p<h?'at rest':'constant velocity',{a:'start',s:19})}
+  else if(p>=.88){const q=seg(p,.88,1),cx=330+110*q;s=rct(0,10,262,180,'#f4f6fa',{r:12})+rct(278,10,262,180,'#f4f6fa',{r:12})+tx(131,34,'at rest',{s:17})+tx(409,34,'constant velocity',{s:17})+rct(40,128,180,10,'#d9b06a',{r:3})+book(130,128)+ar(130,116,130,58,K.F,6)+ar(130,116,130,174,K.F,6)+rct(278,140,262,14,'#c9d0dd')+acar(cx,141)+ar(cx,96,cx+50,96,K.v,5)+tx(cx-14,102,it('v'),{c:K.v,s:19})+tx(131,190-6,'',{})+tx(200,80,'net = 0',{c:K.F,s:15})+tx(409,178,'net = 0',{c:K.F,s:15})}
+  else{const b=seg(p,.7,.8),x=p<.7?40+(p-.52)/.18*230:270+40*(1-(1-b)*(1-b)),lean=es(p,.71,.8)*24;s=street(170,540)+`<g transform="translate(${x} 0)"><path d="M-90 168 Q-94 130 -74 126 L-50 84 Q-46 76 -36 76 L30 76 Q40 76 46 84 L68 122 L92 130 Q100 134 98 168 Z" fill="${K.car}"/><path d="M-42 122 L-30 90 H28 L48 122 Z" fill="#d9f0f7"/><g transform="rotate(${lean} -6 140)"><path d="M-6 142 V112" stroke="#1467c8" stroke-width="16" stroke-linecap="round"/><circle cx="-6" cy="97" r="11" fill="#eab38c"/></g><path d="M-90 168 Q-92 140 -80 128 L92 130 Q100 134 98 168 Z" fill="${K.car}"/><circle cx="-54" cy="168" r="17" fill="#2b3140"/><circle cx="-54" cy="168" r="7" fill="#c9ced8"/><circle cx="58" cy="168" r="17" fill="#2b3140"/><circle cx="58" cy="168" r="7" fill="#c9ced8"/></g>`;if(p<.7)s+=ar(x+10,54,x+70,54,K.v,5)+tx(x-4,60,it('v'),{c:K.v,s:20});else s+=tx(x+10,50,'brakes on!',{c:K.a,s:20});}
+  return sv(540,200,s)}};
+/* ============ TRY-IT WIDGETS ============ */
+const W={};
+W.signs=el=>{let d=1,a=-1;el.innerHTML=`<div class="wt">TRY IT · point the arrows, then watch the car</div><div class="ctrls"><span style="min-width:104px">Velocity ${V_}</span><button class="btn small ghost" data-d="-1">← left (−)</button><button class="btn small ghost" data-d="1">right (+) →</button></div><div class="ctrls"><span style="min-width:104px">Acceleration ${A_}</span><button class="btn small ghost" data-a="-1">← left (−)</button><button class="btn small ghost" data-a="1">right (+) →</button></div><div class="g"></div><div class="readout"></div>`;
+  let t0=performance.now();function up(){$$('[data-d]',el).forEach(b=>b.classList.toggle('on',+b.dataset.d===d));$$('[data-a]',el).forEach(b=>b.classList.toggle('on',+b.dataset.a===a));t0=performance.now();
+    $('.readout',el).innerHTML=(d===a?'<b class="ok-t">Same direction → the car speeds up.</b>':'<b class="bad-t">Opposite directions → the car slows down.</b>')+(d<0&&a<0?'<br><span class="tag">Look: '+'acceleration is negative, but the car speeds up!</span>':'')}
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)d=+b.dataset.d;if(b.dataset.a)a=+b.dataset.a;up()});up();
+  const g=$('.g',el);(function f(now){if(!document.body.contains(el))return;const q=clamp((((now-t0)%4200)/4200)/.8),same=d===a,F=t=>same?.12*t+.88*t*t:1.88*t-.88*t*t,vel=same?.12+1.76*q:1.88-1.76*q,X=t=>d>0?70+390*F(t):470-390*F(t);let s=street(90);for(let i=0;i<=Math.floor(q*5+1e-6);i++)s+=dot(X(i/5),122,6);const x=X(q);
+    s+=acar(x,91,d)+ar(x,48,x+d*(8+vel*34),48,K.v,5)+tx(x-d*12,53,'v',{c:K.v,i:1,s:20})+ar(x,24,x+a*40,24,K.a,5)+tx(x-a*12,29,'a',{c:K.a,i:1,s:20});g.innerHTML=sv(540,136,s);requestAnimationFrame(f)})(t0)};
+W.slope=el=>{el.innerHTML=`<div class="wt">TRY IT · change the acceleration and watch the slope</div>${slider('Start velocity','v0',0,10,1,5,'m/s')}${slider('Acceleration','a',-4,4,1,3,'m/s²')}<div class="g"></div><div class="readout"></div>`;
+  function draw(){const v0=val(el,'v0'),a=val(el,'a');$('.g',el).innerHTML=plot({h:270,x:[0,6,1],y:[-20,30,10],xl:'Time (s)',yl:'Velocity (m/s)',fns:[{f:t=>v0+a*t,c:K.v,w:4}],points:[{x:0,y:v0,c:K.ink},{x:5,y:v0+5*a,c:K.ink}],tri:a?{a:[0,v0],b:[5,v0+5*a],c:K.a,run:'5 s',rise:`${5*a}`}:null});
+    $('.readout',el).innerHTML=`Slope = ${frac((5*a<0?'−':'')+Math.abs(5*a)+' m/s','5 s')} = <b>${a<0?'−':''}${Math.abs(a)} m/s²</b> → `+(a>0?'the line goes up: <b>positive</b> acceleration.':a<0?'the line goes down: <b>negative</b> acceleration.':'the line is flat: <b>no</b> acceleration, constant velocity.')}bind(el,draw);draw()};
+function vc(t){const s=t-30;return 10/3-2/15*s-s*s/75-s*s*s/1500}
+const vTrain=t=>t<=5?2*t:t<=15?10:t<=20?10-1.2*(t-15):vc(t);
+const trainGraph=(o={})=>plot(Object.assign({x:[0,40,5],y:[0,12,2],xl:'Time (s)',yl:'Velocity (m/s)',title:'Toy train',fns:[{f:vTrain,n:400,c:K.v,w:3.6}]},o));
+W.train=el=>{el.innerHTML=`<div class="wt">TRY IT · the toy train from your book</div>${slider('Time','t',0,40,.5,2,'s')}<div class="pl ctrls"></div><div class="g"></div><div class="readout"></div>`;
+  function draw(){const t=val(el,'t'),v=vTrain(t),a=t<5?2:t<15?0:t<20?-1.2:(vc(Math.min(40,t+.01))-vc(Math.min(40,t+.01)-.02))/.02;$('.g',el).innerHTML=trainGraph({fns:[{f:vTrain,n:400,c:K.v,w:3.6},{f:s=>v+a*(s-t),from:Math.max(0,t-7),to:Math.min(40,t+7),c:K.a,w:3}],points:[{x:t,y:v,c:K.a,r:7}]});
+    $('.readout',el).innerHTML=`Velocity = <b>${fx(v,1)} m/s</b> · slope of the red tangent = acceleration = <b>${fx(a,2).replace('-','−')} m/s²</b><br>${a>.01?'The train <b class="ok-t">speeds up</b>.':a<-.01?'The train <b class="bad-t">slows down</b>.':'The line is flat: <b>constant velocity</b>.'}`}bind(el,draw);player(el,'t',9000,draw,$('.pl',el));draw()};
+W.area=el=>{el.innerHTML=`<div class="wt">TRY IT · build the displacement from two pieces</div>${slider('Start velocity','v0',0,5,1,2,'m/s')}${slider('Acceleration','a',0,4,1,2,'m/s²')}${slider('Time','t',1,5,1,4,'s')}<div class="g"></div><div class="readout"></div>`;
+  function draw(){const v0=val(el,'v0'),a=val(el,'a'),t=val(el,'t'),r=v0*t,e=.5*a*t*t;const g=gx({x:60,y:12,w:440,h:210,xm:5,ym:25,xt:[1,2,3,4,5],yt:[5,10,15,20,25],yl:'Velocity (m/s)',yc:K.v});
+    let s=g.b+g.pg([[0,0],[0,v0],[t,v0],[t,0]],'#1467c8',.35)+g.pg([[0,v0],[t,v0],[t,v0+a*t]],'#d42a3c',.32)+g.ply(z=>v0+a*z,0,t,K.v,5);$('.g',el).innerHTML=sv(540,262,s);
+    $('.readout',el).innerHTML=`<b style="color:${K.v}">Steady part:</b> ${v0} × ${t} = <b>${r} m</b><br><b style="color:${K.a}">Extra part:</b> ½ × ${a} × ${t}² = <b>${e} m</b><br>Displacement = ${r} + ${e} = <b>${r+e} m</b>`}bind(el,draw);draw()};
+W.f1=el=>{el.innerHTML=`<div class="wt">TRY IT · end = start + what you gained</div>${slider('Start velocity','v0',0,10,1,2,'m/s')}${slider('Acceleration','a',-3,5,1,3,'m/s²')}${slider('Time','t',0,5,1,4,'s')}<div class="readout" style="font-size:1.15rem;text-align:center"></div>`;
+  function draw(){const v0=val(el,'v0'),a=val(el,'a'),t=val(el,'t'),e=v0+a*t,m=x=>x<0?`(−${-x})`:x;$('.readout',el).innerHTML=`${Vf} = ${Vi} + ${A_}${T_}<br>${Vf} = <b style="color:${K.v}">${v0}</b> + <b style="color:${K.a}">${m(a)} × ${t}</b><br>${Vf} = <b style="color:${K.v}">${v0}</b> + <b style="color:${K.a}">${m(a*t)}</b> = <b>${e<0?'−':''}${Math.abs(e)} m/s</b>${e<0?'<br><span class="tag">Negative: it now moves backward.</span>':''}`}bind(el,draw);draw()};
+const F1=`${Vf} = ${Vi} + ${A_}${T_}`,F2=`${DX} = ${Vi}${T_} + ½${A_}${T_}²`,F3=`${Vf}² = ${Vi}² + 2${A_}${DX}`;
+W.pickf=el=>{el.innerHTML=`<div class="wt">TRY IT · tap the letter that is missing from the question</div><div class="ctrls" style="justify-content:center"><button class="btn ghost" data-m="0">No ${DX}</button><button class="btn ghost" data-m="1">No ${Vf}</button><button class="btn ghost" data-m="2">No ${T_}</button></div><div class="flist">${[F1,F2,F3].map((f,i)=>`<div data-i="${i}"><b>${i+1}</b><span>${f}</span><small>${['0 squares','1 square','2 squares'][i]}</small></div>`).join('')}</div>`;
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$$('[data-m]',el).forEach(x=>x.classList.toggle('on',x===b));$$('.flist>div',el).forEach(x=>x.className=x.dataset.i===b.dataset.m?'hit':'dim')})};
+W.net=el=>{el.innerHTML=`<div class="wt">TRY IT · push from both sides</div>${slider('Push to the right (from the left side)','r',0,100,10,60,'N')}${slider('Push to the left (from the right side)','l',0,100,10,20,'N')}<div class="g"></div><div class="readout"></div>`;let x=270,vv=0,last=performance.now();
+  function rd(){const n=val(el,'r')-val(el,'l');$('.readout',el).innerHTML=`Net force = ${val(el,'r')} − ${val(el,'l')} = <b>${Math.abs(n)} N</b>${n>0?' to the <b>right</b>':n<0?' to the <b>left</b>':'. Balanced: <b>equilibrium</b>'}`}bind(el,()=>{rd();x=270;vv=0});rd();
+  (function f(now){if(!document.body.contains(el))return;const dt=Math.min(.05,(now-last)/1000);last=now;const r=val(el,'r'),l=val(el,'l'),n=r-l;vv+=n*1.1*dt;x+=vv*dt;if(x>470||x<70||(n===0&&vv!==0)){x=270;vv=0}
+    let s=ln(0,122,540,122,'#c9d0dd',5)+rct(x-34,62,68,58,'#d9b06a',{r:5,st:'#a97f36'})+(r?ar(x-36-r*.8,90,x-37,90,K.F,8)+tx(x-Math.max(62,40+r*.4),76,r+' N',{c:K.F}):'')+(l?ar(x+36+l*.8,90,x+37,90,K.F,8)+tx(x+Math.max(62,40+l*.4),76,l+' N',{c:K.F}):'')+(n?ar(x,40,x+n*.9,40,'#3b1580',9)+tx(x,24,'net',{c:'#3b1580'}):tx(x,40,'net = 0',{c:'#3b1580'}));$('.g',el).innerHTML=sv(540,132,s);requestAnimationFrame(f)})(last)};
+W.fma=el=>{el.innerHTML=`<div class="wt">TRY IT · change the force and the mass</div>${slider('Net force','F',2,12,2,6,'N')}${slider('Mass','m',1,4,1,2,'kg')}<div class="g"></div><div class="readout"></div>`;let t0=performance.now();
+  function rd(){const F=val(el,'F'),m=val(el,'m'),a=F/m;$('.readout',el).innerHTML=`${A_} = ${frac(FN,M_)} = ${frac(F+' N',m+' kg')} = <b>${+a.toFixed(2)} m/s²</b>`;t0=performance.now()}bind(el,rd);rd();
+  (function f(now){if(!document.body.contains(el))return;const F=val(el,'F'),m=val(el,'m'),t=((now-t0)/1000)%4.2,x=50+Math.min(F/m*9*t*t,620);$('.g',el).innerHTML=sv(540,130,ln(0,112,540,112,'#c9d0dd',5)+cart(x,102,m,K.car)+ar(x+34,82,x+34+F*6,82,K.F,8)+tx(x+44+F*6,88,F+' N',{a:'start',c:K.F}));requestAnimationFrame(f)})(t0)};
+
+/* ============ TOPICS ============ */
+const LS={A:['Module 3 · Lesson 1','Acceleration','#b81f31'],B:['Module 3 · Lesson 2','Motion With Constant Acceleration','#0f6e37'],C:['Module 4 · Lesson 1','Force and Motion','#5f25b0']};
+const TOPICS=[['a1','A','Uniform and nonuniform motion','uniform'],['a2','A','What acceleration means','rate'],['a3','A','Speeding up or slowing down','four'],['a4','A','Velocity–time graphs','vt'],['a5','A','Average and instantaneous','inst'],
+ ['b1','B','The position graph','xt'],['b2','B','Area = displacement','area'],['b3','B','Formula 1: velocity','f1'],['b4','B','Formula 2: displacement','f2'],['b5','B','Formula 3: no time','f3'],['b6','B','Choose the right formula','choose'],
+ ['c1','C','What a force is','push'],['c2','C','System and agents','system'],['c3','C','Free-body diagrams','fbd'],['c4','C','Net force','net'],['c5','C','Newton’s second law','second'],['c6','C','Newton’s first law','first']];
+const TN={};TOPICS.forEach(t=>TN[t[0]]=t);
+const STEPS={},ORDER={};TOPICS.forEach(t=>ORDER[t[0]]=[]);
+function learn(id,tp,title,fm,html,widget){STEPS[id]={id,type:'learn',lesson:tp,title,fm,html,widget};ORDER[tp].push(id)}
+function Q(id,tp,gen){STEPS[id]={id,type:'q',lesson:tp,topic:TN[tp][2],gen};ORDER[tp].push(id)}
+const mc=(prompt,options,o={})=>Object.assign({kind:'mc',prompt,options,ans:o.ans??0},o);
+const num=(prompt,answer,unit,o={})=>Object.assign({kind:'num',prompt,answer,unit,tol:o.tol??0.05},o);
+const tap=(prompt,fig,target,tol,units,ylab,ansTxt,o={})=>Object.assign({kind:'tap',prompt,fig,target,tol,units,ylab,ansTxt},o);
+const build=(prompt,sk,pieces,sol,o={})=>Object.assign({kind:'build',prompt,sk,pieces,sol},o);
+const sort=(prompt,items,cats,o={})=>Object.assign({kind:'sort',prompt,items,cats},o);
+const key=s=>`<div class="key">${s}</div>`,trap=s=>`<div class="trap"><b>Careful:</b> ${s}</div>`,neg=n=>n<0?'−'+Math.abs(n):''+n;
+function diag(gaps,dir=1){let x=40,s='',xs=[x];gaps.forEach(g=>{x+=g;xs.push(x)});const W0=540,M=z=>dir>0?z:W0-z;xs.forEach(z=>s+=dot(M(z),62,7));for(let i=0;i<gaps.length;i++)s+=ar(M(xs[i]+8),36,M(xs[i+1]-4),36,K.v,5);return sv(W0,84,s)}
+const mg=(f,yl,o={})=>plot(Object.assign({w:240,h:170,ml:30,x:[0,5,1],y:[0,10,2],noXnum:true,noYnum:true,xl:'time',yl,fns:[{f,c:yl==='position'?K.x:K.v,w:4}]},o));
+
+/* ---- Lesson 1 ---- */
+learn('la1','a1','Uniform and nonuniform motion','uniform',`<ul><li><b>Uniform motion:</b> straight line, velocity never changes. <b>No acceleration.</b></li><li><b>Nonuniform motion:</b> velocity changes. <b>There is acceleration.</b> Most real motion is like this.</li></ul>`+key('Dots <b>farther apart</b> each time = speeding up.<br>Dots <b>closer together</b> each time = slowing down.'));
+Q('qa1a','a1',()=>{const k=pick([0,1,2]);const g=[[30,60,95,130,150],[150,130,95,60,30],[92,92,92,92,92]][k];return mc('One dot every second. What is the car doing?',['speeding up','slowing down','moving at constant velocity'],{ans:k,fixed:true,fig:diag(g),explain:['The gaps get bigger, so it is speeding up.','The gaps get smaller, so it is slowing down.','The gaps are equal, so the velocity is constant (uniform motion).'][k]})});
+Q('qa1b','a1',()=>mc('In uniform motion, what is the acceleration?',['zero','always positive','always negative','it keeps growing'],{explain:'Uniform motion means velocity does not change. No change means no acceleration.'}));
+Q('qa1c','a1',()=>mc('In a particle model diagram, how do you identify nonuniform motion?',['The dots are unevenly spaced.','The vectors are different lengths.','Look for signs of velocity changes.','all of the above'],{ans:3,fixed:true,explain:'All three are signs that the velocity is changing. (This is a quiz question from your slides.)'}));
+learn('la2','a2','What acceleration means','rate',`<p><b>Acceleration</b> is how fast the <b>velocity changes</b>.</p><div class="bigf">${A_} = ${frac(DV,T_)} = ${frac(Vf+' − '+Vi,T_)}</div>`+key('Unit: <b>m/s²</b>. “5 m/s²” means the velocity changes by 5 m/s <b>every second</b>.'));
+Q('qa2a','a2',()=>mc('What is the unit of acceleration?',['m/s²','m/s','m','N'],{explain:'Velocity (m/s) divided by time (s) gives m/s².'}));
+Q('qa2b','a2',()=>{const a=pick([2,3,4,5]),t=pick([2,3,4,5]);return num(`A car starts from rest. After ${t} s its velocity is ${a*t} m/s. What is its acceleration?`,a,'m/s²',{explain:`${A_} = change in velocity ÷ time = ${a*t} ÷ ${t} = <b>${a} m/s²</b>.`})});
+learn('la2b','a2','Three ways to change velocity','three',key('Speed changes, direction changes, or both. <b>All three are acceleration.</b>')+`<table class="cmp"><tr><th>Scalar (size only)</th><th>Vector (size + direction)</th></tr><tr><td>distance, speed<br><span class="mut">20 m/s</span></td><td>displacement, velocity, acceleration<br><span class="mut">20 m/s east</span></td></tr></table>`);
+Q('qa2c','a2',()=>mc('A car drives around a circle at a steady 20 m/s. Does it accelerate?',['Yes, because its direction changes','No, because its speed is steady'],{explain:'Velocity includes direction. The direction changes all the time, so there is acceleration.'}));
+Q('qa2d','a2',()=>sort('Scalar or vector?',shuffle([['speed',0],['velocity',1],['distance',0],['acceleration',1],['displacement',1]]),['Scalar','Vector'],{explain:'Vectors need a direction: velocity, acceleration and displacement. Speed and distance are only sizes.'}));
+learn('la3','a3','Speeding up or slowing down?','four',key(`${V_} and ${A_} in the <b>same direction</b> (same sign) → <b>speeds up</b>.<br><b>Opposite directions</b> (different signs) → <b>slows down</b>.`)+trap('negative acceleration does not always mean slowing down. If the velocity is negative too, the object speeds up.'),W.signs);
+Q('qa3a','a3',()=>mc('A car’s acceleration is in the same direction as its velocity. What happens to its speed?',['The speed increases.','The speed decreases.','The speed does not change.','There is not enough information.'],{explain:'Same direction means speeding up.'}));
+Q('qa3b','a3',()=>{const v=pick([-6,-4,5,8]),a=pick([-3,-2,2,3]),s=v*a>0;return mc(`Velocity = <b>${neg(v)} m/s</b>. Acceleration = <b>${neg(a)} m/s²</b>. The car is…`,['speeding up','slowing down'],{ans:s?0:1,fixed:true,explain:s?'The signs are the <b>same</b>, so it speeds up.':'The signs are <b>different</b>, so it slows down.'})});
+learn('la3b','a3','Finding acceleration with arrows','dv',key(`${DV} = ${Vf} − ${Vi}. The acceleration points the <b>same way as ${DV}</b>.`));
+Q('qa3c','a3',()=>{const up=Math.random()<.5;return mc('The car moves to the <b>right</b>. Which way does the acceleration point?',['right','left'],{ans:up?0:1,fixed:true,fig:diag(up?[30,60,95,130,150]:[150,130,95,60,30]),explain:up?'The arrows get longer: speeding up. Acceleration is in the same direction, to the right.':'The arrows get shorter: slowing down. Acceleration is opposite to the motion, to the left.'})});
+learn('la4','a4','Velocity–time graphs','vt',key('On a velocity–time graph, <b>slope = acceleration</b>.<br>Slope = rise ÷ run.'),W.slope);
+Q('qa4a','a4',()=>{const a=pick([1,2,3,4,-2,-3]),v0=a>0?pick([0,2,5]):15,e=v0+5*a;return num('What is the acceleration? (Use a minus sign if the line goes down.)',a,'m/s²',{signed:true,fig:plot({x:[0,5,1],y:[0,30,5],xl:'Time (s)',yl:'Velocity (m/s)',fns:[{f:t=>v0+a*t,c:K.v,w:4}],points:[{x:0,y:v0,c:K.ink,l:`${v0} m/s`,dy:a>0?-10:-10},{x:5,y:e,c:K.ink,l:`${e} m/s`,anc:'end',dx:-10,dy:a>0?-6:-12}]}),explain:`Rise = ${e} − ${v0} = ${neg(e-v0)} m/s. Run = 5 s. Slope = ${neg(e-v0)} ÷ 5 = <b>${neg(a)} m/s²</b>.`})});
+learn('la4b','a4','Reading the lines','lines',key('Flat = no acceleration. Up = positive. Down = negative.')+trap('a flat line on a <b>velocity</b> graph does not mean “stopped”. It means constant velocity.'));
+const runG=()=>{const g=gx({x:60,y:10,w:420,h:210,xm:5,ym:7,y0:-6,yl:'Velocity (m/s)',yc:K.v,xl:'Time'});let s=g.b;[['A',t=>6,5],['E',t=>-4.6,5],['B',t=>.9*t,5],['D',t=>-2.3+.98*t,5],['C',t=>4.4-3*t,1.55]].forEach(([k,f,e])=>s+=g.ply(f,0,e,K.v,4)+tx(k==='C'?g.X(.75):g.X(5)+16,k==='C'?g.Y(3.2):g.Y(f(e))+6,k,{s:19}));return sv(540,264,s)};
+Q('qa4b','a4',()=>mc('East is positive. Which lines show <b>positive acceleration</b>?',['A and E','C','B and D','B, C and D'],{ans:2,fixed:true,fig:runG(),explain:'B and D go up. A and E are flat (zero). C goes down (negative).'}));
+Q('qa4c','a4',()=>mc('What does a flat line above the axis mean on a velocity–time graph?',['constant velocity','the object is stopped','the object speeds up','the object goes backward'],{explain:'The velocity stays the same number, so acceleration is zero, but the object is moving.'}));
+learn('la5','a5','Average and instantaneous acceleration','inst',`<ul><li><b>Average:</b> over a time interval. Slope between <b>two points</b>.</li><li><b>Instantaneous:</b> at one moment. Slope of the <b>tangent</b>.</li></ul>`+key('Straight line: both are the same. Curved line: the acceleration is changing.'));
+Q('qa5a','a5',()=>mc('Using the graph, find the average acceleration between 2 s and 4 s.',['2.0 m/s²','4.0 m/s²','6.0 m/s²','8.0 m/s²'],{ans:2,fixed:true,fig:plot({x:[0,5,1],y:[0,20,4],xl:'Time (s)',yl:'Velocity (m/s)',fns:[{f:t=>t*t,from:0,to:4.47,c:K.v,w:4}],guides:[{x:2,y:4,c:K.a},{x:4,y:16,c:K.a}],points:[{x:2,y:4,c:K.a},{x:4,y:16,c:K.a}]}),explain:'(16 − 4) ÷ (4 − 2) = 12 ÷ 2 = <b>6.0 m/s²</b>.'}));
+Q('qa5b','a5',()=>mc('The slope of a <b>tangent line</b> on a velocity–time graph gives the…',['instantaneous acceleration','average acceleration','velocity','speed'],{explain:'A tangent touches the graph at one instant, so it gives the instantaneous acceleration.'}));
+learn('la5b','a5','The toy train',null,'<p>This graph is in your slides and your book. Press Play and follow the train.</p>'+key('0 to 5 s: speeds up · 5 to 15 s: constant velocity · 15 to 20 s: slows down quickly · 20 to 40 s: slows down gently'),W.train);
+Q('qa5c','a5',()=>tap('<b>Tap the graph</b> where the train <b>starts to slow down</b>.',trainGraph(),[15,10],[2,1.3],['s','m/s'],'v','(15 s, 10 m/s)',{dp:[0,0],explain:'The line is flat until 15 s. Then it goes down.'}));
+Q('qa5d','a5',()=>num('What is the train’s average acceleration from 20 s to 40 s?',-.2,'m/s²',{tol:.011,signed:true,fig:trainGraph({points:[{x:20,y:4,c:K.a,l:'4 m/s',dy:-10},{x:40,y:0,c:K.a,l:'0 m/s',anc:'end',dx:-8,dy:-10}]}),explain:'(0 − 4) ÷ 20 = <b>−0.20 m/s²</b>. It slows down, so the answer is negative.'}));
+Q('qa5e','a5',()=>num('A car goes from rest to 26.8 m/s (60 mi/h) in 8.5 s. What is its average acceleration? (Round to one decimal.)',3.2,'m/s²',{tol:.06,explain:'26.8 ÷ 8.5 = 3.15, about <b>3.2 m/s²</b>.'}));
+/* ---- Lesson 2 ---- */
+learn('lb1','b1','The position graph curves','xt',key('Constant acceleration:<br>position–time graph = <b>parabola</b> (curve) · velocity–time graph = <b>straight line</b>')+`<p>Curve gets <b>steeper</b>: speeding up. Curve gets <b>flatter</b>: slowing down.</p>`);
+Q('qb1a','b1',()=>mc('An object has constant acceleration. What does its position–time graph look like?',['a parabola','a straight line going up','a straight line going down','a horizontal line'],{explain:'The object covers more and more distance each second, so the graph curves: a parabola.'}));
+Q('qb1b','b1',()=>mc('Which position–time graph shows an object <b>speeding up</b>?',[mg(t=>.38*t*t,'position'),mg(t=>1.8*t,'position'),mg(t=>9.5-.38*(5-t)*(5-t),'position'),mg(()=>5,'position')],{grid:true,explain:'The curve gets steeper and steeper. Steeper means faster.'}));
+Q('qb1c','b1',()=>mc('What does the slope of a <b>position</b>–time graph give?',['velocity','acceleration','displacement','force'],{explain:'Position graph: slope = velocity. Velocity graph: slope = acceleration.'}));
+learn('lb2','b2','Area = displacement','area',key('Area under a velocity–time graph = <b>displacement</b>.<br>Rectangle = base × height · Triangle = ½ × base × height')+trap('the velocity graph never tells you <b>where</b> the object started.'));
+Q('qb2a','b2',()=>{const v=pick([2,3,4]),t=pick([3,4,5]);return num('The person walks at constant velocity. What is the displacement?',v*t,'m',{fig:plot({x:[0,6,1],y:[0,5,1],xl:'Time (s)',yl:'Velocity (m/s)',fns:[{f:()=>v,from:0,to:t,c:K.v,w:4}],lines:[{pts:[[t,0],[t,v]],c:K.v,w:2,dash:true}]}),explain:`Rectangle: ${v} × ${t} = <b>${v*t} m</b>.`})});
+Q('qb2b','b2',()=>{const a=pick([2,4,5]),t=4;return num('The car starts from rest. What is its displacement after 4 s?',.5*t*a*t,'m',{fig:plot({x:[0,5,1],y:[0,24,4],xl:'Time (s)',yl:'Velocity (m/s)',fns:[{f:z=>a*z,from:0,to:t,c:K.v,w:4}],lines:[{pts:[[t,0],[t,a*t]],c:K.v,w:2,dash:true}],points:[{x:t,y:a*t,c:K.ink,l:`${a*t} m/s`,anc:'end',dx:-10}]}),explain:`Triangle: ½ × 4 × ${a*t} = <b>${2*a*t} m</b>.`})});
+Q('qb2c','b2',()=>num('A car backs out of a driveway at −1.5 m/s for 4.0 s. What is its displacement?',-6,'m',{signed:true,explain:`Constant velocity: ${DX} = ${V_}${T_} = (−1.5)(4.0) = <b>−6.0 m</b>. Minus means backward.`}));
+learn('lb3','b3','Formula 1: the velocity formula','f1',`<div class="bigf">${F1}</div>`+key('Say it: <b>end = start + what you gained.</b> It has <b>0 squares</b>.'),W.f1);
+Q('qb3a','b3',()=>build('Build formula 1. Tap the pieces.',`${Vf} = _ + _`,[Vi,A_+T_,'½'+A_+T_+'²',DX],[[0,1],[1,0]],{explain:`${F1}: end = start + gained.`}));
+Q('qb3b','b3',()=>{const v=pick([0,2,3,5]),a=pick([2,3,4]),t=pick([2,3,4]);return num(`A bike ${v?`starts at ${v} m/s`:'starts from rest'} and accelerates at ${a} m/s² for ${t} s. What is its final velocity?`,v+a*t,'m/s',{explain:`${Vf} = ${v} + ${a} × ${t} = ${v} + ${a*t} = <b>${v+a*t} m/s</b>.`})});
+Q('qb3c','b3',()=>{const s=pick([[2,1],[4,0],[6,-1]]);return num(`Golf ball (book p. 68): it rolls uphill at 2.0 m/s and slows at 0.50 m/s². What is its velocity after ${s[0]} s?`,s[1],'m/s',{signed:true,explain:`Slowing down, so ${A_} = −0.50. ${Vf} = 2.0 − 0.50 × ${s[0]} = <b>${neg(s[1])} m/s</b>.${s[1]<0?' Negative: it is rolling back down.':s[1]===0?' It stops for a moment.':''}`})});
+Q('qb3d','b3',()=>{const a=pick([2,4,5]),t=pick([3,4,5]);return num(`A car starts from rest and accelerates at ${a} m/s². How long does it take to reach ${a*t} m/s?`,t,'s',{explain:`${a*t} = 0 + ${a}${T_}, so ${T_} = ${a*t} ÷ ${a} = <b>${t} s</b>.`})});
+learn('lb4','b4','Formula 2: the displacement formula','f2',`<div class="bigf">${F2}</div>`+key(`Say it: <b>steady part + extra part.</b> It has <b>1 square</b> (${T_}²).`)+`<p>Starts from rest? Then ${Vi} = 0, the steady part disappears, and only ½${A_}${T_}² is left.</p><p class="mut">Your slides write it as x<sub>f</sub> = x<sub>i</sub> + v<sub>i</sub>t + ½at². It is the same formula, because Δx = x<sub>f</sub> − x<sub>i</sub>.</p>`,W.area);
+Q('qb4a','b4',()=>build('Build formula 2. Tap the pieces.',`${DX} = _ + _`,[Vi+T_,'½'+A_+T_+'²','2'+A_+DX,Vf+'²'],[[0,1],[1,0]],{explain:`${F2}: steady part + extra part.`}));
+Q('qb4b','b4',()=>{const a=pick([2,4,6]),t=pick([2,3,4]);return num(`A car starts from rest and accelerates at ${a} m/s² for ${t} s. How far does it go?`,a*t*t/2,'m',{explain:`${Vi} = 0, so ${DX} = ½ × ${a} × ${t}² = ½ × ${a} × ${t*t} = <b>${a*t*t/2} m</b>. (Square the time first!)`})});
+Q('qb4c','b4',()=>{const v=pick([2,3,5]),a=2,t=pick([2,3]);return num(`A bike moves at ${v} m/s, then accelerates at ${a} m/s² for ${t} s. How far does it go in this time?`,v*t+t*t,'m',{explain:`Steady part: ${v} × ${t} = ${v*t}. Extra part: ½ × 2 × ${t*t} = ${t*t}. Total = <b>${v*t+t*t} m</b>.`})});
+learn('lb5','b5','Formula 3: the no-time formula','f3',`<div class="bigf">${F3}</div>`+key(`Trick: take formula 1, <b>square both velocities</b>, and change ${T_} to <b>2${DX}</b>. It has <b>2 squares</b>.`)+`<h3>Example: Joni jogging</h3><p>She jogs at 2.50 m/s and accelerates at −0.10 m/s². How fast after 10.0 m? No time, so formula 3:</p><p>${Vf}² = 2.50² + 2(−0.10)(10.0) = 6.25 − 2 = 4.25<br>${Vf} = √4.25 = <b>2.1 m/s</b></p>`+trap('the formula gives '+Vf+'<b>²</b>. Take the square root at the end.'));
+Q('qb5a','b5',()=>build('Build formula 3. Tap the pieces.',`${Vf}² = _ + _`,[Vi+'²','2'+A_+DX,Vi,A_+T_],[[0,1],[1,0]],{explain:`${F3}. Two squares, no time.`}));
+Q('qb5b','b5',()=>{const [a,d,v]=pick([[2,4,4],[2,9,6],[3,6,6],[4,8,8],[5,10,10]]);return num(`A sled starts from rest and accelerates at ${a} m/s². How fast is it moving after ${d} m?`,v,'m/s',{explain:`${Vf}² = 0 + 2 × ${a} × ${d} = ${v*v}. ${Vf} = √${v*v} = <b>${v} m/s</b>.`})});
+Q('qb5c','b5',()=>num('A cat running at 2.0 m/s slows to a stop with an acceleration of −0.80 m/s². How far does it go while stopping?',2.5,'m',{explain:`Stops: ${Vf} = 0. So 0 = 2.0² + 2(−0.80)${DX} → 0 = 4 − 1.6${DX} → ${DX} = 4 ÷ 1.6 = <b>2.5 m</b>.`}));
+learn('lb6','b6','Choose the right formula','choose',key(`Look for the letter that is <b>missing</b>.<br>No ${DX} → formula 1 · No ${Vf} → formula 2 · No ${T_} → formula 3`)+`<p>“Starts from rest” means ${Vi} = 0. “Stops” means ${Vf} = 0.</p>`,W.pickf);
+const PQ=[['A train moving at 10 m/s accelerates at 2 m/s² for 5 s. Find its <b>final velocity</b>.',0,`Displacement ${DX} is not mentioned → formula 1.`],['A car brakes from 20 m/s to a stop in 4 s. Find its <b>acceleration</b>.',0,`Displacement ${DX} is not mentioned → formula 1.`],['A bus starts from rest and accelerates at 1 m/s² for 6 s. Find its <b>displacement</b>.',1,`The final velocity ${Vf} is not mentioned → formula 2.`],['A skier moving at 3 m/s accelerates at 2 m/s² for 4 s. <b>How far</b> does she go?',1,`The final velocity ${Vf} is not mentioned → formula 2.`],['A plane starts from rest and accelerates at 3 m/s² along a 600 m runway. Find its <b>final velocity</b>.',2,'Time is not mentioned → formula 3.'],['A car moving at 15 m/s brakes at −3 m/s² until it stops. Find the <b>stopping distance</b>.',2,'Time is not mentioned → formula 3.']];
+[0,1,2].forEach(k=>Q('qb6'+k,'b6',()=>{const c=pick(PQ.filter(z=>z[1]===k));return mc(c[0]+'<br><span class="mut" style="font-weight:500">Which formula fits best?</span>',[F1,F2,F3],{ans:k,fixed:true,explain:c[2]})}));
+Q('qb6s','b6',()=>mc('What does “starts from rest” tell you?',[`${Vi} = 0`,`${Vf} = 0`,`${A_} = 0`,`${T_} = 0`],{explain:`At rest means not moving, so the start velocity ${Vi} is 0.`}));
+/* ---- Lesson 3 ---- */
+learn('lc1','c1','What a force is','push',`<p>A <b>force</b> is a <b>push or a pull</b>, measured in newtons (N).</p>`+key('What causes a change in motion? An <b>unbalanced force</b>.')+`<p>Bold <b><i>F</i></b> = vector: size <b>and</b> direction. Plain <i>F</i> = size only.</p>`);
+Q('qc1a','c1',()=>mc('What is a force?',['a push or a pull','a change in velocity','how heavy something is','the distance moved'],{explain:'A force is a push or a pull. Its unit is the newton, N.'}));
+Q('qc1b','c1',()=>mc('A steady unbalanced force pushes a book to the right. What happens?',['It accelerates to the right.','It moves at constant velocity.','It accelerates to the left.','Nothing.'],{explain:'An unbalanced force causes acceleration in the same direction as the force.'}));
+Q('qc1c','c1',()=>mc('Which symbol shows both the <b>size and direction</b> of a force?',['<b><i>F</i></b> (bold)','<i style="font-weight:400">F</i> (not bold)','<i style="font-weight:400">a</i>','<b><i>v</i></b>'],{explain:'Bold <b><i>F</i></b> is the vector. Plain <i>F</i> is only the magnitude (size).'}));
+learn('lc2','c2','System, external world, agent','system',`<dl class="vocab"><dt>System</dt><dd>the object you study</dd><dt>External world</dt><dd>everything around it that exerts forces on it</dd><dt>Agent</dt><dd>the specific cause of one force</dd></dl>`);
+Q('qc2a','c2',()=>mc('What is the object of interest in a free-body diagram called?',['the system','the external world','the vector','the unknown'],{explain:'The system is the object (or objects) you study.'}));
+Q('qc2b','c2',()=>mc('A string pulls a box. What is the <b>agent</b> of this force?',['the string','the box','the floor','Earth'],{explain:'The agent is what causes the force: the string.'}));
+learn('lc2b','c2','Contact forces and field forces','contact',key('<b>Contact force:</b> something touches the system.<br><b>Field force:</b> acts without touching, like gravity.'));
+Q('qc2c','c2',()=>sort('Contact force or field force?',shuffle([['A hand pushes a door',0],['Earth pulls an apple down',1],['A rope pulls a sled',0],['A magnet pulls a nail from far away',1],['A table holds up a cup',0]]).slice(0,4),['Contact','Field'],{explain:'Hand, rope and table touch the object: contact. Gravity and magnets can act without touching: field.'}));
+learn('lc3','c3','Free-body diagrams','fbd',`<ol><li>Dashed line around the system</li><li>Object becomes a dot</li><li>Arrows start at the dot. Longer arrow = bigger force</li><li>Label: agent on object</li></ol>`+key('A free-body diagram shows <b>all the forces acting on</b> the system.'));
+const fb=(u,d,r,l)=>{let s='';const c=110,m=100;if(u)s+=ar(c,m,c,m-u,K.F,7);if(d)s+=ar(c,m,c,m+d,K.F,7);if(r)s+=ar(c,m,c+r,m,K.F,7);if(l)s+=ar(c,m,c-l,m,K.F,7);return sv(220,200,s+dot(c,m,8),200)};
+Q('qc3a','c3',()=>mc('A ball hangs still on a rope. Which free-body diagram is right?',[fb(70,70,0,0),fb(0,70,0,0),fb(80,35,0,0),fb(0,0,70,70)],{grid:true,explain:'The rope pulls up and Earth pulls down. The ball is still, so the arrows are equal.'}));
+Q('qc3b','c3',()=>mc('A ball is falling. Ignore the air. Which free-body diagram is right?',[fb(0,70,0,0),fb(70,70,0,0),fb(70,0,0,0),fb(0,0,70,0)],{grid:true,explain:'Nothing touches the ball. Only Earth pulls it down.'}));
+Q('qc3c','c3',()=>mc('A hand pushes a book to the right along a table. Which free-body diagram is right? (Ignore friction.)',[fb(60,60,75,0),fb(60,60,0,0),fb(0,60,75,0),fb(60,60,0,75)],{grid:true,explain:'Table up, Earth down (equal), and the hand to the right.'}));
+learn('lc4','c4','Net force','net',key('<b>Net force</b> = the vector sum of all the forces.<br>Same direction: <b>add</b>. Opposite: <b>subtract</b>, and the bigger force wins.'),W.net);
+Q('qc4a','c4',()=>mc('What is the vector sum of all the forces on an object?',['the net force','the acceleration','the system','inertia'],{explain:'Add all the forces, with their directions, to get the net force.'}));
+Q('qc4b','c4',()=>{const a=pick([20,30,50]),b=pick([10,15,40]),same=Math.random()<.5;return num(`One person pushes a box with ${a} N to the right. Another pushes with ${b} N to the ${same?'right':'left'}. How big is the net force?`,same?a+b:Math.abs(a-b),'N',{explain:same?`Same direction, add: ${a} + ${b} = <b>${a+b} N</b>.`:`Opposite directions, subtract: ${Math.max(a,b)} − ${Math.min(a,b)} = <b>${Math.abs(a-b)} N</b> to the ${a>b?'right':'left'}.`})});
+Q('qc4c','c4',()=>mc('Kwaku pushes one end of a table with 15.0 N. Salali pushes the other end with 20.0 N. What is the net force?',['5.0 N, in the direction Salali pushes','5.0 N, in the direction Kwaku pushes','35.0 N, in the direction Salali pushes','0 N'],{explain:'They push against each other: 20.0 − 15.0 = 5.0 N, in the direction of the bigger push (Salali).'}));
+const TRI=`<svg viewBox="0 0 150 122" width="150" style="display:block"><path d="M75 6 L144 116 H6 Z" fill="#fff" stroke="#1b2333" stroke-width="3" stroke-linejoin="round"/><path d="M38 66 H112 M75 66 V116" stroke="#1b2333" stroke-width="2.5"/><g font-size="26" font-weight="700" font-style="italic" text-anchor="middle"><text x="75" y="56" fill="${K.F}">F</text><text x="50" y="102">m</text><text x="101" y="102" fill="${K.a}">a</text></g></svg>`;
+learn('lc5','c5','Newton’s second law','second',`<div class="trirow">${TRI}<div><div class="bigf" style="margin:0 0 8px">${A_} = ${frac(FN,M_)}</div><b>Cover the letter you want:</b><br>${F_} = ${M_} × ${A_}<br>${A_} = ${F_} ÷ ${M_}<br>${M_} = ${F_} ÷ ${A_}</div></div>`+key('More force → more acceleration (<b>proportional</b>).<br>More mass → less acceleration (<b>inversely proportional</b>).'),W.fma);
+Q('qc5a','c5',()=>build('Build Newton’s second law. Tap the pieces.',`${A_} = FRAC`,[FN,M_,Vf,T_],[[0,1]],{explain:`${A_} = net force ÷ mass.`}));
+Q('qc5b','c5',()=>{const mm=pick([2,4,5]),a=pick([2,3,4,5]);return num(`A net force of ${mm*a} N acts on a ${mm} kg cart. What is its acceleration?`,a,'m/s²',{explain:`${A_} = ${mm*a} ÷ ${mm} = <b>${a} m/s²</b>.`})});
+Q('qc5c','c5',()=>{const mm=pick([2,3,5]),a=pick([2,4,6]);return num(`What net force makes a ${mm} kg box accelerate at ${a} m/s²?`,mm*a,'N',{explain:`${F_} = ${M_} × ${A_} = ${mm} × ${a} = <b>${mm*a} N</b>.`})});
+Q('qc5d','c5',()=>{const k=pick([0,1]);return mc(k?'The mass stays the same and the net force is <b>doubled</b>. The acceleration is…':'The net force stays the same and the mass is <b>doubled</b>. The acceleration is…',['doubled','half as big','the same','zero'],{ans:k?0:1,fixed:true,explain:k?'Acceleration is proportional to force: double force, double acceleration.':'Acceleration is inversely proportional to mass: double mass, half the acceleration.'})});
+learn('lc6','c6','Newton’s first law','first',`<p>With <b>no net force</b>, an object at rest stays at rest, and a moving object keeps moving in a <b>straight line at constant speed</b>.</p>`+key('<b>Inertia:</b> the tendency to resist changes in velocity.<br><b>Equilibrium:</b> net force = 0.')+trap('zero net force does not mean “not moving”. It can be moving at constant velocity.'));
+Q('qc6a','c6',()=>mc('What is the tendency of an object to resist changes in velocity?',['inertia','acceleration','force','equilibrium'],{explain:'This is inertia. Newton’s first law is also called the law of inertia.'}));
+Q('qc6b','c6',()=>mc('A puck slides in a straight line at constant speed. What is the net force on it?',['zero','in the direction it moves','against the direction it moves','impossible to know'],{explain:'Velocity does not change, so there is no acceleration, so the net force is zero.'}));
+Q('qc6c','c6',()=>mc('Which object is <b>not</b> in equilibrium?',['a car speeding up','a book resting on a table','a plane flying straight at constant speed','a lamp hanging still'],{explain:'The car’s velocity is changing, so there is a net force. The others have a net force of zero.'}));
+Q('qc6d','c6',()=>sort('First law or second law?',shuffle([[`${A_} = ${FN} ÷ ${M_}`,1],['the law of inertia',0],['no net force → no change in motion',0],['more mass → less acceleration',1]]),['First','Second'],{explain:'First law: what happens with no net force (inertia). Second law: how force and mass set the acceleration.'}));
+/* extra: formula trainer only */
+STEPS.qfs={id:'qfs',type:'q',lesson:'b6',topic:'Formulas',gen:()=>{const k=pick([0,1,2]);return mc(`Which formula has <b>${['no squares','exactly one square','two squares'][k]}</b>?`,[F1,F2,F3],{ans:k,explain:'Count the squares: formula 1 has 0, formula 2 has 1, formula 3 has 2.'})}};
+STEPS.qfm={id:'qfm',type:'q',lesson:'b6',topic:'Formulas',gen:()=>{const k=pick([0,1,2]);return mc(`Which formula does <b>not</b> have ${[DX,Vf,T_][k]}?`,[F1,F2,F3],{ans:k,explain:`No ${DX} → 1. No ${Vf} → 2. No ${T_} → 3.`})}};
+const FTRAIN=['qb3a','qb4a','qb5a','qfs','qb60','qb61','qb62','qfm','qc5a'];
+
+const CHEAT=`<div class="card"><h2>Cheat sheet</h2><h3>The three formulas</h3><div class="flist">${[F1,F2,F3].map((f,i)=>`<div><b>${i+1}</b><span>${f}</span><small>${['0 squares · no '+DX,'1 square · no '+Vf,'2 squares · no '+T_][i]}</small></div>`).join('')}</div>
+<p>1: end = start + gained. &nbsp; 2: steady part + extra part. &nbsp; 3: square the velocities, change ${T_} to 2${DX}.<br>“Starts from rest”: ${Vi} = 0. “Stops”: ${Vf} = 0.</p><h3>Acceleration</h3><ul><li>${A_} = ${DV} ÷ ${T_}, unit m/s², a vector.</li><li>${V_} and ${A_} same sign: speeds up. Different signs: slows down.</li></ul>
+<table class="cmp"><tr><th>Graph</th><th>Slope</th><th>Flat line</th><th>Constant acceleration</th></tr><tr><td>Position–time</td><td>velocity</td><td>stopped</td><td>parabola</td></tr><tr><td>Velocity–time</td><td>acceleration</td><td>constant velocity</td><td>straight line</td></tr></table><p>Area under a velocity–time graph = displacement. Tangent = instantaneous acceleration. Two points = average acceleration.</p>
+<h3>Force</h3><div class="trirow">${TRI}<ul><li>${A_} = ${FN} ÷ ${M_} (second law)</li><li>Net force: same direction add, opposite subtract.</li><li>No net force: no change in motion (first law).</li><li>Inertia: resists changes in velocity.</li><li>Equilibrium: net force = 0, at rest or constant velocity.</li><li>Contact force touches. Field force does not.</li></ul></div><div class="nav"><button class="btn" onclick="home()">Back home</button></div></div>`;
+/* ============ STORAGE ============ */
+const KEY='forcePrep.v1';let MEM={};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return MEM}}
+function save(d){MEM=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+let G=load();G.missed=G.missed||{};G.done=G.done||{};G.best=G.best??null;let S=G.cur||null;
+if(S&&(!Array.isArray(S.queue)||S.queue.some(q=>!STEPS[q.id])))S=null;
+function persist(){G.cur=S;save(G)}
+/* ============ ENGINE ============ */
+const app=$('#app'),QIDS=l=>ORDER[l].filter(id=>STEPS[id].type==='q'),KEYS=TOPICS.map(t=>t[0]);
+function startRun(mode,topic){let ids;
+  if(mode==='topic')ids=ORDER[topic].slice();
+  else if(mode==='exam'){const one=KEYS.map(k=>pick(QIDS(k))),rest=shuffle(KEYS.flatMap(QIDS).filter(i=>!one.includes(i))).slice(0,8);ids=shuffle([...one,...rest])}
+  else if(mode==='formulas')ids=FTRAIN.slice();
+  else{ids=shuffle(Object.keys(G.missed).filter(id=>STEPS[id]));if(!ids.length){home();return}}
+  S={mode,topic,queue:ids.map(id=>({id})),pos:0,first:{},start:Date.now(),streak:0};persist();renderStep()}
+let curQ=null,answered=false;
+const MODE={exam:'Exam mode',formulas:'Formula trainer',mistakes:'My mistakes'};
+function header(){const h=$('#hstat'),b=$('#barFill');if(!S){h.textContent='';b.style.width='0';return}
+  b.style.width=(100*S.pos/S.queue.length)+'%';h.innerHTML=`${S.streak>=3?`<b style="color:#b45f06">🔥 ${S.streak} in a row</b> · `:''}Step ${Math.min(S.pos+1,S.queue.length)} of ${S.queue.length}`}
+function chip(st){const l=LS[TN[st.lesson][1]];return `<span class="chip" style="background:${l[2]}18;color:${l[2]}">${S&&MODE[S.mode]?MODE[S.mode]:l[0]+' · '+TN[st.lesson][2]}</span>`}
+function renderStep(){if(!S){home();return}if(S.pos>=S.queue.length){finish();return}
+  const itm=S.queue[S.pos],st=STEPS[itm.id];header();window.scrollTo(0,0);const prev=S.pos>0&&STEPS[S.queue[S.pos-1].id].type==='learn';const bk=prev?'<button class="btn ghost" id="backBtn">← Back</button>':'';
+  if(st.type==='learn'){app.innerHTML=`<div class="card">${chip(st)}<h2>${st.title}</h2>${st.fm?'<div id="fm"></div>':''}${st.html}<div class="wbox"></div><div class="nav">${bk}<button class="btn" id="nextBtn">Continue →</button></div></div>`;
+    if(st.fm)film($('#fm'),FM[st.fm]);if(st.widget){const w=document.createElement('div');w.className='widget';$('.wbox',app).appendChild(w);st.widget(w)}
+    $('#nextBtn').onclick=next;if(prev)$('#backBtn').onclick=back;return}
+  curQ=st.gen();answered=false;
+  let h=`<div class="card">${chip(st)} ${itm.retry?'<span class="chip retry">🔁 Second chance</span>':''}<div class="prompt">${curQ.prompt}</div>${curQ.fig&&curQ.kind!=='tap'?`<div>${curQ.fig}</div>`:''}`;
+  if(curQ.kind==='mc'){let order=[...Array(curQ.options.length).keys()];if(!curQ.fixed)order=shuffle(order);
+    const oh=order.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="L">${'ABCD'[k]}</span><span>${curQ.options[oi]}</span></button>`).join('');h+=curQ.grid?`<div class="gopts">${oh}</div>`:oh}
+  else if(curQ.kind==='tap')h+=`<div class="tapfig">${curQ.fig}</div><div class="tapinfo mut" style="margin-top:6px">👆 Tap the graph to place your point. Tap again to move it.</div><div class="nav" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="chk" disabled>Check my point</button></div>`;
+  else if(curQ.kind==='build')h+=`<div class="bskel"></div><div class="bpcs"></div><div class="nav" style="justify-content:flex-start"><button class="btn" id="chk" disabled>Check</button></div>`;
+  else if(curQ.kind==='sort')h+=`<div class="srt">${curQ.items.map((x,i)=>`<div class="srow" data-i="${i}"><span>${x[0]}</span><div>${curQ.cats.map((c,k)=>`<button class="btn small ghost" data-c="${k}">${c}</button>`).join('')}</div></div>`).join('')}</div><div class="nav" style="justify-content:flex-start"><button class="btn" id="chk" disabled>Check</button></div>`;
+  else h+=`<div class="numrow"><input id="numIn" inputmode="${curQ.signed?'text':'decimal'}" autocomplete="off" placeholder="your answer" aria-label="your answer">${curQ.signed?'<button class="btn ghost" id="sgn" aria-label="change sign">+/−</button>':''}<span class="unit">${curQ.unit}</span><button class="btn" id="chk">Check</button></div>`;
+  h+=`<div class="fbx"></div>${prev?`<div class="nav" id="bkrow">${bk}</div>`:''}</div>`;app.innerHTML=h;if(prev)$('#backBtn').onclick=back;
+  ({mc:()=>$$('.opt',app).forEach(b=>b.onclick=()=>answerMC(b)),tap:wireTap,build:wireBuild,sort:wireSort,num:()=>{const inp=$('#numIn');$('#chk').onclick=answerNum;const sg=$('#sgn');if(sg)sg.onclick=()=>{if(answered)return;const v=inp.value.trim();inp.value=/^[-−]/.test(v)?v.slice(1):'-'+v;inp.focus()};inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!answered)answerNum();else next()}})}})[curQ.kind]()}
+function back(){S.pos--;persist();renderStep()}
+function wireBuild(){const n=curQ.sol[0].length,sel=[],frc=curQ.sk.includes('FRAC');const ord=shuffle([...Array(curQ.pieces.length).keys()]);
+  const slot=i=>`<button class="slot ${sel[i]!=null?'full':''}" data-s="${i}">${sel[i]!=null?curQ.pieces[sel[i]]:'?'}</button>`;
+  function draw(){let k=0;$('.bskel',app).innerHTML=frc?curQ.sk.replace('FRAC',frac(slot(0),slot(1))):curQ.sk.replace(/_/g,()=>slot(k++));$('.bpcs',app).innerHTML=ord.map(i=>`<button class="pc" data-p="${i}" ${sel.includes(i)||answered?'disabled':''}>${curQ.pieces[i]}</button>`).join('');const full=Array.from({length:n}).every((_,i)=>sel[i]!=null);$('#chk').disabled=!full||answered}
+  app.querySelector('.card').addEventListener('click',e=>{if(answered)return;const p=e.target.closest('[data-p]'),s=e.target.closest('[data-s]');if(p&&!p.disabled){for(let i=0;i<n;i++)if(sel[i]==null){sel[i]=+p.dataset.p;break}draw()}else if(s&&sel[+s.dataset.s]!=null){sel[+s.dataset.s]=null;draw()}});
+  $('#chk').onclick=()=>{if(answered)return;answered=true;const ok=curQ.sol.some(a=>a.every((x,i)=>sel[i]===x));draw();$$('.slot',app).forEach(x=>x.classList.add(ok?'ok':'bad'));grade(ok)};draw()}
+function wireSort(){const pk={};$('.srt',app).onclick=e=>{const b=e.target.closest('[data-c]');if(!b||answered)return;const r=b.closest('.srow');pk[r.dataset.i]=+b.dataset.c;$$('[data-c]',r).forEach(x=>x.classList.toggle('on',x===b));$('#chk').disabled=Object.keys(pk).length<curQ.items.length};
+  $('#chk').onclick=()=>{if(answered)return;answered=true;let ok=true;$$('.srow',app).forEach(r=>{const c=curQ.items[+r.dataset.i][1],g=pk[r.dataset.i]===c;if(!g)ok=false;r.classList.add(g?'ok':'bad');$$('[data-c]',r).forEach((b,k)=>{b.disabled=true;b.classList.toggle('green',k===c);if(k===c)b.classList.remove('ghost','on')})});$('#chk').disabled=true;grade(ok)}}
+function wireTap(){const svg=$('.tapfig svg',app);const m=svg.dataset.map.split(',').map(Number);let pt=null;const q=curQ,dp=q.dp||[2,1];
+  const toS=(x,y)=>[m[2]+(x-m[6])/(m[7]-m[6])*m[4],m[3]+(m[9]-y)/(m[9]-m[8])*m[5]];
+  svg.addEventListener('pointerdown',e=>{if(answered)return;const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)/r.width*m[0],sy=(e.clientY-r.top)/r.height*m[1];
+    if(sx<m[2]-6||sx>m[2]+m[4]+6||sy<m[3]-6||sy>m[3]+m[5]+6)return;const x=m[6]+(sx-m[2])/m[4]*(m[7]-m[6]),y=m[9]-(sy-m[3])/m[5]*(m[9]-m[8]);pt={x,y};
+    const old=svg.querySelector('#tapMark');if(old)old.remove();svg.insertAdjacentHTML('beforeend',`<g id="tapMark"><circle cx="${sx}" cy="${sy}" r="11" fill="rgba(37,99,235,.22)" stroke="#2563eb" stroke-width="2.5"/><circle cx="${sx}" cy="${sy}" r="3" fill="#2563eb"/></g>`);
+    $('.tapinfo',app).innerHTML=`Your point: <b>${fx(x,dp[0])} ${q.units[0]}, ${fx(y,dp[1])} ${q.units[1]}</b>`;$('#chk').disabled=false});
+  $('#chk').onclick=()=>{if(answered||!pt)return;answered=true;const ok=Math.abs(pt.x-q.target[0])<=q.tol[0]&&Math.abs(pt.y-q.target[1])<=q.tol[1];const [a,b]=toS(...q.target);svg.insertAdjacentHTML('beforeend',`<circle cx="${a}" cy="${b}" r="12" fill="none" stroke="#16a34a" stroke-width="3.5"/>`);$('#chk').disabled=true;grade(ok,'',ok?null:q.ansTxt+' (green ring)')}}
+function answerMC(b){if(answered)return;answered=true;const ok=+b.dataset.oi===curQ.ans;$$('.opt',app).forEach(x=>{x.disabled=true;if(+x.dataset.oi===curQ.ans)x.classList.add('ok')});if(!ok)b.classList.add('bad');grade(ok)}
+function parseNum(s){s=String(s).trim().replace(/[−–—]/g,'-').replace(',','.').replace(/\s+/g,'');if(!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function answerNum(){if(answered)return;const v=parseNum($('#numIn').value);if(isNaN(v)){$('.fbx',app).innerHTML='<div class="fb bad">Please type a number, for example 2.5 or -6.</div>';return}
+  answered=true;const ok=Math.abs(v-curQ.answer)<=curQ.tol+1e-9;let hint='';if(!ok&&curQ.answer!==0&&Math.abs(-v-curQ.answer)<=curQ.tol+1e-9)hint='<b>Right number, wrong sign!</b> Think about the direction. ';
+  $('#numIn').disabled=true;$('#chk').disabled=true;grade(ok,hint,`${neg(curQ.answer)} ${curQ.unit}`)}
+function filmFor(id){const tp=STEPS[id].lesson,o=ORDER[tp];let k=o.indexOf(id);if(k<0)k=o.length;for(let i=k;i>=0;i--)if(STEPS[o[i]]&&STEPS[o[i]].fm)return FM[STEPS[o[i]].fm];return FM[TN[tp][3]]}
+function grade(ok,hint='',ansTxt){const itm=S.queue[S.pos],id=itm.id;if(S.first[id]===undefined)S.first[id]=ok;S.streak=ok?(S.streak||0)+1:0;
+  if(!ok){G.missed[id]=(G.missed[id]||0)+1;S.queue.splice(Math.min(S.queue.length,S.pos+3),0,{id,retry:true})}else if(S.first[id]===true||S.mode==='mistakes')delete G.missed[id];
+  itm.seen=true;persist();header();const br=$('#bkrow');if(br)br.remove();
+  $('.fbx',app).innerHTML=(ok?`<div class="fb ok"><div class="h">✅ Correct!</div>${curQ.explain||''}</div>`:`<div class="fb bad"><div class="h">❌ Not yet.</div>${hint}${ansTxt?`Correct answer: <b>${ansTxt}</b><br>`:''}${curQ.explain||''}<div class="mut" style="margin-top:6px">This question comes back soon, so you can try again.</div></div><div id="again"></div>`)+`<div class="nav">${ok?'':'<button class="btn ghost" id="showF">🎬 Show me the animation</button>'}<button class="btn" id="nextBtn">Next →</button></div>`;
+  $('#nextBtn').onclick=next;const f=$('#showF');if(f)f.onclick=()=>{f.remove();film($('#again'),filmFor(id));$('#again').scrollIntoView({block:'center',behavior:'smooth'})};
+  $('#nextBtn').focus({preventScroll:true});if(ok)burst($('.fb.ok',app));$('#nextBtn').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function next(){S.pos++;persist();renderStep()}
+function finish(){const ids=Object.keys(S.first),ok=ids.filter(i=>S.first[i]).length,pct=ids.length?Math.round(100*ok/ids.length):100,mode=S.mode,tp=S.topic,missed=ids.filter(i=>!S.first[i]);
+  if(mode==='topic')G.done[tp]=Math.max(G.done[tp]||0,pct);if(mode==='exam'&&(G.best==null||pct>G.best))G.best=pct;S=null;persist();header();$('#barFill').style.width='100%';window.scrollTo(0,0);
+  const nx=mode==='topic'?KEYS[KEYS.indexOf(tp)+1]:null,rv=[...new Set(missed.map(i=>STEPS[i].lesson))],nm=Object.keys(G.missed).filter(i=>STEPS[i]).length;
+  app.innerHTML=`<div class="card"><span class="chip mix">${mode==='topic'?'Topic finished':MODE[mode]}</span><h2>${pct>=90?'Excellent! 🎉':pct>=70?'Good work!':'Keep going. It gets easier the second time.'}</h2><div class="score">${pct}%</div><p class="mut">${ok} of ${ids.length} correct on the first try</p>
+  ${rv.length&&mode!=='topic'?`<h3>Look at these topics again</h3><div class="tiles">${rv.map(k=>`<button class="tile" data-go="T:${k}"><b>${TN[k][2]}</b><span>${LS[TN[k][1]][0]}</span></button>`).join('')}</div>`:''}
+  <div class="tiles">${nx?`<button class="tile main" data-go="T:${nx}"><b>Next topic →</b><span>${TN[nx][2]}</span></button>`:mode==='topic'?'<button class="tile main" data-go="exam"><b>📝 Try the exam mode</b><span>You finished the last topic</span></button>':''}
+  ${mode==='topic'?`<button class="tile" data-go="T:${tp}"><b>↻ Do this topic again</b><span>The numbers change</span></button>`:`<button class="tile ${nx?'':'main'}" data-go="${mode==='mistakes'?'exam':mode}"><b>↻ ${mode==='mistakes'?'Exam mode':'Again'}</b><span>New numbers</span></button>`}
+  ${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved</span></button>`:''}<button class="tile" data-go="home"><b>🏠 All topics</b><span>Back to the list</span></button></div></div>`;wire()}
+function wire(){$$('[data-go]',app).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='home')home();else if(g==='cheat'){app.innerHTML=CHEAT;window.scrollTo(0,0)}else if(g==='resume')renderStep();else if(g.startsWith('T:'))startRun('topic',g.slice(2));else startRun(g)})}
+function home(){header();$('#barFill').style.width='0';window.scrollTo(0,0);const nm=Object.keys(G.missed).filter(i=>STEPS[i]).length,dn=KEYS.filter(k=>G.done[k]!=null).length,nx=KEYS.find(k=>G.done[k]==null);
+  const resume=S?`<button class="tile main" data-go="resume"><b>▶ Continue</b><span>${S.mode==='topic'?TN[S.topic][2]:MODE[S.mode]} · step ${S.pos+1} of ${S.queue.length}</span></button>`:nx?`<button class="tile main" data-go="T:${nx}"><b>▶ ${dn?'Next topic':'Start here'}</b><span>${TN[nx][2]}</span></button>`:'<button class="tile main" data-go="exam"><b>📝 All topics done. Try the exam mode</b><span>25 mixed questions</span></button>';
+  app.innerHTML=`<div class="card"><div class="hero"></div><h1>Acceleration and Force</h1><p>One topic at a time: <b>watch</b> the animation, <b>try</b> it yourself, then <b>answer</b> a few questions.</p>
+  <div class="prog"><i style="width:${100*dn/KEYS.length}%"></i></div><p class="mut" style="margin:4px 0 0">${dn} of ${KEYS.length} topics done${G.best!=null?` · best exam score ${G.best}%`:''}</p><div class="tiles">${resume}<button class="tile" data-go="formulas"><b>🧠 Formula trainer</b><span>Learn the formulas by heart</span></button><button class="tile" data-go="exam"><b>📝 Exam mode</b><span>25 mixed questions</span></button><button class="tile" data-go="cheat"><b>📄 Cheat sheet</b><span>Everything on one page</span></button>${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved</span></button>`:''}</div></div>
+  ${Object.entries(LS).map(([k,l])=>`<div class="card lsn" style="--lc:${l[2]}"><h2><small>${l[0]}</small>${l[1]}</h2>${TOPICS.filter(t=>t[1]===k).map((t,i)=>`<button class="trow" data-go="T:${t[0]}"><span class="tn ${G.done[t[0]]!=null?'dn':''}">${G.done[t[0]]!=null?'✓':i+1}</span><span class="tt">${t[2]}</span><span class="ts">${G.done[t[0]]!=null?G.done[t[0]]+'%':QIDS(t[0]).length+' questions'}</span></button>`).join('')}</div>`).join('')}
+  <p class="mut" style="text-align:center;font-size:14px">Your progress is saved on this device.</p>`;wire();
+  const hr=$('.hero',app);loop(hr,9000,p=>{const q=clamp(p/.86),x=46+470*q*q;let s=street(70);for(let i=0;i<=Math.floor(q*6+1e-6);i++)s+=dot(46+470*(i/6)*(i/6),100,5);s+=acar(x,71)+ar(x,34,Math.min(x+14+70*q,538),34,K.v,5)+tx(Math.max(12,x-12),40,'v',{c:K.v,i:1,s:18})+ar(x,14,x+34>538?538:x+34,14,K.a,5)+tx(Math.max(12,x-12),20,'a',{c:K.a,i:1,s:18});hr.innerHTML=sv(545,110,s,700)})}
+$('#homeBtn').onclick=home;$('#brand').onclick=home;home();
+</script>
+</body>
+</html>
