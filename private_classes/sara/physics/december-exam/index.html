@@ -156,6 +156,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #7fb2ee;outline-offse
 .tile.main{grid-column:1/-1}
 .bskel{display:block;line-height:2.4}.bskel .slot{vertical-align:middle;margin:0 8px;line-height:1.1}
 @media (max-width:600px){.cmp{font-size:12.5px}.cmp th,.cmp td{padding:6px 5px}}
+.lbtns{display:grid;gap:12px;margin-top:14px}.lbtn{display:flex;align-items:center;gap:18px;width:100%;text-align:left;background:var(--lc);color:#fff;border:0;border-radius:18px;padding:18px 20px;font:inherit;cursor:pointer;min-height:104px}.lbtn:hover{filter:brightness(1.08)}.ln{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--lc);font-size:1.7rem;font-weight:800;display:grid;place-items:center;flex:none}.lt{flex:1;min-width:0}.lt b{display:block;font-size:1.35rem;line-height:1.25}.lt small{font-size:.92rem}.lp{display:block;height:7px;border-radius:9px;background:rgba(255,255,255,.3);margin:8px 0 5px;overflow:hidden}.lp i{display:block;height:100%;background:#fff}.lbtn .go{font-size:1.8rem;font-weight:700}
+.again{background:none;border:0;font:inherit;font-size:.95rem;color:#1467c8;text-decoration:underline;cursor:pointer;min-height:44px;padding:4px 8px}
+.qh{margin-top:22px;font-size:1.15rem}.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.qb{border:2px solid #1467c8;min-height:92px}.qb b{font-size:1.15rem}.qb:disabled{border-color:var(--line);cursor:default;box-shadow:none}.qb:disabled b{color:var(--mut)}
+.chip.kind{background:#eef1f6;color:var(--ink)}@media (max-width:600px){.qbtns{grid-template-columns:1fr}.lbtn{gap:13px;padding:15px}.ln{width:46px;height:46px;font-size:1.4rem}.lt b{font-size:1.12rem}}
 </style>
 </head>
 <body>
@@ -417,7 +421,7 @@ W.fma=el=>{el.innerHTML=`<div class="wt">TRY IT · change the force and the mass
   (function f(now){if(!document.body.contains(el))return;const F=val(el,'F'),m=val(el,'m'),t=((now-t0)/1000)%4.2,x=50+Math.min(F/m*9*t*t,620);$('.g',el).innerHTML=sv(540,130,ln(0,112,540,112,'#c9d0dd',5)+cart(x,102,m,K.car)+ar(x+34,82,x+34+F*6,82,K.F,8)+tx(x+44+F*6,88,F+' N',{a:'start',c:K.F}));requestAnimationFrame(f)})(t0)};
 
 /* ============ TOPICS ============ */
-const LS={A:['Module 3 · Lesson 1','Acceleration','#b81f31'],B:['Module 3 · Lesson 2','Motion With Constant Acceleration','#0f6e37'],C:['Module 4 · Lesson 1','Force and Motion','#5f25b0']};
+const LS={A:['Lesson 1','Acceleration','#b81f31','Module 3, Lesson 1'],B:['Lesson 2','Motion With Constant Acceleration','#0f6e37','Module 3, Lesson 2'],C:['Lesson 3','Force and Motion','#5f25b0','Module 4, Lesson 1']};
 const TOPICS=[['a1','A','Uniform and nonuniform motion','uniform'],['a2','A','What acceleration means','rate'],['a3','A','Speeding up or slowing down','four'],['a4','A','Velocity–time graphs','vt'],['a5','A','Average and instantaneous','inst'],
  ['b1','B','The position graph','xt'],['b2','B','Area = displacement','area'],['b3','B','Formula 1: velocity','f1'],['b4','B','Formula 2: displacement','f2'],['b5','B','Formula 3: no time','f3'],['b6','B','Choose the right formula','choose'],
  ['c1','C','What a force is','push'],['c2','C','System and agents','system'],['c3','C','Free-body diagrams','fbd'],['c4','C','Net force','net'],['c5','C','Newton’s second law','second'],['c6','C','Newton’s first law','first']];
@@ -463,6 +467,7 @@ learn('la5b','a5','The toy train',null,'<p>This graph is in your slides and your
 Q('qa5c','a5',()=>tap('<b>Tap the graph</b> where the train <b>starts to slow down</b>.',trainGraph(),[15,10],[2,1.3],['s','m/s'],'v','(15 s, 10 m/s)',{dp:[0,0],explain:'The line is flat until 15 s. Then it goes down.'}));
 Q('qa5d','a5',()=>num('What is the train’s average acceleration from 20 s to 40 s?',-.2,'m/s²',{tol:.011,signed:true,fig:trainGraph({points:[{x:20,y:4,c:K.a,l:'4 m/s',dy:-10},{x:40,y:0,c:K.a,l:'0 m/s',anc:'end',dx:-8,dy:-10}]}),explain:'(0 − 4) ÷ 20 = <b>−0.20 m/s²</b>. It slows down, so the answer is negative.'}));
 Q('qa5e','a5',()=>num('A car goes from rest to 26.8 m/s (60 mi/h) in 8.5 s. What is its average acceleration? (Round to one decimal.)',3.2,'m/s²',{tol:.06,explain:'26.8 ÷ 8.5 = 3.15, about <b>3.2 m/s²</b>.'}));
+learn('las','a5','Lesson 1: key points',null,`<div class="bigf">${A_} = ${frac(Vf+' − '+Vi,T_)}</div><ul><li>Unit: <b>m/s²</b>. Acceleration is a vector.</li><li>${V_} and ${A_} same direction: <b>speeds up</b>. Opposite: <b>slows down</b>.</li><li>Velocity–time graph: <b>slope = acceleration</b>. Flat line = constant velocity.</li><li>Two points = average acceleration. Tangent = instantaneous acceleration.</li></ul>`);
 /* ---- Lesson 2 ---- */
 learn('lb1','b1','The position graph curves','xt',key('Constant acceleration:<br>position–time graph = <b>parabola</b> (curve) · velocity–time graph = <b>straight line</b>')+`<p>Curve gets <b>steeper</b>: speeding up. Curve gets <b>flatter</b>: slowing down.</p>`);
 Q('qb1a','b1',()=>mc('An object has constant acceleration. What does its position–time graph look like?',['a parabola','a straight line going up','a straight line going down','a horizontal line'],{explain:'The object covers more and more distance each second, so the graph curves: a parabola.'}));
@@ -489,6 +494,8 @@ learn('lb6','b6','Choose the right formula','choose',key(`Look for the letter th
 const PQ=[['A train moving at 10 m/s accelerates at 2 m/s² for 5 s. Find its <b>final velocity</b>.',0,`Displacement ${DX} is not mentioned → formula 1.`],['A car brakes from 20 m/s to a stop in 4 s. Find its <b>acceleration</b>.',0,`Displacement ${DX} is not mentioned → formula 1.`],['A bus starts from rest and accelerates at 1 m/s² for 6 s. Find its <b>displacement</b>.',1,`The final velocity ${Vf} is not mentioned → formula 2.`],['A skier moving at 3 m/s accelerates at 2 m/s² for 4 s. <b>How far</b> does she go?',1,`The final velocity ${Vf} is not mentioned → formula 2.`],['A plane starts from rest and accelerates at 3 m/s² along a 600 m runway. Find its <b>final velocity</b>.',2,'Time is not mentioned → formula 3.'],['A car moving at 15 m/s brakes at −3 m/s² until it stops. Find the <b>stopping distance</b>.',2,'Time is not mentioned → formula 3.']];
 [0,1,2].forEach(k=>Q('qb6'+k,'b6',()=>{const c=pick(PQ.filter(z=>z[1]===k));return mc(c[0]+'<br><span class="mut" style="font-weight:500">Which formula fits best?</span>',[F1,F2,F3],{ans:k,fixed:true,explain:c[2]})}));
 Q('qb6s','b6',()=>mc('What does “starts from rest” tell you?',[`${Vi} = 0`,`${Vf} = 0`,`${A_} = 0`,`${T_} = 0`],{explain:`At rest means not moving, so the start velocity ${Vi} is 0.`}));
+Q('qfs','b6',()=>{const k=pick([0,1,2]);return mc(`Which formula has <b>${['no squares','exactly one square','two squares'][k]}</b>?`,[F1,F2,F3],{ans:k,explain:'Count the squares: formula 1 has 0, formula 2 has 1, formula 3 has 2.'})});
+learn('lbs','b6','Lesson 2: key points',null,`<div class="flist">${[F1,F2,F3].map((f,i)=>`<div><b>${i+1}</b><span>${f}</span><small>${['no '+DX,'no '+Vf,'no '+T_][i]}</small></div>`).join('')}</div><ul><li>Position–time graph: <b>parabola</b>. Its slope = velocity.</li><li>Velocity–time graph: <b>straight line</b>. Its slope = acceleration. Its area = displacement.</li><li>“Starts from rest”: ${Vi} = 0. “Stops”: ${Vf} = 0.</li></ul>`);
 /* ---- Lesson 3 ---- */
 learn('lc1','c1','What a force is','push',`<p>A <b>force</b> is a <b>push or a pull</b>, measured in newtons (N).</p>`+key('What causes a change in motion? An <b>unbalanced force</b>.')+`<p>Bold <b><i>F</i></b> = vector: size <b>and</b> direction. Plain <i>F</i> = size only.</p>`);
 Q('qc1a','c1',()=>mc('What is a force?',['a push or a pull','a change in velocity','how heavy something is','the distance moved'],{explain:'A force is a push or a pull. Its unit is the newton, N.'}));
@@ -519,35 +526,30 @@ Q('qc6a','c6',()=>mc('What is the tendency of an object to resist changes in vel
 Q('qc6b','c6',()=>mc('A puck slides in a straight line at constant speed. What is the net force on it?',['zero','in the direction it moves','against the direction it moves','impossible to know'],{explain:'Velocity does not change, so there is no acceleration, so the net force is zero.'}));
 Q('qc6c','c6',()=>mc('Which object is <b>not</b> in equilibrium?',['a car speeding up','a book resting on a table','a plane flying straight at constant speed','a lamp hanging still'],{explain:'The car’s velocity is changing, so there is a net force. The others have a net force of zero.'}));
 Q('qc6d','c6',()=>sort('First law or second law?',shuffle([[`${A_} = ${FN} ÷ ${M_}`,1],['the law of inertia',0],['no net force → no change in motion',0],['more mass → less acceleration',1]]),['First','Second'],{explain:'First law: what happens with no net force (inertia). Second law: how force and mass set the acceleration.'}));
-/* extra: formula trainer only */
-STEPS.qfs={id:'qfs',type:'q',lesson:'b6',topic:'Formulas',gen:()=>{const k=pick([0,1,2]);return mc(`Which formula has <b>${['no squares','exactly one square','two squares'][k]}</b>?`,[F1,F2,F3],{ans:k,explain:'Count the squares: formula 1 has 0, formula 2 has 1, formula 3 has 2.'})}};
-STEPS.qfm={id:'qfm',type:'q',lesson:'b6',topic:'Formulas',gen:()=>{const k=pick([0,1,2]);return mc(`Which formula does <b>not</b> have ${[DX,Vf,T_][k]}?`,[F1,F2,F3],{ans:k,explain:`No ${DX} → 1. No ${Vf} → 2. No ${T_} → 3.`})}};
-const FTRAIN=['qb3a','qb4a','qb5a','qfs','qb60','qb61','qb62','qfm','qc5a'];
 
+learn('lcs','c6','Lesson 3: key points',null,`<div class="bigf">${A_} = ${frac(FN,M_)}</div><ul><li>A force is a push or a pull. An unbalanced force causes acceleration.</li><li>Net force: same direction <b>add</b>, opposite directions <b>subtract</b>.</li><li><b>First law:</b> no net force, no change in motion.</li><li><b>Second law:</b> more force, more acceleration. More mass, less acceleration.</li><li><b>Inertia</b> resists changes in velocity. <b>Equilibrium</b>: net force = 0.</li></ul>`);
 const CHEAT=`<div class="card"><h2>Cheat sheet</h2><h3>The three formulas</h3><div class="flist">${[F1,F2,F3].map((f,i)=>`<div><b>${i+1}</b><span>${f}</span><small>${['0 squares · no '+DX,'1 square · no '+Vf,'2 squares · no '+T_][i]}</small></div>`).join('')}</div>
 <p>1: end = start + gained. &nbsp; 2: steady part + extra part. &nbsp; 3: square the velocities, change ${T_} to 2${DX}.<br>“Starts from rest”: ${Vi} = 0. “Stops”: ${Vf} = 0.</p><h3>Acceleration</h3><ul><li>${A_} = ${DV} ÷ ${T_}, unit m/s², a vector.</li><li>${V_} and ${A_} same sign: speeds up. Different signs: slows down.</li></ul>
 <table class="cmp"><tr><th>Graph</th><th>Slope</th><th>Flat line</th><th>Constant acceleration</th></tr><tr><td>Position–time</td><td>velocity</td><td>stopped</td><td>parabola</td></tr><tr><td>Velocity–time</td><td>acceleration</td><td>constant velocity</td><td>straight line</td></tr></table><p>Area under a velocity–time graph = displacement. Tangent = instantaneous acceleration. Two points = average acceleration.</p>
 <h3>Force</h3><div class="trirow">${TRI}<ul><li>${A_} = ${FN} ÷ ${M_} (second law)</li><li>Net force: same direction add, opposite subtract.</li><li>No net force: no change in motion (first law).</li><li>Inertia: resists changes in velocity.</li><li>Equilibrium: net force = 0, at rest or constant velocity.</li><li>Contact force touches. Field force does not.</li></ul></div><div class="nav"><button class="btn" onclick="home()">Back home</button></div></div>`;
 /* ============ STORAGE ============ */
-const KEY='forcePrep.v1';let MEM={};
+const KEY='forcePrep.v2';let MEM={};
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return MEM}}
 function save(d){MEM=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
-let G=load();G.missed=G.missed||{};G.done=G.done||{};G.best=G.best??null;let S=G.cur||null;
-if(S&&(!Array.isArray(S.queue)||S.queue.some(q=>!STEPS[q.id])))S=null;
-function persist(){G.cur=S;save(G)}
-/* ============ ENGINE ============ */
-const app=$('#app'),QIDS=l=>ORDER[l].filter(id=>STEPS[id].type==='q'),KEYS=TOPICS.map(t=>t[0]);
-function startRun(mode,topic){let ids;
-  if(mode==='topic')ids=ORDER[topic].slice();
-  else if(mode==='exam'){const one=KEYS.map(k=>pick(QIDS(k))),rest=shuffle(KEYS.flatMap(QIDS).filter(i=>!one.includes(i))).slice(0,8);ids=shuffle([...one,...rest])}
-  else if(mode==='formulas')ids=FTRAIN.slice();
-  else{ids=shuffle(Object.keys(G.missed).filter(id=>STEPS[id]));if(!ids.length){home();return}}
-  S={mode,topic,queue:ids.map(id=>({id})),pos:0,first:{},start:Date.now(),streak:0};persist();renderStep()}
+let G=load();G.missed=G.missed||{};G.done=G.done||{};G.runs=G.runs||{};let S=null;
+Object.keys(G.runs).forEach(k=>{const r=G.runs[k];if(!r||!Array.isArray(r.queue)||r.queue.some(q=>!STEPS[q.id]))delete G.runs[k]});
+function persist(){if(S)G.runs[S.mode]=S;save(G)}
+/* ============ ENGINE ============ modes: A, B, C = lessons · all = every question · wrong = missed questions */
+const app=$('#app'),QIDS=l=>ORDER[l].filter(id=>STEPS[id].type==='q'),KEYS=TOPICS.map(t=>t[0]),LK=Object.keys(LS);
+const lessonIds=k=>TOPICS.filter(t=>t[1]===k).flatMap(t=>ORDER[t[0]]),allQ=()=>KEYS.flatMap(QIDS),missedIds=()=>Object.keys(G.missed).filter(id=>STEPS[id]);
+function startRun(mode,fresh){if(!fresh&&mode!=='wrong'&&G.runs[mode]){S=G.runs[mode];renderStep();return}
+  const ids=LS[mode]?lessonIds(mode):mode==='all'?shuffle(allQ()):shuffle(missedIds());if(!ids.length){home();return}
+  S={mode,queue:ids.map(id=>({id})),pos:0,first:{},start:Date.now(),streak:0};persist();renderStep()}
 let curQ=null,answered=false;
-const MODE={exam:'Exam mode',formulas:'Formula trainer',mistakes:'My mistakes'};
+const MODE={all:'All questions',wrong:'Questions I got wrong'};
 function header(){const h=$('#hstat'),b=$('#barFill');if(!S){h.textContent='';b.style.width='0';return}
   b.style.width=(100*S.pos/S.queue.length)+'%';h.innerHTML=`${S.streak>=3?`<b style="color:#b45f06">🔥 ${S.streak} in a row</b> · `:''}Step ${Math.min(S.pos+1,S.queue.length)} of ${S.queue.length}`}
-function chip(st){const l=LS[TN[st.lesson][1]];return `<span class="chip" style="background:${l[2]}18;color:${l[2]}">${S&&MODE[S.mode]?MODE[S.mode]:l[0]+' · '+TN[st.lesson][2]}</span>`}
+function chip(st){const l=LS[TN[st.lesson][1]];return `<span class="chip" style="background:${l[2]}18;color:${l[2]}">${l[0]} · ${l[1]}</span> <span class="chip kind">${st.type==='learn'?'📖 Explanation':'✏️ Question'}</span>`}
 function renderStep(){if(!S){home();return}if(S.pos>=S.queue.length){finish();return}
   const itm=S.queue[S.pos],st=STEPS[itm.id];header();window.scrollTo(0,0);const prev=S.pos>0&&STEPS[S.queue[S.pos-1].id].type==='learn';const bk=prev?'<button class="btn ghost" id="backBtn">← Back</button>':'';
   if(st.type==='learn'){app.innerHTML=`<div class="card">${chip(st)}<h2>${st.title}</h2>${st.fm?'<div id="fm"></div>':''}${st.html}<div class="wbox"></div><div class="nav">${bk}<button class="btn" id="nextBtn">Continue →</button></div></div>`;
@@ -585,28 +587,26 @@ function answerNum(){if(answered)return;const v=parseNum($('#numIn').value);if(i
   $('#numIn').disabled=true;$('#chk').disabled=true;grade(ok,hint,`${neg(curQ.answer)} ${curQ.unit}`)}
 function filmFor(id){const tp=STEPS[id].lesson,o=ORDER[tp];let k=o.indexOf(id);if(k<0)k=o.length;for(let i=k;i>=0;i--)if(STEPS[o[i]]&&STEPS[o[i]].fm)return FM[STEPS[o[i]].fm];return FM[TN[tp][3]]}
 function grade(ok,hint='',ansTxt){const itm=S.queue[S.pos],id=itm.id;if(S.first[id]===undefined)S.first[id]=ok;S.streak=ok?(S.streak||0)+1:0;
-  if(!ok){G.missed[id]=(G.missed[id]||0)+1;S.queue.splice(Math.min(S.queue.length,S.pos+3),0,{id,retry:true})}else if(S.first[id]===true||S.mode==='mistakes')delete G.missed[id];
+  if(!ok){G.missed[id]=(G.missed[id]||0)+1;S.queue.splice(Math.min(S.queue.length,S.pos+3),0,{id,retry:true})}else if(S.first[id]===true||S.mode==='wrong')delete G.missed[id];
   itm.seen=true;persist();header();const br=$('#bkrow');if(br)br.remove();
   $('.fbx',app).innerHTML=(ok?`<div class="fb ok"><div class="h">✅ Correct!</div>${curQ.explain||''}</div>`:`<div class="fb bad"><div class="h">❌ Not yet.</div>${hint}${ansTxt?`Correct answer: <b>${ansTxt}</b><br>`:''}${curQ.explain||''}<div class="mut" style="margin-top:6px">This question comes back soon, so you can try again.</div></div><div id="again"></div>`)+`<div class="nav">${ok?'':'<button class="btn ghost" id="showF">🎬 Show me the animation</button>'}<button class="btn" id="nextBtn">Next →</button></div>`;
   $('#nextBtn').onclick=next;const f=$('#showF');if(f)f.onclick=()=>{f.remove();film($('#again'),filmFor(id));$('#again').scrollIntoView({block:'center',behavior:'smooth'})};
   $('#nextBtn').focus({preventScroll:true});if(ok)burst($('.fb.ok',app));$('#nextBtn').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function next(){S.pos++;persist();renderStep()}
-function finish(){const ids=Object.keys(S.first),ok=ids.filter(i=>S.first[i]).length,pct=ids.length?Math.round(100*ok/ids.length):100,mode=S.mode,tp=S.topic,missed=ids.filter(i=>!S.first[i]);
-  if(mode==='topic')G.done[tp]=Math.max(G.done[tp]||0,pct);if(mode==='exam'&&(G.best==null||pct>G.best))G.best=pct;S=null;persist();header();$('#barFill').style.width='100%';window.scrollTo(0,0);
-  const nx=mode==='topic'?KEYS[KEYS.indexOf(tp)+1]:null,rv=[...new Set(missed.map(i=>STEPS[i].lesson))],nm=Object.keys(G.missed).filter(i=>STEPS[i]).length;
-  app.innerHTML=`<div class="card"><span class="chip mix">${mode==='topic'?'Topic finished':MODE[mode]}</span><h2>${pct>=90?'Excellent! 🎉':pct>=70?'Good work!':'Keep going. It gets easier the second time.'}</h2><div class="score">${pct}%</div><p class="mut">${ok} of ${ids.length} correct on the first try</p>
-  ${rv.length&&mode!=='topic'?`<h3>Look at these topics again</h3><div class="tiles">${rv.map(k=>`<button class="tile" data-go="T:${k}"><b>${TN[k][2]}</b><span>${LS[TN[k][1]][0]}</span></button>`).join('')}</div>`:''}
-  <div class="tiles">${nx?`<button class="tile main" data-go="T:${nx}"><b>Next topic →</b><span>${TN[nx][2]}</span></button>`:mode==='topic'?'<button class="tile main" data-go="exam"><b>📝 Try the exam mode</b><span>You finished the last topic</span></button>':''}
-  ${mode==='topic'?`<button class="tile" data-go="T:${tp}"><b>↻ Do this topic again</b><span>The numbers change</span></button>`:`<button class="tile ${nx?'':'main'}" data-go="${mode==='mistakes'?'exam':mode}"><b>↻ ${mode==='mistakes'?'Exam mode':'Again'}</b><span>New numbers</span></button>`}
-  ${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved</span></button>`:''}<button class="tile" data-go="home"><b>🏠 All topics</b><span>Back to the list</span></button></div></div>`;wire()}
-function wire(){$$('[data-go]',app).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='home')home();else if(g==='cheat'){app.innerHTML=CHEAT;window.scrollTo(0,0)}else if(g==='resume')renderStep();else if(g.startsWith('T:'))startRun('topic',g.slice(2));else startRun(g)})}
-function home(){header();$('#barFill').style.width='0';window.scrollTo(0,0);const nm=Object.keys(G.missed).filter(i=>STEPS[i]).length,dn=KEYS.filter(k=>G.done[k]!=null).length,nx=KEYS.find(k=>G.done[k]==null);
-  const resume=S?`<button class="tile main" data-go="resume"><b>▶ Continue</b><span>${S.mode==='topic'?TN[S.topic][2]:MODE[S.mode]} · step ${S.pos+1} of ${S.queue.length}</span></button>`:nx?`<button class="tile main" data-go="T:${nx}"><b>▶ ${dn?'Next topic':'Start here'}</b><span>${TN[nx][2]}</span></button>`:'<button class="tile main" data-go="exam"><b>📝 All topics done. Try the exam mode</b><span>25 mixed questions</span></button>';
-  app.innerHTML=`<div class="card"><div class="hero"></div><h1>Acceleration and Force</h1><p>One topic at a time: <b>watch</b> the animation, <b>try</b> it yourself, then <b>answer</b> a few questions.</p>
-  <div class="prog"><i style="width:${100*dn/KEYS.length}%"></i></div><p class="mut" style="margin:4px 0 0">${dn} of ${KEYS.length} topics done${G.best!=null?` · best exam score ${G.best}%`:''}</p><div class="tiles">${resume}<button class="tile" data-go="formulas"><b>🧠 Formula trainer</b><span>Learn the formulas by heart</span></button><button class="tile" data-go="exam"><b>📝 Exam mode</b><span>25 mixed questions</span></button><button class="tile" data-go="cheat"><b>📄 Cheat sheet</b><span>Everything on one page</span></button>${nm?`<button class="tile" data-go="mistakes"><b>🎯 Practice my mistakes</b><span>${nm} saved</span></button>`:''}</div></div>
-  ${Object.entries(LS).map(([k,l])=>`<div class="card lsn" style="--lc:${l[2]}"><h2><small>${l[0]}</small>${l[1]}</h2>${TOPICS.filter(t=>t[1]===k).map((t,i)=>`<button class="trow" data-go="T:${t[0]}"><span class="tn ${G.done[t[0]]!=null?'dn':''}">${G.done[t[0]]!=null?'✓':i+1}</span><span class="tt">${t[2]}</span><span class="ts">${G.done[t[0]]!=null?G.done[t[0]]+'%':QIDS(t[0]).length+' questions'}</span></button>`).join('')}</div>`).join('')}
-  <p class="mut" style="text-align:center;font-size:14px">Your progress is saved on this device.</p>`;wire();
-  const hr=$('.hero',app);loop(hr,9000,p=>{const q=clamp(p/.86),x=46+470*q*q;let s=street(70);for(let i=0;i<=Math.floor(q*6+1e-6);i++)s+=dot(46+470*(i/6)*(i/6),100,5);s+=acar(x,71)+ar(x,34,Math.min(x+14+70*q,538),34,K.v,5)+tx(Math.max(12,x-12),40,'v',{c:K.v,i:1,s:18})+ar(x,14,x+34>538?538:x+34,14,K.a,5)+tx(Math.max(12,x-12),20,'a',{c:K.a,i:1,s:18});hr.innerHTML=sv(545,110,s,700)})}
+function finish(){const ids=Object.keys(S.first),ok=ids.filter(i=>S.first[i]).length,pct=ids.length?Math.round(100*ok/ids.length):100,mode=S.mode,missed=ids.filter(i=>!S.first[i]);
+  delete G.runs[mode];if(mode!=='wrong')G.done[mode]=Math.max(G.done[mode]||0,pct);S=null;save(G);header();$('#barFill').style.width='100%';window.scrollTo(0,0);
+  const nx=LS[mode]?LK[LK.indexOf(mode)+1]:null,by={},nm=missedIds().length;missed.forEach(i=>{const t=STEPS[i].topic;by[t]=(by[t]||0)+1});
+  app.innerHTML=`<div class="card"><span class="chip mix">${LS[mode]?LS[mode][0]+' finished':MODE[mode]}</span><h2>${pct>=90?'Excellent! 🎉':pct>=70?'Good work!':'Keep going. It gets easier the second time.'}</h2><div class="score">${pct}%</div><p class="mut">${ok} of ${ids.length} correct on the first try</p>
+  ${missed.length?`<h3>Look at these again</h3><ul>${Object.entries(by).map(([t,n])=>`<li>${t} <span class="mut">(${n} missed)</span></li>`).join('')}</ul>`:'<p class="ok-t">No mistakes!</p>'}
+  <div class="qbtns">${nx?`<button class="lbtn" style="--lc:${LS[nx][2]};grid-column:1/-1" data-go="${nx}"><span class="ln">${LK.indexOf(nx)+1}</span><span class="lt"><small>Next lesson</small><b>${LS[nx][1]}</b></span><span class="go">→</span></button>`:''}${wrongBtn()}${mode==='all'?'':allBtn()}<button class="tile" data-new="${mode==='wrong'?'all':mode}"><b>↻ ${mode==='wrong'?'All questions from the start':'Do this again'}</b><span>The numbers change</span></button><button class="tile" data-go="home"><b>🏠 Home</b><span>Back to the 3 lessons</span></button></div></div>`;wire()}
+function allBtn(){const r=G.runs.all;return `<button class="tile qb" data-go="all"><b>✏️ All questions</b><span>${r&&r.pos?`Continue · question ${r.pos+1} of ${r.queue.length}`:`${allQ().length} questions from all 3 lessons, no explanations`}</span></button>`}
+function wrongBtn(){const n=missedIds().length;return `<button class="tile qb" data-go="wrong" ${n?'':'disabled'}><b>🎯 Questions I got wrong</b><span>${n?`${n} question${n>1?'s':''} to practice`:'Nothing here yet. Wrong answers are saved here.'}</span></button>`}
+function wire(){$$('[data-go]',app).forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='home')home();else if(g==='cheat'){app.innerHTML=CHEAT;window.scrollTo(0,0)}else startRun(g)});$$('[data-new]',app).forEach(b=>b.onclick=()=>startRun(b.dataset.new,true))}
+function home(){if(S){persist();S=null}header();window.scrollTo(0,0);
+  app.innerHTML=`<div class="card"><div class="hero"></div><h1>Physics exam prep</h1><p>Choose a lesson. Each lesson goes step by step: <b>explanation, questions, explanation, questions</b>, until it is done. Questions you get wrong come back.</p>
+  <div class="lbtns">${LK.map((k,i)=>{const l=LS[k],r=G.runs[k],go=r&&r.pos>0,pc=go?Math.round(100*r.pos/r.queue.length):G.done[k]!=null?100:0;return `<div><button class="lbtn" style="--lc:${l[2]}" data-go="${k}"><span class="ln">${G.done[k]!=null&&!go?'✓':i+1}</span><span class="lt"><small>${l[3]}</small><b>${l[1]}</b><span class="lp"><i style="width:${pc}%"></i></span><small>${go?`Continue · step ${r.pos+1} of ${r.queue.length}`:G.done[k]!=null?`Done · best score ${G.done[k]}%`:`Start · ${lessonIds(k).length} steps`}</small></span><span class="go">→</span></button>${go?`<button class="again" data-new="${k}">Start this lesson from the beginning</button>`:''}</div>`}).join('')}</div>
+  <h3 class="qh">Only questions</h3><div class="qbtns">${allBtn()}${wrongBtn()}</div><button class="again" data-go="cheat" style="margin-top:12px">📄 Open the cheat sheet</button></div>`;wire();
+  const hr=$('.hero',app);loop(hr,9000,p=>{const q=clamp(p/.86),x=46+470*q*q;let s=street(70);for(let i=0;i<=Math.floor(q*6+1e-6);i++)s+=dot(46+470*(i/6)*(i/6),100,5);s+=acar(x,71)+ar(x,34,Math.min(x+14+70*q,538),34,K.v,5)+tx(x-12,40,'v',{c:K.v,i:1,s:18})+ar(x,14,Math.min(x+34,538),14,K.a,5)+tx(x-12,20,'a',{c:K.a,i:1,s:18});hr.innerHTML=sv(545,110,s,700)})}
 $('#homeBtn').onclick=home;$('#brand').onclick=home;home();
 </script>
 </body>
